@@ -5,7 +5,7 @@ import {
   type BuildType,
   type PushResponse,
   type SunsetWarning,
-} from '@redocly/reunite-integration';
+} from '@redocly/platform-integration';
 import type { PushStatusSummary } from './types';
 
 const BUILD_TYPES: BuildType[] = ['preview', 'production'];

@@ -2,7 +2,7 @@ import * as core from '@actions/core';
 import {
   getMostUrgentSunsetWarning,
   type SunsetWarning,
-} from '@redocly/reunite-integration';
+} from '@redocly/platform-integration';
 
 // Reunite announces API deprecations with a Sunset header on its responses.
 export function reportSunsetWarning(warnings: SunsetWarning[]): void {

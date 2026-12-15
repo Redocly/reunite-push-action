@@ -6,7 +6,7 @@ import {
   type ProjectRefResolution,
   type PushResult,
   type SunsetWarning,
-} from '@redocly/reunite-integration';
+} from '@redocly/platform-integration';
 import type { ParsedEventData, ParsedInputData } from './types';
 
 export async function pushToReunite({

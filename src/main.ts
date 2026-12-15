@@ -1,5 +1,5 @@
 import * as core from '@actions/core';
-import type { SunsetWarning } from '@redocly/reunite-integration';
+import type { SunsetWarning } from '@redocly/platform-integration';
 
 import { setCommitStatuses } from './set-commit-statuses';
 import {

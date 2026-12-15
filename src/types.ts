@@ -1,13 +1,13 @@
 import type {
   DeploymentStatusResponse,
   PushResponse,
-} from '@redocly/reunite-integration';
+} from '@redocly/platform-integration';
 
 export type {
   DeploymentStatus,
   DeploymentStatusResponse,
   PushResponse,
-} from '@redocly/reunite-integration';
+} from '@redocly/platform-integration';
 
 export interface ParsedInputData {
   organization: string;

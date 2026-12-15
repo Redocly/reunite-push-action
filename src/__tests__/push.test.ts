@@ -3,8 +3,8 @@ import {
   collectFilesToPush,
   getApiKeys,
   pushFiles,
-} from '@redocly/reunite-integration';
-import type { UpsertRemoteResponse } from '@redocly/reunite-integration';
+} from '@redocly/platform-integration';
+import type { UpsertRemoteResponse } from '@redocly/platform-integration';
 
 import { pushToReunite } from '../push';
 import { parsedEventPushDataMock, parsedInputDataStub } from './fixtures';
