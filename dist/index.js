@@ -15,10 +15,10 @@ var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? requir
   if (typeof require !== "undefined") return require.apply(this, arguments);
   throw Error('Dynamic require of "' + x2 + '" is not supported');
 });
-var __esm = (fn, res, err) => function __init() {
+var __esm = (fn2, res, err) => function __init() {
   if (err) throw err[0];
   try {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+    return fn2 && (res = (0, fn2[__getOwnPropNames(fn2)[0]])(fn2 = 0)), res;
   } catch (e2) {
     throw err = [e2], e2;
   }
@@ -87,18 +87,18 @@ var require_utils = __commonJS({
 var require_command = __commonJS({
   "node_modules/@actions/core/lib/command.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -116,11 +116,11 @@ var require_command = __commonJS({
     };
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.issue = exports.issueCommand = void 0;
-    var os2 = __importStar(__require("os"));
+    var os = __importStar(__require("os"));
     var utils_1 = require_utils();
     function issueCommand(command, properties, message) {
       const cmd = new Command(command, properties, message);
-      process.stdout.write(cmd.toString() + os2.EOL);
+      process.stdout.write(cmd.toString() + os.EOL);
     }
     exports.issueCommand = issueCommand;
     function issue(name, message = "") {
@@ -160,11 +160,11 @@ var require_command = __commonJS({
         return cmdStr;
       }
     };
-    function escapeData(s) {
-      return (0, utils_1.toCommandValue)(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+    function escapeData(s2) {
+      return (0, utils_1.toCommandValue)(s2).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
     }
-    function escapeProperty(s) {
-      return (0, utils_1.toCommandValue)(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/:/g, "%3A").replace(/,/g, "%2C");
+    function escapeProperty(s2) {
+      return (0, utils_1.toCommandValue)(s2).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A").replace(/:/g, "%3A").replace(/,/g, "%2C");
     }
   }
 });
@@ -173,18 +173,18 @@ var require_command = __commonJS({
 var require_file_command = __commonJS({
   "node_modules/@actions/core/lib/file-command.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -203,18 +203,18 @@ var require_file_command = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.prepareKeyValueMessage = exports.issueFileCommand = void 0;
     var crypto = __importStar(__require("crypto"));
-    var fs4 = __importStar(__require("fs"));
-    var os2 = __importStar(__require("os"));
+    var fs3 = __importStar(__require("fs"));
+    var os = __importStar(__require("os"));
     var utils_1 = require_utils();
     function issueFileCommand(command, message) {
       const filePath = process.env[`GITHUB_${command}`];
       if (!filePath) {
         throw new Error(`Unable to find environment variable for file command ${command}`);
       }
-      if (!fs4.existsSync(filePath)) {
+      if (!fs3.existsSync(filePath)) {
         throw new Error(`Missing file at path: ${filePath}`);
       }
-      fs4.appendFileSync(filePath, `${(0, utils_1.toCommandValue)(message)}${os2.EOL}`, {
+      fs3.appendFileSync(filePath, `${(0, utils_1.toCommandValue)(message)}${os.EOL}`, {
         encoding: "utf8"
       });
     }
@@ -228,7 +228,7 @@ var require_file_command = __commonJS({
       if (convertedValue.includes(delimiter)) {
         throw new Error(`Unexpected input: value should not contain the delimiter "${delimiter}"`);
       }
-      return `${key}<<${delimiter}${os2.EOL}${convertedValue}${os2.EOL}${delimiter}`;
+      return `${key}<<${delimiter}${os.EOL}${convertedValue}${os.EOL}${delimiter}`;
     }
     exports.prepareKeyValueMessage = prepareKeyValueMessage;
   }
@@ -331,43 +331,43 @@ var require_tunnel = __commonJS({
     exports.httpsOverHttp = httpsOverHttp;
     exports.httpOverHttps = httpOverHttps;
     exports.httpsOverHttps = httpsOverHttps;
-    function httpOverHttp(options2) {
-      var agent = new TunnelingAgent(options2);
-      agent.request = http.request;
-      return agent;
+    function httpOverHttp(options) {
+      var agent2 = new TunnelingAgent(options);
+      agent2.request = http.request;
+      return agent2;
     }
-    function httpsOverHttp(options2) {
-      var agent = new TunnelingAgent(options2);
-      agent.request = http.request;
-      agent.createSocket = createSecureSocket;
-      agent.defaultPort = 443;
-      return agent;
+    function httpsOverHttp(options) {
+      var agent2 = new TunnelingAgent(options);
+      agent2.request = http.request;
+      agent2.createSocket = createSecureSocket;
+      agent2.defaultPort = 443;
+      return agent2;
     }
-    function httpOverHttps(options2) {
-      var agent = new TunnelingAgent(options2);
-      agent.request = https.request;
-      return agent;
+    function httpOverHttps(options) {
+      var agent2 = new TunnelingAgent(options);
+      agent2.request = https.request;
+      return agent2;
     }
-    function httpsOverHttps(options2) {
-      var agent = new TunnelingAgent(options2);
-      agent.request = https.request;
-      agent.createSocket = createSecureSocket;
-      agent.defaultPort = 443;
-      return agent;
+    function httpsOverHttps(options) {
+      var agent2 = new TunnelingAgent(options);
+      agent2.request = https.request;
+      agent2.createSocket = createSecureSocket;
+      agent2.defaultPort = 443;
+      return agent2;
     }
-    function TunnelingAgent(options2) {
+    function TunnelingAgent(options) {
       var self = this;
-      self.options = options2 || {};
+      self.options = options || {};
       self.proxyOptions = self.options.proxy || {};
       self.maxSockets = self.options.maxSockets || http.Agent.defaultMaxSockets;
       self.requests = [];
       self.sockets = [];
       self.on("free", function onFree(socket, host, port, localAddress) {
-        var options3 = toOptions(host, port, localAddress);
-        for (var i2 = 0, len = self.requests.length; i2 < len; ++i2) {
-          var pending = self.requests[i2];
-          if (pending.host === options3.host && pending.port === options3.port) {
-            self.requests.splice(i2, 1);
+        var options2 = toOptions(host, port, localAddress);
+        for (var i = 0, len = self.requests.length; i < len; ++i) {
+          var pending = self.requests[i];
+          if (pending.host === options2.host && pending.port === options2.port) {
+            self.requests.splice(i, 1);
             pending.request.onSocket(socket);
             return;
           }
@@ -379,18 +379,18 @@ var require_tunnel = __commonJS({
     util.inherits(TunnelingAgent, events.EventEmitter);
     TunnelingAgent.prototype.addRequest = function addRequest(req, host, port, localAddress) {
       var self = this;
-      var options2 = mergeOptions({ request: req }, self.options, toOptions(host, port, localAddress));
+      var options = mergeOptions({ request: req }, self.options, toOptions(host, port, localAddress));
       if (self.sockets.length >= this.maxSockets) {
-        self.requests.push(options2);
+        self.requests.push(options);
         return;
       }
-      self.createSocket(options2, function(socket) {
+      self.createSocket(options, function(socket) {
         socket.on("free", onFree);
         socket.on("close", onCloseOrRemove);
         socket.on("agentRemove", onCloseOrRemove);
         req.onSocket(socket);
         function onFree() {
-          self.emit("free", socket, options2);
+          self.emit("free", socket, options);
         }
         function onCloseOrRemove(err) {
           self.removeSocket(socket);
@@ -400,20 +400,20 @@ var require_tunnel = __commonJS({
         }
       });
     };
-    TunnelingAgent.prototype.createSocket = function createSocket(options2, cb) {
+    TunnelingAgent.prototype.createSocket = function createSocket(options, cb) {
       var self = this;
       var placeholder = {};
       self.sockets.push(placeholder);
       var connectOptions = mergeOptions({}, self.proxyOptions, {
         method: "CONNECT",
-        path: options2.host + ":" + options2.port,
+        path: options.host + ":" + options.port,
         agent: false,
         headers: {
-          host: options2.host + ":" + options2.port
+          host: options.host + ":" + options.port
         }
       });
-      if (options2.localAddress) {
-        connectOptions.localAddress = options2.localAddress;
+      if (options.localAddress) {
+        connectOptions.localAddress = options.localAddress;
       }
       if (connectOptions.proxyAuth) {
         connectOptions.headers = connectOptions.headers || {};
@@ -446,7 +446,7 @@ var require_tunnel = __commonJS({
           socket.destroy();
           var error3 = new Error("tunneling socket could not be established, statusCode=" + res.statusCode);
           error3.code = "ECONNRESET";
-          options2.request.emit("error", error3);
+          options.request.emit("error", error3);
           self.removeSocket(placeholder);
           return;
         }
@@ -455,7 +455,7 @@ var require_tunnel = __commonJS({
           socket.destroy();
           var error3 = new Error("got illegal response body from proxy");
           error3.code = "ECONNRESET";
-          options2.request.emit("error", error3);
+          options.request.emit("error", error3);
           self.removeSocket(placeholder);
           return;
         }
@@ -472,7 +472,7 @@ var require_tunnel = __commonJS({
         );
         var error3 = new Error("tunneling socket could not be established, cause=" + cause.message);
         error3.code = "ECONNRESET";
-        options2.request.emit("error", error3);
+        options.request.emit("error", error3);
         self.removeSocket(placeholder);
       }
     };
@@ -489,13 +489,13 @@ var require_tunnel = __commonJS({
         });
       }
     };
-    function createSecureSocket(options2, cb) {
+    function createSecureSocket(options, cb) {
       var self = this;
-      TunnelingAgent.prototype.createSocket.call(self, options2, function(socket) {
-        var hostHeader = options2.request.getHeader("host");
+      TunnelingAgent.prototype.createSocket.call(self, options, function(socket) {
+        var hostHeader = options.request.getHeader("host");
         var tlsOptions = mergeOptions({}, self.options, {
           socket,
-          servername: hostHeader ? hostHeader.replace(/:.*$/, "") : options2.host
+          servername: hostHeader ? hostHeader.replace(/:.*$/, "") : options.host
         });
         var secureSocket = tls.connect(0, tlsOptions);
         self.sockets[self.sockets.indexOf(socket)] = secureSocket;
@@ -513,8 +513,8 @@ var require_tunnel = __commonJS({
       return host;
     }
     function mergeOptions(target) {
-      for (var i2 = 1, len = arguments.length; i2 < len; ++i2) {
-        var overrides = arguments[i2];
+      for (var i = 1, len = arguments.length; i < len; ++i) {
+        var overrides = arguments[i];
         if (typeof overrides === "object") {
           var keys = Object.keys(overrides);
           for (var j2 = 0, keyLen = keys.length; j2 < keyLen; ++j2) {
@@ -869,8 +869,8 @@ var require_errors = __commonJS({
     "use strict";
     var kUndiciError = /* @__PURE__ */ Symbol.for("undici.error.UND_ERR");
     var UndiciError = class extends Error {
-      constructor(message, options2) {
-        super(message, options2);
+      constructor(message, options) {
+        super(message, options);
         this.name = "UndiciError";
         this.code = "UND_ERR";
       }
@@ -1190,8 +1190,8 @@ var require_errors = __commonJS({
     };
     var kSecureProxyConnectionError = /* @__PURE__ */ Symbol.for("undici.error.UND_ERR_PRX_TLS");
     var SecureProxyConnectionError = class extends UndiciError {
-      constructor(cause, message, options2 = {}) {
-        super(message, { cause, ...options2 });
+      constructor(cause, message, options = {}) {
+        super(message, { cause, ...options });
         this.name = "SecureProxyConnectionError";
         this.message = message || "Secure Proxy Connection failed";
         this.code = "UND_ERR_PRX_TLS";
@@ -1387,8 +1387,8 @@ var require_constants = __commonJS({
       }
       return buffer;
     }
-    for (let i2 = 0; i2 < wellknownHeaderNames.length; ++i2) {
-      const key = wellknownHeaderNames[i2];
+    for (let i = 0; i < wellknownHeaderNames.length; ++i) {
+      const key = wellknownHeaderNames[i];
       const lowerCasedKey = key.toLowerCase();
       headerNameLowerCasedRecord[key] = headerNameLowerCasedRecord[lowerCasedKey] = lowerCasedKey;
     }
@@ -1531,8 +1531,8 @@ var require_tree = __commonJS({
       }
     };
     var tree = new TernarySearchTree();
-    for (let i2 = 0; i2 < wellknownHeaderNames.length; ++i2) {
-      const key = headerNameLowerCasedRecord[wellknownHeaderNames[i2]];
+    for (let i = 0; i < wellknownHeaderNames.length; ++i) {
+      const key = headerNameLowerCasedRecord[wellknownHeaderNames[i]];
       tree.insert(key, key);
     }
     module2.exports = {
@@ -1754,8 +1754,8 @@ var require_util = __commonJS({
     }
     var KEEPALIVE_TIMEOUT_EXPR = /timeout=(\d+)/;
     function parseKeepAliveTimeout(val) {
-      const m2 = val.match(KEEPALIVE_TIMEOUT_EXPR);
-      return m2 ? parseInt(m2[1], 10) * 1e3 : null;
+      const m = val.match(KEEPALIVE_TIMEOUT_EXPR);
+      return m ? parseInt(m[1], 10) * 1e3 : null;
     }
     function headerNameToString(value) {
       return typeof value === "string" ? headerNameLowerCasedRecord[value] ?? value.toLowerCase() : tree.lookup(value) ?? value.toString("latin1").toLowerCase();
@@ -1765,12 +1765,12 @@ var require_util = __commonJS({
     }
     function parseHeaders(headers, obj) {
       if (obj === void 0) obj = {};
-      for (let i2 = 0; i2 < headers.length; i2 += 2) {
-        const key = headerNameToString(headers[i2]);
+      for (let i = 0; i < headers.length; i += 2) {
+        const key = headerNameToString(headers[i]);
         let val = obj[key];
         if (val !== void 0) {
           if (!Object.hasOwn(obj, key)) {
-            const headersValue = typeof headers[i2 + 1] === "string" ? headers[i2 + 1] : Array.isArray(headers[i2 + 1]) ? headers[i2 + 1].map((x2) => x2.toString("latin1")) : headers[i2 + 1].toString("latin1");
+            const headersValue = typeof headers[i + 1] === "string" ? headers[i + 1] : Array.isArray(headers[i + 1]) ? headers[i + 1].map((x2) => x2.toString("latin1")) : headers[i + 1].toString("latin1");
             if (key === "__proto__") {
               Object.defineProperty(obj, key, {
                 value: headersValue,
@@ -1786,10 +1786,10 @@ var require_util = __commonJS({
               val = [val];
               obj[key] = val;
             }
-            val.push(headers[i2 + 1].toString("latin1"));
+            val.push(headers[i + 1].toString("latin1"));
           }
         } else {
-          const headersValue = typeof headers[i2 + 1] === "string" ? headers[i2 + 1] : Array.isArray(headers[i2 + 1]) ? headers[i2 + 1].map((x2) => x2.toString("latin1")) : headers[i2 + 1].toString("latin1");
+          const headersValue = typeof headers[i + 1] === "string" ? headers[i + 1] : Array.isArray(headers[i + 1]) ? headers[i + 1].map((x2) => x2.toString("latin1")) : headers[i + 1].toString("latin1");
           obj[key] = headersValue;
         }
       }
@@ -1800,13 +1800,13 @@ var require_util = __commonJS({
       const ret = new Array(headersLength);
       let key;
       let val;
-      for (let n2 = 0; n2 < headersLength; n2 += 2) {
-        key = headers[n2];
-        val = headers[n2 + 1];
+      for (let n = 0; n < headersLength; n += 2) {
+        key = headers[n];
+        val = headers[n + 1];
         typeof key !== "string" && (key = key.toString());
         typeof val !== "string" && (val = val.toString("latin1"));
-        ret[n2] = key;
-        ret[n2 + 1] = val;
+        ret[n] = key;
+        ret[n + 1] = val;
       }
       return ret;
     }
@@ -2189,8 +2189,8 @@ var require_util = __commonJS({
     function isValidHTTPToken(characters) {
       if (characters.length >= 12) return tokenRegExp.test(characters);
       if (characters.length === 0) return false;
-      for (let i2 = 0; i2 < characters.length; i2++) {
-        if (validTokenChars[characters.charCodeAt(i2)] !== 1) {
+      for (let i = 0; i < characters.length; i++) {
+        if (validTokenChars[characters.charCodeAt(i)] !== 1) {
           return false;
         }
       }
@@ -2203,11 +2203,11 @@ var require_util = __commonJS({
     var rangeHeaderRegex = /^bytes (\d+)-(\d+)\/(\d+)?$/;
     function parseRangeHeader(range) {
       if (range == null || range === "") return { start: 0, end: null, size: null };
-      const m2 = range ? range.match(rangeHeaderRegex) : null;
-      return m2 ? {
-        start: parseInt(m2[1]),
-        end: m2[2] ? parseInt(m2[2]) : null,
-        size: m2[3] ? parseInt(m2[3]) : null
+      const m = range ? range.match(rangeHeaderRegex) : null;
+      return m ? {
+        start: parseInt(m[1]),
+        end: m[2] ? parseInt(m[2]) : null,
+        size: m[3] ? parseInt(m[3]) : null
       } : null;
     }
     function addListener(obj, name, listener) {
@@ -2646,8 +2646,8 @@ var require_request = __commonJS({
       if (typeof val !== "string" || val.length === 0) {
         return false;
       }
-      for (let i2 = 0; i2 < val.length; i2++) {
-        const charCode = val.charCodeAt(i2);
+      for (let i = 0; i < val.length; i++) {
+        const charCode = val.charCodeAt(i);
         if (charCode < 48 || charCode > 57) {
           return false;
         }
@@ -2768,8 +2768,8 @@ var require_request = __commonJS({
           if (headers.length % 2 !== 0) {
             throw new InvalidArgumentError("headers array must be even");
           }
-          for (let i2 = 0; i2 < headers.length; i2 += 2) {
-            processHeader(this, headers[i2], headers[i2 + 1]);
+          for (let i = 0; i < headers.length; i += 2) {
+            processHeader(this, headers[i], headers[i + 1]);
           }
         } else if (headers && typeof headers === "object") {
           if (hasSafeIterator(headers)) {
@@ -2781,8 +2781,8 @@ var require_request = __commonJS({
             }
           } else {
             const keys = Object.keys(headers);
-            for (let i2 = 0; i2 < keys.length; ++i2) {
-              processHeader(this, keys[i2], headers[keys[i2]]);
+            for (let i = 0; i < keys.length; ++i) {
+              processHeader(this, keys[i], headers[keys[i]]);
             }
           }
         } else if (headers != null) {
@@ -2934,18 +2934,18 @@ var require_request = __commonJS({
       }
       if (Array.isArray(val)) {
         const arr = [];
-        for (let i2 = 0; i2 < val.length; i2++) {
-          if (typeof val[i2] === "string") {
-            if (!isValidHeaderValue(val[i2])) {
+        for (let i = 0; i < val.length; i++) {
+          if (typeof val[i] === "string") {
+            if (!isValidHeaderValue(val[i])) {
               throw new InvalidArgumentError(`invalid ${key} header`);
             }
-            arr.push(val[i2]);
-          } else if (val[i2] === null) {
+            arr.push(val[i]);
+          } else if (val[i] === null) {
             arr.push("");
-          } else if (typeof val[i2] === "object") {
+          } else if (typeof val[i] === "object") {
             throw new InvalidArgumentError(`invalid ${key} header`);
           } else {
-            const str = `${val[i2]}`;
+            const str = `${val[i]}`;
             if (!isValidHeaderValue(str)) {
               throw new InvalidArgumentError(`invalid ${key} header`);
             }
@@ -3313,8 +3313,8 @@ var require_dispatcher_base = __commonJS({
         const onClosed = () => {
           const callbacks = this[kOnClosed];
           this[kOnClosed] = null;
-          for (let i2 = 0; i2 < callbacks.length; i2++) {
-            callbacks[i2](null, null);
+          for (let i = 0; i < callbacks.length; i++) {
+            callbacks[i](null, null);
           }
         };
         this[kClose]().then(() => this.destroy()).then(() => queueMicrotask(onClosed));
@@ -3351,8 +3351,8 @@ var require_dispatcher_base = __commonJS({
         const onDestroyed = () => {
           const callbacks = this[kOnDestroyed];
           this[kOnDestroyed] = null;
-          for (let i2 = 0; i2 < callbacks.length; i2++) {
-            callbacks[i2](null, null);
+          for (let i = 0; i < callbacks.length; i++) {
+            callbacks[i](null, null);
           }
         };
         this[kDestroy](err).then(() => queueMicrotask(onDestroyed));
@@ -3443,7 +3443,7 @@ var require_connect = __commonJS({
       if (maxCachedSessions != null && (!Number.isInteger(maxCachedSessions) || maxCachedSessions < 0)) {
         throw new InvalidArgumentError("maxCachedSessions must be a positive integer or zero");
       }
-      const options2 = { path: socketPath, ...opts };
+      const options = { path: socketPath, ...opts };
       const sessionCache = new SessionCache(maxCachedSessions == null ? 100 : maxCachedSessions);
       timeout = timeout == null ? 1e4 : timeout;
       allowH2 = allowH2 != null ? allowH2 : false;
@@ -3453,7 +3453,7 @@ var require_connect = __commonJS({
           if (!tls) {
             tls = __require("node:tls");
           }
-          servername = servername || options2.servername || util.getServerName(host) || null;
+          servername = servername || options.servername || util.getServerName(host) || null;
           const sessionKey = servername || hostname;
           assert(sessionKey);
           const session = customSession || sessionCache.get(sessionKey) || null;
@@ -3461,7 +3461,7 @@ var require_connect = __commonJS({
           socket = tls.connect({
             highWaterMark: 16384,
             // TLS in node can't have bigger HWM anyway...
-            ...options2,
+            ...options,
             servername,
             session,
             localAddress,
@@ -3480,7 +3480,7 @@ var require_connect = __commonJS({
           socket = net.connect({
             highWaterMark: 64 * 1024,
             // Same as nodejs fs streams.
-            ...options2,
+            ...options,
             localAddress,
             port,
             host: hostname
@@ -3489,8 +3489,8 @@ var require_connect = __commonJS({
             socket.alpnProtocol = "h2";
           }
         }
-        if (options2.keepAlive == null || options2.keepAlive) {
-          const keepAliveInitialDelay = options2.keepAliveInitialDelay === void 0 ? 6e4 : options2.keepAliveInitialDelay;
+        if (options.keepAlive == null || options.keepAlive) {
+          const keepAliveInitialDelay = options.keepAliveInitialDelay === void 0 ? 6e4 : options.keepAliveInitialDelay;
           socket.setKeepAlive(true, keepAliveInitialDelay);
         }
         const clearConnectTimeout = util.setupConnectTimeout(new WeakRef(socket), { timeout, hostname, port });
@@ -3985,9 +3985,9 @@ var require_constants2 = __commonJS({
       exports.STATUSES.NETWORK_CONNECT_TIMEOUT
     ];
     exports.ALPHA = [];
-    for (let i2 = "A".charCodeAt(0); i2 <= "Z".charCodeAt(0); i2++) {
-      exports.ALPHA.push(String.fromCharCode(i2));
-      exports.ALPHA.push(String.fromCharCode(i2 + 32));
+    for (let i = "A".charCodeAt(0); i <= "Z".charCodeAt(0); i++) {
+      exports.ALPHA.push(String.fromCharCode(i));
+      exports.ALPHA.push(String.fromCharCode(i + 32));
     }
     exports.NUM_MAP = {
       0: 0,
@@ -4091,24 +4091,24 @@ var require_constants2 = __commonJS({
       "~"
     ].concat(exports.ALPHANUM);
     exports.HEADER_CHARS = ["	"];
-    for (let i2 = 32; i2 <= 255; i2++) {
-      if (i2 !== 127) {
-        exports.HEADER_CHARS.push(i2);
+    for (let i = 32; i <= 255; i++) {
+      if (i !== 127) {
+        exports.HEADER_CHARS.push(i);
       }
     }
     exports.CONNECTION_TOKEN_CHARS = exports.HEADER_CHARS.filter((c2) => c2 !== 44);
     exports.QUOTED_STRING = ["	", " "];
-    for (let i2 = 33; i2 <= 255; i2++) {
-      if (i2 !== 34 && i2 !== 92) {
-        exports.QUOTED_STRING.push(i2);
+    for (let i = 33; i <= 255; i++) {
+      if (i !== 34 && i !== 92) {
+        exports.QUOTED_STRING.push(i);
       }
     }
     exports.HTAB_SP_VCHAR_OBS_TEXT = ["	", " "];
-    for (let i2 = 33; i2 <= 126; i2++) {
-      exports.HTAB_SP_VCHAR_OBS_TEXT.push(i2);
+    for (let i = 33; i <= 126; i++) {
+      exports.HTAB_SP_VCHAR_OBS_TEXT.push(i);
     }
-    for (let i2 = 128; i2 <= 255; i2++) {
-      exports.HTAB_SP_VCHAR_OBS_TEXT.push(i2);
+    for (let i = 128; i <= 255; i++) {
+      exports.HTAB_SP_VCHAR_OBS_TEXT.push(i);
     }
     exports.MAJOR = exports.NUM_MAP;
     exports.MINOR = exports.MAJOR;
@@ -4528,13 +4528,13 @@ var require_infra = __commonJS({
         return String.fromCharCode.apply(null, input);
       }
       let result = "";
-      let i2 = 0;
+      let i = 0;
       let addition = (2 << 15) - 1;
-      while (i2 < length) {
-        if (i2 + addition > length) {
-          addition = length - i2;
+      while (i < length) {
+        if (i + addition > length) {
+          addition = length - i;
         }
-        result += String.fromCharCode.apply(null, input.subarray(i2, i2 += addition));
+        result += String.fromCharCode.apply(null, input.subarray(i, i += addition));
       }
       return result;
     }
@@ -4660,18 +4660,18 @@ var require_data_url = __commonJS({
       const length = input.length;
       const output = new Uint8Array(length);
       let j2 = 0;
-      let i2 = 0;
-      while (i2 < length) {
-        const byte = input[i2];
+      let i = 0;
+      while (i < length) {
+        const byte = input[i];
         if (byte !== 37) {
           output[j2++] = byte;
-        } else if (byte === 37 && !(isHexCharByte(input[i2 + 1]) && isHexCharByte(input[i2 + 2]))) {
+        } else if (byte === 37 && !(isHexCharByte(input[i + 1]) && isHexCharByte(input[i + 2]))) {
           output[j2++] = 37;
         } else {
-          output[j2++] = hexByteToNumber(input[i2 + 1]) << 4 | hexByteToNumber(input[i2 + 2]);
-          i2 += 2;
+          output[j2++] = hexByteToNumber(input[i + 1]) << 4 | hexByteToNumber(input[i + 2]);
+          i += 2;
         }
-        ++i2;
+        ++i;
       }
       return length === j2 ? output : output.subarray(0, j2);
     }
@@ -4732,27 +4732,27 @@ var require_data_url = __commonJS({
         if (position.position >= input.length) {
           break;
         }
-        let parameterValue = null;
+        let parameterValue2 = null;
         if (input[position.position] === '"') {
-          parameterValue = collectAnHTTPQuotedString(input, position, true);
+          parameterValue2 = collectAnHTTPQuotedString(input, position, true);
           collectASequenceOfCodePointsFast(
             ";",
             input,
             position
           );
         } else {
-          parameterValue = collectASequenceOfCodePointsFast(
+          parameterValue2 = collectASequenceOfCodePointsFast(
             ";",
             input,
             position
           );
-          parameterValue = removeHTTPWhitespace(parameterValue, false, true);
-          if (parameterValue.length === 0) {
+          parameterValue2 = removeHTTPWhitespace(parameterValue2, false, true);
+          if (parameterValue2.length === 0) {
             continue;
           }
         }
-        if (parameterName.length !== 0 && HTTP_TOKEN_CODEPOINTS.test(parameterName) && (parameterValue.length === 0 || HTTP_QUOTED_STRING_TOKENS.test(parameterValue)) && !mimeType.parameters.has(parameterName)) {
-          mimeType.parameters.set(parameterName, parameterValue);
+        if (parameterName.length !== 0 && HTTP_TOKEN_CODEPOINTS.test(parameterName) && (parameterValue2.length === 0 || HTTP_QUOTED_STRING_TOKENS.test(parameterValue2)) && !mimeType.parameters.has(parameterName)) {
+          mimeType.parameters.set(parameterName, parameterValue2);
         }
       }
       return mimeType;
@@ -5149,12 +5149,12 @@ var require_webidl = __commonJS({
       }
       return x2;
     };
-    webidl.util.IntegerPart = function(n2) {
-      const r2 = Math.floor(Math.abs(n2));
-      if (n2 < 0) {
-        return -1 * r2;
+    webidl.util.IntegerPart = function(n) {
+      const r = Math.floor(Math.abs(n));
+      if (n < 0) {
+        return -1 * r;
       }
-      return r2;
+      return r;
     };
     webidl.util.Stringify = function(V2) {
       const type = webidl.util.Type(V2);
@@ -5265,8 +5265,8 @@ var require_webidl = __commonJS({
             message: `Expected ${dictionary} to be one of: Null, Undefined, Object.`
           });
         }
-        for (const options2 of converters) {
-          const { key, defaultValue, required, converter } = options2;
+        for (const options of converters) {
+          const { key, defaultValue, required, converter } = options;
           if (required === true) {
             if (dictionary == null || !Object.hasOwn(dictionary, key)) {
               throw webidl.errors.exception({
@@ -5282,10 +5282,10 @@ var require_webidl = __commonJS({
           }
           if (required || hasDefault || value !== void 0) {
             value = converter(value, prefix, `${argument}.${key}`);
-            if (options2.allowedValues && !options2.allowedValues.includes(value)) {
+            if (options.allowedValues && !options.allowedValues.includes(value)) {
               throw webidl.errors.exception({
                 header: prefix,
-                message: `${value} is not an accepted type. Expected one of ${options2.allowedValues.join(", ")}.`
+                message: `${value} is not an accepted type. Expected one of ${options.allowedValues.join(", ")}.`
               });
             }
             dict[key] = value;
@@ -5604,8 +5604,8 @@ var require_util2 = __commonJS({
       return location;
     }
     function isValidEncodedURL(url2) {
-      for (let i2 = 0; i2 < url2.length; ++i2) {
-        const code = url2.charCodeAt(i2);
+      for (let i = 0; i < url2.length; ++i) {
+        const code = url2.charCodeAt(i);
         if (code > 126 || // Non-US-ASCII + DEL
         code < 32) {
           return false;
@@ -5630,8 +5630,8 @@ var require_util2 = __commonJS({
       return object instanceof Error || (object?.constructor?.name === "Error" || object?.constructor?.name === "DOMException");
     }
     function isValidReasonPhrase(statusText) {
-      for (let i2 = 0; i2 < statusText.length; ++i2) {
-        const c2 = statusText.charCodeAt(i2);
+      for (let i = 0; i < statusText.length; ++i) {
+        const c2 = statusText.charCodeAt(i);
         if (!(c2 === 9 || // HTAB
         c2 >= 32 && c2 <= 126 || // SP / VCHAR
         c2 >= 128 && c2 <= 255)) {
@@ -5648,8 +5648,8 @@ var require_util2 = __commonJS({
       const policyHeader = (actualResponse.headersList.get("referrer-policy", true) ?? "").split(",");
       let policy = "";
       if (policyHeader.length) {
-        for (let i2 = policyHeader.length; i2 !== 0; i2--) {
-          const token = policyHeader[i2 - 1].trim();
+        for (let i = policyHeader.length; i !== 0; i--) {
+          const token = policyHeader[i - 1].trim();
           if (referrerPolicyTokens.has(token)) {
             policy = token;
             break;
@@ -6342,7 +6342,7 @@ var require_formdata = __commonJS({
     var { kEnumerableProperty } = require_util();
     var { webidl } = require_webidl();
     var nodeUtil = __require("node:util");
-    var FormData = class _FormData {
+    var FormData2 = class _FormData {
       #state = [];
       constructor(form = void 0) {
         webidl.util.markAsUncloneable(this);
@@ -6427,7 +6427,7 @@ var require_formdata = __commonJS({
           this.#state.push(entry);
         }
       }
-      [nodeUtil.inspect.custom](depth, options2) {
+      [nodeUtil.inspect.custom](depth, options) {
         const state = this.#state.reduce((a2, b2) => {
           if (a2[b2.name]) {
             if (Array.isArray(a2[b2.name])) {
@@ -6440,9 +6440,9 @@ var require_formdata = __commonJS({
           }
           return a2;
         }, { __proto__: null });
-        options2.depth ??= depth;
-        options2.colors ??= true;
-        const output = nodeUtil.formatWithOptions(options2, state);
+        options.depth ??= depth;
+        options.colors ??= true;
+        const output = nodeUtil.formatWithOptions(options, state);
         return `FormData ${output.slice(output.indexOf("]") + 2)}`;
       }
       /**
@@ -6459,11 +6459,11 @@ var require_formdata = __commonJS({
         formData.#state = newState;
       }
     };
-    var { getFormDataState, setFormDataState } = FormData;
-    Reflect.deleteProperty(FormData, "getFormDataState");
-    Reflect.deleteProperty(FormData, "setFormDataState");
-    iteratorMixin("FormData", FormData, getFormDataState, "name", "value");
-    Object.defineProperties(FormData.prototype, {
+    var { getFormDataState, setFormDataState } = FormData2;
+    Reflect.deleteProperty(FormData2, "getFormDataState");
+    Reflect.deleteProperty(FormData2, "setFormDataState");
+    iteratorMixin("FormData", FormData2, getFormDataState, "name", "value");
+    Object.defineProperties(FormData2.prototype, {
       append: kEnumerableProperty,
       delete: kEnumerableProperty,
       get: kEnumerableProperty,
@@ -6482,17 +6482,17 @@ var require_formdata = __commonJS({
           value = new File([value], "blob", { type: value.type });
         }
         if (filename !== void 0) {
-          const options2 = {
+          const options = {
             type: value.type,
             lastModified: value.lastModified
           };
-          value = new File([value], filename, options2);
+          value = new File([value], filename, options);
         }
       }
       return { name, value };
     }
-    webidl.is.FormData = webidl.util.MakeTypeAssertion(FormData);
-    module2.exports = { FormData, makeEntry, setFormDataState };
+    webidl.is.FormData = webidl.util.MakeTypeAssertion(FormData2);
+    module2.exports = { FormData: FormData2, makeEntry, setFormDataState };
   }
 });
 
@@ -6510,8 +6510,8 @@ var require_formdata_parser = __commonJS({
     var decoder = new TextDecoder();
     var decoderIgnoreBOM = new TextDecoder("utf-8", { ignoreBOM: true });
     function isAsciiString(chars) {
-      for (let i2 = 0; i2 < chars.length; ++i2) {
-        if ((chars.charCodeAt(i2) & ~127) !== 0) {
+      for (let i = 0; i < chars.length; ++i) {
+        if ((chars.charCodeAt(i) & ~127) !== 0) {
           return false;
         }
       }
@@ -6522,8 +6522,8 @@ var require_formdata_parser = __commonJS({
       if (length < 27 || length > 70) {
         return false;
       }
-      for (let i2 = 0; i2 < length; ++i2) {
-        const cp = boundary.charCodeAt(i2);
+      for (let i = 0; i < length; ++i) {
+        const cp = boundary.charCodeAt(i);
         if (!(cp >= 48 && cp <= 57 || cp >= 65 && cp <= 90 || cp >= 97 && cp <= 122 || cp === 39 || cp === 45 || cp === 95)) {
           return false;
         }
@@ -6784,8 +6784,8 @@ var require_formdata_parser = __commonJS({
       if (buffer.length < start.length) {
         return false;
       }
-      for (let i2 = 0; i2 < start.length; i2++) {
-        if (start[i2] !== buffer[position.position + i2]) {
+      for (let i = 0; i < start.length; i++) {
+        if (start[i] !== buffer[position.position + i]) {
           return false;
         }
       }
@@ -6856,7 +6856,7 @@ var require_body = __commonJS({
       fullyReadBody,
       extractMimeType
     } = require_util2();
-    var { FormData, setFormDataState } = require_formdata();
+    var { FormData: FormData2, setFormDataState } = require_formdata();
     var { webidl } = require_webidl();
     var assert = __require("node:assert");
     var { isErrored, isDisturbed } = __require("node:stream");
@@ -7049,13 +7049,13 @@ Content-Type: ${value.type || "application/octet-stream"}\r
               switch (mimeType.essence) {
                 case "multipart/form-data": {
                   const parsed = multipartFormDataParser(value, mimeType);
-                  const fd = new FormData();
+                  const fd = new FormData2();
                   setFormDataState(fd, parsed);
                   return fd;
                 }
                 case "application/x-www-form-urlencoded": {
                   const entries = new URLSearchParams(value.toString());
-                  const fd = new FormData();
+                  const fd = new FormData2();
                   for (const [name, value2] of entries) {
                     fd.append(name, value2);
                   }
@@ -7196,7 +7196,7 @@ var require_client_h1 = __commonJS({
       let mod;
       let useWasmSIMD = true;
       if (process.arch === "ppc64") {
-        const [major, minor] = process.versions.node.split(".").map((n2) => parseInt(n2, 10));
+        const [major, minor] = process.versions.node.split(".").map((n) => parseInt(n, 10));
         if (major < 24 || major === 24 && minor < 12) {
           useWasmSIMD = false;
         }
@@ -7892,8 +7892,8 @@ var require_client_h1 = __commonJS({
       if (client.destroyed) {
         assert(client[kPending] === 0);
         const requests = client[kQueue].splice(client[kRunningIdx]);
-        for (let i2 = 0; i2 < requests.length; i2++) {
-          const request = requests[i2];
+        for (let i = 0; i < requests.length; i++) {
+          const request = requests[i];
           util.errorRequest(client, request, err);
         }
       } else if (client[kRunning] > 0 && err.code !== "UND_ERR_INFO") {
@@ -8074,12 +8074,12 @@ upgrade: ${upgrade}\r
         header += "connection: close\r\n";
       }
       if (Array.isArray(headers)) {
-        for (let n2 = 0; n2 < headers.length; n2 += 2) {
-          const key = headers[n2 + 0];
-          const val = headers[n2 + 1];
+        for (let n = 0; n < headers.length; n += 2) {
+          const key = headers[n + 0];
+          const val = headers[n + 1];
           if (Array.isArray(val)) {
-            for (let i2 = 0; i2 < val.length; i2++) {
-              header += `${key}: ${val[i2]}\r
+            for (let i = 0; i < val.length; i++) {
+              header += `${key}: ${val[i]}\r
 `;
             }
           } else {
@@ -8154,8 +8154,8 @@ upgrade: ${upgrade}\r
         if (!err) {
           try {
             writer.end();
-          } catch (er) {
-            err = er;
+          } catch (er2) {
+            err = er2;
           }
         }
         writer.destroy(err);
@@ -8695,8 +8695,8 @@ var require_client_h2 = __commonJS({
       if (client.destroyed) {
         assert(client[kPending] === 0);
         const requests = client[kQueue].splice(client[kRunningIdx]);
-        for (let i2 = 0; i2 < requests.length; i2++) {
-          const request = requests[i2];
+        for (let i = 0; i < requests.length; i++) {
+          const request = requests[i];
           if (request != null) {
             util.errorRequest(client, request, err);
           }
@@ -8740,9 +8740,9 @@ var require_client_h2 = __commonJS({
         return false;
       }
       const headers = {};
-      for (let n2 = 0; n2 < reqHeaders.length; n2 += 2) {
-        const key = reqHeaders[n2 + 0];
-        const val = reqHeaders[n2 + 1];
+      for (let n = 0; n < reqHeaders.length; n += 2) {
+        const key = reqHeaders[n + 0];
+        const val = reqHeaders[n + 1];
         if (key === "cookie") {
           if (headers[key] != null) {
             headers[key] = Array.isArray(headers[key]) ? (headers[key].push(val), headers[key]) : [headers[key], val];
@@ -8752,11 +8752,11 @@ var require_client_h2 = __commonJS({
           continue;
         }
         if (Array.isArray(val)) {
-          for (let i2 = 0; i2 < val.length; i2++) {
+          for (let i = 0; i < val.length; i++) {
             if (headers[key]) {
-              headers[key] += `, ${val[i2]}`;
+              headers[key] += `, ${val[i]}`;
             } else {
-              headers[key] = val[i2];
+              headers[key] = val[i];
             }
           }
         } else if (headers[key]) {
@@ -9465,8 +9465,8 @@ var require_client = __commonJS({
       [kDestroy](err) {
         return new Promise((resolve3) => {
           const requests = this[kQueue].splice(this[kPendingIdx]);
-          for (let i2 = 0; i2 < requests.length; i2++) {
-            const request = requests[i2];
+          for (let i = 0; i < requests.length; i++) {
+            const request = requests[i];
             if (request != null) {
               util.errorRequest(this, request, err);
             }
@@ -9492,8 +9492,8 @@ var require_client = __commonJS({
       if (client[kRunning] === 0 && err.code !== "UND_ERR_INFO" && err.code !== "UND_ERR_SOCKET") {
         assert(client[kPendingIdx] === client[kRunningIdx]);
         const requests = client[kQueue].splice(client[kRunningIdx]);
-        for (let i2 = 0; i2 < requests.length; i2++) {
-          const request = requests[i2];
+        for (let i = 0; i < requests.length; i++) {
+          const request = requests[i];
           if (request != null) {
             util.errorRequest(client, request, err);
           }
@@ -9813,8 +9813,8 @@ var require_pool_base = __commonJS({
         }
         if (this[kClosedResolve] && queue.isEmpty()) {
           const closeAll = [];
-          for (let i2 = 0; i2 < this[kClients].length; i2++) {
-            const client2 = this[kClients][i2];
+          for (let i = 0; i < this[kClients].length; i++) {
+            const client2 = this[kClients][i];
             if (!client2.destroyed) {
               closeAll.push(client2.close());
             }
@@ -9875,8 +9875,8 @@ var require_pool_base = __commonJS({
       [kClose]() {
         if (this[kQueue].isEmpty()) {
           const closeAll = [];
-          for (let i2 = 0; i2 < this[kClients].length; i2++) {
-            const client = this[kClients][i2];
+          for (let i = 0; i < this[kClients].length; i++) {
+            const client = this[kClients][i];
             if (!client.destroyed) {
               closeAll.push(client.close());
             }
@@ -9897,8 +9897,8 @@ var require_pool_base = __commonJS({
           item.handler.onError(err);
         }
         const destroyAll = new Array(this[kClients].length);
-        for (let i2 = 0; i2 < this[kClients].length; i2++) {
-          destroyAll[i2] = this[kClients][i2].destroy(err);
+        for (let i = 0; i < this[kClients].length; i++) {
+          destroyAll[i] = this[kClients][i].destroy(err);
         }
         return Promise.all(destroyAll);
       }
@@ -9985,7 +9985,7 @@ var require_pool = __commonJS({
         autoSelectFamilyAttemptTimeout,
         allowH2,
         clientTtl,
-        ...options2
+        ...options
       } = {}) {
         if (connections != null && (!Number.isFinite(connections) || connections < 0)) {
           throw new InvalidArgumentError("invalid connections");
@@ -10007,11 +10007,11 @@ var require_pool = __commonJS({
             ...connect
           });
         }
-        super(options2);
+        super(options);
         this[kConnections] = connections || null;
         this[kUrl] = util.parseOrigin(origin);
-        this[kOptions] = { ...util.deepClone(options2), connect, allowH2, clientTtl, socketPath };
-        this[kOptions].interceptors = options2.interceptors ? { ...options2.interceptors } : void 0;
+        this[kOptions] = { ...util.deepClone(options), connect, allowH2, clientTtl, socketPath };
+        this[kOptions].interceptors = options.interceptors ? { ...options.interceptors } : void 0;
         this[kFactory] = factory;
         this.on("connect", (origin2, targets) => {
           if (clientTtl != null && clientTtl > 0) {
@@ -10079,9 +10079,9 @@ var require_balanced_pool = __commonJS({
     function getGreatestCommonDivisor(a2, b2) {
       if (a2 === 0) return b2;
       while (b2 !== 0) {
-        const t2 = b2;
+        const t = b2;
         b2 = a2 % b2;
-        a2 = t2;
+        a2 = t;
       }
       return a2;
     }
@@ -10140,8 +10140,8 @@ var require_balanced_pool = __commonJS({
       }
       _updateBalancedPoolStats() {
         let result = 0;
-        for (let i2 = 0; i2 < this[kClients].length; i2++) {
-          result = getGreatestCommonDivisor(this[kClients][i2][kWeight], result);
+        for (let i = 0; i < this[kClients].length; i++) {
+          result = getGreatestCommonDivisor(this[kClients][i][kWeight], result);
         }
         this[kGreatestCommonDivisor] = result;
       }
@@ -10238,7 +10238,7 @@ var require_round_robin_pool = __commonJS({
         autoSelectFamilyAttemptTimeout,
         allowH2,
         clientTtl,
-        ...options2
+        ...options
       } = {}) {
         if (connections != null && (!Number.isFinite(connections) || connections < 0)) {
           throw new InvalidArgumentError("invalid connections");
@@ -10263,8 +10263,8 @@ var require_round_robin_pool = __commonJS({
         super();
         this[kConnections] = connections || null;
         this[kUrl] = util.parseOrigin(origin);
-        this[kOptions] = { ...util.deepClone(options2), connect, allowH2, clientTtl, socketPath };
-        this[kOptions].interceptors = options2.interceptors ? { ...options2.interceptors } : void 0;
+        this[kOptions] = { ...util.deepClone(options), connect, allowH2, clientTtl, socketPath };
+        this[kOptions].interceptors = options.interceptors ? { ...options.interceptors } : void 0;
         this[kFactory] = factory;
         this[kIndex] = -1;
         this.on("connect", (origin2, targets) => {
@@ -10337,7 +10337,7 @@ var require_agent = __commonJS({
       return opts && opts.connections === 1 ? new Client2(origin, opts) : new Pool(origin, opts);
     }
     var Agent2 = class extends DispatcherBase {
-      constructor({ factory = defaultFactory, maxOrigins = Infinity, connect, tls, ...options2 } = {}) {
+      constructor({ factory = defaultFactory, maxOrigins = Infinity, connect, tls, ...options } = {}) {
         if (typeof factory !== "function") {
           throw new InvalidArgumentError("factory must be a function.");
         }
@@ -10347,14 +10347,14 @@ var require_agent = __commonJS({
         if (typeof maxOrigins !== "number" || Number.isNaN(maxOrigins) || maxOrigins <= 0) {
           throw new InvalidArgumentError("maxOrigins must be a number greater than 0");
         }
-        super(options2);
+        super(options);
         if (connect && typeof connect !== "function") {
           connect = { ...connect };
         }
         if (tls && typeof tls !== "function") {
           tls = { ...tls };
         }
-        this[kOptions] = { ...util.deepClone(options2), maxOrigins, connect, tls };
+        this[kOptions] = { ...util.deepClone(options), maxOrigins, connect, tls };
         this[kFactory] = factory;
         this[kClients] = /* @__PURE__ */ new Map();
         this[kOrigins] = /* @__PURE__ */ new Set();
@@ -10516,8 +10516,8 @@ var require_socks5_utils = __commonJS({
         }
       } else {
         const parts = normalizedAddress.split(":");
-        for (let i2 = 0; i2 < parts.length; i2++) {
-          buffer.writeUInt16BE(parseInt(parts[i2], 16), i2 * 2);
+        for (let i = 0; i < parts.length; i++) {
+          buffer.writeUInt16BE(parseInt(parts[i], 16), i * 2);
         }
       }
       return buffer;
@@ -10565,8 +10565,8 @@ var require_socks5_utils = __commonJS({
             throw new InvalidArgumentError("Buffer too small for IPv6 address");
           }
           const parts = [];
-          for (let i2 = 0; i2 < 8; i2++) {
-            const value = buffer.readUInt16BE(currentOffset + i2 * 2);
+          for (let i = 0; i < 8; i++) {
+            const value = buffer.readUInt16BE(currentOffset + i * 2);
             parts.push(value.toString(16));
           }
           address = parts.join(":");
@@ -10663,20 +10663,20 @@ var require_socks5_client = __commonJS({
       CLOSED: "closed"
     };
     var Socks5Client = class extends EventEmitter {
-      constructor(socket, options2 = {}) {
+      constructor(socket, options = {}) {
         super();
         if (!socket) {
           throw new InvalidArgumentError("socket is required");
         }
         this.socket = socket;
-        this.options = options2;
+        this.options = options;
         this.state = STATES.INITIAL;
         this.buffer = EMPTY_BUFFER;
         this.onSocketData = this.onData.bind(this);
         this.onSocketError = this.onError.bind(this);
         this.onSocketClose = this.onClose.bind(this);
         this.authMethods = [];
-        if (options2.username && options2.password) {
+        if (options.username && options.password) {
           this.authMethods.push(AUTH_METHODS.USERNAME_PASSWORD);
         }
         this.authMethods.push(AUTH_METHODS.NO_AUTH);
@@ -10747,8 +10747,8 @@ var require_socks5_client = __commonJS({
         const request = Buffer2.alloc(2 + this.authMethods.length);
         request[0] = SOCKS_VERSION;
         request[1] = this.authMethods.length;
-        this.authMethods.forEach((method, i2) => {
-          request[2 + i2] = method;
+        this.authMethods.forEach((method, i) => {
+          request[2 + i] = method;
         });
         this.socket.write(request);
       }
@@ -10895,8 +10895,8 @@ var require_socks5_client = __commonJS({
           offset += domainLength;
         } else if (addressType === ADDRESS_TYPES.IPV6) {
           const parts = [];
-          for (let i2 = 0; i2 < 8; i2++) {
-            const value = this.buffer.readUInt16BE(offset + i2 * 2);
+          for (let i = 0; i < 8; i++) {
+            const value = this.buffer.readUInt16BE(offset + i * 2);
             parts.push(value.toString(16));
           }
           boundAddress = parts.join(":");
@@ -10969,7 +10969,7 @@ var require_socks5_proxy_agent = __commonJS({
     var kRequestTls = /* @__PURE__ */ Symbol("request tls settings");
     var experimentalWarningEmitted = false;
     var Socks5ProxyAgent = class extends DispatcherBase {
-      constructor(proxyUrl, options2 = {}) {
+      constructor(proxyUrl, options = {}) {
         super();
         if (!experimentalWarningEmitted) {
           process.emitWarning(
@@ -10986,16 +10986,16 @@ var require_socks5_proxy_agent = __commonJS({
           throw new InvalidArgumentError("Proxy URL must use socks5:// or socks:// protocol");
         }
         this[kProxyUrl] = url2;
-        this[kProxyHeaders] = options2.headers || {};
-        this[kProxyProtocol] = options2.proxyTls ? "https:" : "http:";
-        this[kRequestTls] = options2.requestTls;
+        this[kProxyHeaders] = options.headers || {};
+        this[kProxyProtocol] = options.proxyTls ? "https:" : "http:";
+        this[kRequestTls] = options.requestTls;
         this[kProxyAuth] = {
-          username: options2.username || (url2.username ? decodeURIComponent(url2.username) : null),
-          password: options2.password || (url2.password ? decodeURIComponent(url2.password) : null)
+          username: options.username || (url2.username ? decodeURIComponent(url2.username) : null),
+          password: options.password || (url2.password ? decodeURIComponent(url2.password) : null)
         };
-        this[kConnector] = options2.connect || buildConnector({
-          ...options2.proxyTls,
-          servername: options2.proxyTls?.servername || url2.hostname
+        this[kConnector] = options.connect || buildConnector({
+          ...options.proxyTls,
+          servername: options.proxyTls?.servername || url2.hostname
         });
         this[kPools] = /* @__PURE__ */ new Map();
       }
@@ -11258,7 +11258,7 @@ var require_proxy_agent = __commonJS({
         const connect = buildConnector({ ...opts.proxyTls });
         this[kConnectEndpoint] = buildConnector({ ...opts.requestTls });
         const agentFactory = opts.factory || defaultAgentFactory;
-        const factory = (origin2, options2) => {
+        const factory = (origin2, options) => {
           const { protocol: protocol2 } = new URL(origin2);
           if (this[kProxy].protocol === "socks5:" || this[kProxy].protocol === "socks:") {
             return new Socks5ProxyAgent(this[kProxy].uri, {
@@ -11278,7 +11278,7 @@ var require_proxy_agent = __commonJS({
               factory: agentFactory
             });
           }
-          return agentFactory(origin2, options2);
+          return agentFactory(origin2, options);
         };
         if (protocol === "socks5:" || protocol === "socks:") {
           this[kClient] = null;
@@ -11389,8 +11389,8 @@ var require_proxy_agent = __commonJS({
     function buildHeaders(headers) {
       if (Array.isArray(headers)) {
         const headersPair = {};
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          headersPair[headers[i2]] = headers[i2 + 1];
+        for (let i = 0; i < headers.length; i += 2) {
+          headersPair[headers[i]] = headers[i + 1];
         }
         return headersPair;
       }
@@ -11443,8 +11443,8 @@ var require_env_http_proxy_agent = __commonJS({
       }
       [kDispatch](opts, handler) {
         const url2 = new URL(opts.origin);
-        const agent = this.#getProxyAgentForUrl(url2);
-        return agent.dispatch(opts, handler);
+        const agent2 = this.#getProxyAgentForUrl(url2);
+        return agent2.dispatch(opts, handler);
       }
       [kClose]() {
         return Promise.all([
@@ -11482,8 +11482,8 @@ var require_env_http_proxy_agent = __commonJS({
         if (this.#noProxyValue === "*") {
           return false;
         }
-        for (let i2 = 0; i2 < this.#noProxyEntries.length; i2++) {
-          const entry = this.#noProxyEntries[i2];
+        for (let i = 0; i < this.#noProxyEntries.length; i++) {
+          const entry = this.#noProxyEntries[i];
           if (entry.port && entry.port !== port) {
             continue;
           }
@@ -11500,8 +11500,8 @@ var require_env_http_proxy_agent = __commonJS({
         const noProxyValue = this.#opts.noProxy ?? this.#noProxyEnv;
         const noProxySplit = noProxyValue.split(/[,\s]/);
         const noProxyEntries = [];
-        for (let i2 = 0; i2 < noProxySplit.length; i2++) {
-          const entry = noProxySplit[i2];
+        for (let i = 0; i < noProxySplit.length; i++) {
+          const entry = noProxySplit[i];
           if (!entry) {
             continue;
           }
@@ -11943,10 +11943,10 @@ var require_retry_agent = __commonJS({
     var RetryAgent = class extends Dispatcher {
       #agent = null;
       #options = null;
-      constructor(agent, options2 = {}) {
-        super(options2);
-        this.#agent = agent;
-        this.#options = options2;
+      constructor(agent2, options = {}) {
+        super(options);
+        this.#agent = agent2;
+        this.#options = options;
       }
       dispatch(opts, handler) {
         const retry = new RetryHandler({
@@ -12320,8 +12320,8 @@ var require_readable = __commonJS({
       if (state.bufferIndex) {
         const start = state.bufferIndex;
         const end = state.buffer.length;
-        for (let n2 = start; n2 < end; n2++) {
-          consumePush(consume2, state.buffer[n2]);
+        for (let n = start; n < end; n++) {
+          consumePush(consume2, state.buffer[n]);
         }
       } else {
         for (const chunk of state.buffer) {
@@ -12361,8 +12361,8 @@ var require_readable = __commonJS({
       }
       const buffer = new Uint8Array(Buffer.allocUnsafeSlow(length).buffer);
       let offset = 0;
-      for (let i2 = 0; i2 < chunks.length; ++i2) {
-        const chunk = chunks[i2];
+      for (let i = 0; i < chunks.length; ++i) {
+        const chunk = chunks[i];
         buffer.set(chunk, offset);
         offset += chunk.length;
       }
@@ -13280,7 +13280,7 @@ var require_mock_utils = __commonJS({
       kTotalDispatchCount
     } = require_mock_symbols();
     var { serializePathWithQuery } = require_util();
-    var { STATUS_CODES } = __require("node:http");
+    var { STATUS_CODES: STATUS_CODES2 } = __require("node:http");
     var {
       types: {
         isPromise
@@ -13308,9 +13308,9 @@ var require_mock_utils = __commonJS({
     }
     function getHeaderByName(headers, key) {
       if (Array.isArray(headers)) {
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          if (headers[i2].toLocaleLowerCase() === key.toLocaleLowerCase()) {
-            return headers[i2 + 1];
+        for (let i = 0; i < headers.length; i += 2) {
+          if (headers[i].toLocaleLowerCase() === key.toLocaleLowerCase()) {
+            return headers[i + 1];
           }
         }
         return void 0;
@@ -13473,8 +13473,8 @@ var require_mock_utils = __commonJS({
     function generateKeyValues(data) {
       const keys = Object.keys(data);
       const result = [];
-      for (let i2 = 0; i2 < keys.length; ++i2) {
-        const key = keys[i2];
+      for (let i = 0; i < keys.length; ++i) {
+        const key = keys[i];
         const value = data[key];
         const name = Buffer.from(`${key}`);
         if (Array.isArray(value)) {
@@ -13488,7 +13488,7 @@ var require_mock_utils = __commonJS({
       return result;
     }
     function getStatusText(statusCode) {
-      return STATUS_CODES[statusCode] || "unknown";
+      return STATUS_CODES2[statusCode] || "unknown";
     }
     async function getResponse(body) {
       const buffers = [];
@@ -13560,16 +13560,16 @@ var require_mock_utils = __commonJS({
       return true;
     }
     function buildMockDispatch() {
-      const agent = this[kMockAgent];
+      const agent2 = this[kMockAgent];
       const origin = this[kOrigin];
       const originalDispatch = this[kOriginalDispatch];
       return function dispatch(opts, handler) {
-        if (agent.isMockActive) {
+        if (agent2.isMockActive) {
           try {
             mockDispatch.call(this, opts, handler);
           } catch (error3) {
             if (error3.code === "UND_MOCK_ERR_MOCK_NOT_MATCHED") {
-              const netConnect = agent[kGetNetConnect]();
+              const netConnect = agent2[kGetNetConnect]();
               const totalInterceptsCount = this[kDispatches][kTotalDispatchCount] || this[kDispatches].length;
               const pendingInterceptsCount = this[kDispatches].filter(({ consumed }) => !consumed).length;
               const interceptsMessage = `, ${pendingInterceptsCount} interceptor(s) remaining out of ${totalInterceptsCount} defined`;
@@ -13609,7 +13609,7 @@ var require_mock_utils = __commonJS({
       return origin.toLowerCase();
     }
     function buildAndValidateMockOptions(opts) {
-      const { agent, ...mockOptions } = opts;
+      const { agent: agent2, ...mockOptions } = opts;
       if ("enableCallHistory" in mockOptions && typeof mockOptions.enableCallHistory !== "boolean") {
         throw new InvalidArgumentError("options.enableCallHistory must to be a boolean");
       }
@@ -13874,8 +13874,8 @@ var require_mock_call_history = __commonJS({
     "use strict";
     var { kMockCallHistoryAddLog } = require_mock_symbols();
     var { InvalidArgumentError } = require_errors();
-    function handleFilterCallsWithOptions(criteria, options2, handler, store, allLogs) {
-      switch (options2.operator) {
+    function handleFilterCallsWithOptions(criteria, options, handler, store, allLogs) {
+      switch (options.operator) {
         case "OR":
           store.push(...handler(criteria, allLogs));
           return store;
@@ -13885,29 +13885,29 @@ var require_mock_call_history = __commonJS({
           throw new InvalidArgumentError("options.operator must to be a case insensitive string equal to 'OR' or 'AND'");
       }
     }
-    function buildAndValidateFilterCallsOptions(options2 = {}) {
+    function buildAndValidateFilterCallsOptions(options = {}) {
       const finalOptions = {};
-      if ("operator" in options2) {
-        if (typeof options2.operator !== "string" || options2.operator.toUpperCase() !== "OR" && options2.operator.toUpperCase() !== "AND") {
+      if ("operator" in options) {
+        if (typeof options.operator !== "string" || options.operator.toUpperCase() !== "OR" && options.operator.toUpperCase() !== "AND") {
           throw new InvalidArgumentError("options.operator must to be a case insensitive string equal to 'OR' or 'AND'");
         }
         return {
           ...finalOptions,
-          operator: options2.operator.toUpperCase()
+          operator: options.operator.toUpperCase()
         };
       }
       return finalOptions;
     }
     function makeFilterCalls(parameterName) {
-      return (parameterValue, logs) => {
-        if (typeof parameterValue === "string" || parameterValue == null) {
+      return (parameterValue2, logs) => {
+        if (typeof parameterValue2 === "string" || parameterValue2 == null) {
           return logs.filter((log) => {
-            return log[parameterName] === parameterValue;
+            return log[parameterName] === parameterValue2;
           });
         }
-        if (parameterValue instanceof RegExp) {
+        if (parameterValue2 instanceof RegExp) {
           return logs.filter((log) => {
-            return parameterValue.test(log[parameterName]);
+            return parameterValue2.test(log[parameterName]);
           });
         }
         throw new InvalidArgumentError(`${parameterName} parameter should be one of string, regexp, undefined or null`);
@@ -13958,14 +13958,14 @@ var require_mock_call_history = __commonJS({
         );
       }
       toString() {
-        const options2 = { betweenKeyValueSeparator: "->", betweenPairSeparator: "|" };
+        const options = { betweenKeyValueSeparator: "->", betweenPairSeparator: "|" };
         let result = "";
         this.toMap().forEach((value, key) => {
           if (typeof value === "string" || value === void 0 || value === null) {
-            result = `${result}${key}${options2.betweenKeyValueSeparator}${value}${options2.betweenPairSeparator}`;
+            result = `${result}${key}${options.betweenKeyValueSeparator}${value}${options.betweenPairSeparator}`;
           }
           if (typeof value === "object" && value !== null || Array.isArray(value)) {
-            result = `${result}${key}${options2.betweenKeyValueSeparator}${JSON.stringify(value)}${options2.betweenPairSeparator}`;
+            result = `${result}${key}${options.betweenKeyValueSeparator}${JSON.stringify(value)}${options.betweenPairSeparator}`;
           }
         });
         return result.slice(0, -1);
@@ -13994,7 +13994,7 @@ var require_mock_call_history = __commonJS({
         }
         return this.logs.at(number - 1);
       }
-      filterCalls(criteria, options2) {
+      filterCalls(criteria, options) {
         if (this.logs.length === 0) {
           return this.logs;
         }
@@ -14010,7 +14010,7 @@ var require_mock_call_history = __commonJS({
           if (Object.keys(criteria).length === 0) {
             return this.logs;
           }
-          const finalOptions = { operator: "OR", ...buildAndValidateFilterCallsOptions(options2) };
+          const finalOptions = { operator: "OR", ...buildAndValidateFilterCallsOptions(options) };
           let maybeDuplicatedLogsFiltered = finalOptions.operator === "AND" ? this.logs : [];
           if ("protocol" in criteria) {
             maybeDuplicatedLogsFiltered = handleFilterCallsWithOptions(criteria.protocol, finalOptions, this.filterCallsByProtocol, maybeDuplicatedLogsFiltered, this.logs);
@@ -14213,9 +14213,9 @@ var require_mock_agent = __commonJS({
         if (opts?.agent && typeof opts.agent.dispatch !== "function") {
           throw new InvalidArgumentError("Argument opts.agent must implement Agent");
         }
-        const agent = opts?.agent ? opts.agent : new Agent2(opts);
-        this[kAgent] = agent;
-        this[kClients] = agent[kClients];
+        const agent2 = opts?.agent ? opts.agent : new Agent2(opts);
+        this[kAgent] = agent2;
+        this[kClients] = agent2[kClients];
         this[kOptions] = mockOptions;
         if (this[kMockAgentIsCallHistoryEnabled]) {
           this[kMockAgentRegisterCallHistory]();
@@ -14400,9 +14400,9 @@ var require_snapshot_utils = __commonJS({
       const normalizedHeaders = {};
       if (!headers) return normalizedHeaders;
       if (isUndiciHeaders(headers)) {
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          const key = headers[i2];
-          const value = headers[i2 + 1];
+        for (let i = 0; i < headers.length; i += 2) {
+          const key = headers[i];
+          const value = headers[i + 1];
           if (key && value !== void 0) {
             const keyStr = Buffer.isBuffer(key) ? key.toString() : key;
             const valueStr = Buffer.isBuffer(value) ? value.toString() : value;
@@ -14532,27 +14532,27 @@ var require_snapshot_recorder = __commonJS({
        * Creates a new SnapshotRecorder instance
        * @param {SnapshotRecorderOptions&SnapshotRecorderMatchOptions} [options={}] - Configuration options for the recorder
        */
-      constructor(options2 = {}) {
-        this.#snapshotPath = options2.snapshotPath;
-        this.#maxSnapshots = options2.maxSnapshots || Infinity;
-        this.#autoFlush = options2.autoFlush || false;
-        this.flushInterval = options2.flushInterval || 3e4;
+      constructor(options = {}) {
+        this.#snapshotPath = options.snapshotPath;
+        this.#maxSnapshots = options.maxSnapshots || Infinity;
+        this.#autoFlush = options.autoFlush || false;
+        this.flushInterval = options.flushInterval || 3e4;
         this._flushTimer = null;
         this.matchOptions = {
-          matchHeaders: options2.matchHeaders || [],
+          matchHeaders: options.matchHeaders || [],
           // empty means match all headers
-          ignoreHeaders: options2.ignoreHeaders || [],
-          excludeHeaders: options2.excludeHeaders || [],
-          matchBody: options2.matchBody !== false,
+          ignoreHeaders: options.ignoreHeaders || [],
+          excludeHeaders: options.excludeHeaders || [],
+          matchBody: options.matchBody !== false,
           // default: true
-          matchQuery: options2.matchQuery !== false,
+          matchQuery: options.matchQuery !== false,
           // default: true
-          caseSensitive: options2.caseSensitive || false
+          caseSensitive: options.caseSensitive || false
         };
         this.#headerFilters = createHeaderFilters(this.matchOptions);
-        this.shouldRecord = options2.shouldRecord || (() => true);
-        this.shouldPlayback = options2.shouldPlayback || (() => true);
-        this.#isUrlExcluded = isUrlExcludedFactory(options2.excludeUrls);
+        this.shouldRecord = options.shouldRecord || (() => true);
+        this.shouldPlayback = options.shouldPlayback || (() => true);
+        this.#isUrlExcluded = isUrlExcludedFactory(options.excludeUrls);
         if (this.#autoFlush && this.#snapshotPath) {
           this.#startAutoFlush();
         }
@@ -14950,8 +14950,8 @@ var require_snapshot_agent = __commonJS({
             }).then(() => handler.onResponseEnd(controller, trailers)).catch((error3) => handler.onResponseError(controller, error3));
           }
         };
-        const agent = this[kRealAgent];
-        return agent.dispatch(opts, recordingHandler);
+        const agent2 = this[kRealAgent];
+        return agent2.dispatch(opts, recordingHandler);
       }
       /**
        * Replays a recorded response
@@ -15114,18 +15114,18 @@ var require_global2 = __commonJS({
     if (getGlobalDispatcher() === void 0) {
       setGlobalDispatcher(new Agent2());
     }
-    function setGlobalDispatcher(agent) {
-      if (!agent || typeof agent.dispatch !== "function") {
+    function setGlobalDispatcher(agent2) {
+      if (!agent2 || typeof agent2.dispatch !== "function") {
         throw new InvalidArgumentError("Argument agent must implement Agent");
       }
       Object.defineProperty(globalThis, globalDispatcher, {
-        value: agent,
+        value: agent2,
         writable: true,
         enumerable: false,
         configurable: false
       });
       Object.defineProperty(globalThis, legacyGlobalDispatcher, {
-        value: agent,
+        value: agent2,
         writable: true,
         enumerable: false,
         configurable: false
@@ -15357,9 +15357,9 @@ var require_redirect_handler = __commonJS({
     function cleanRequestHeaders(headers, removeContent, unknownOrigin) {
       const ret = [];
       if (Array.isArray(headers)) {
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          if (!shouldRemoveHeader(headers[i2], removeContent, unknownOrigin)) {
-            ret.push(headers[i2], headers[i2 + 1]);
+        for (let i = 0; i < headers.length; i += 2) {
+          if (!shouldRemoveHeader(headers[i], removeContent, unknownOrigin)) {
+            ret.push(headers[i], headers[i + 1]);
           }
         }
       } else if (headers && typeof headers === "object") {
@@ -15639,8 +15639,8 @@ var require_dns = __commonJS({
         if (headers.length === 0) {
           return false;
         }
-        for (let i2 = 0; i2 < headers.length; i2 += 2) {
-          if (isHostHeader(headers[i2])) {
+        for (let i = 0; i < headers.length; i += 2) {
+          if (isHostHeader(headers[i])) {
             return true;
           }
         }
@@ -16040,8 +16040,8 @@ var require_cache = __commonJS({
       return value.replace(/^[\t ]+|[\t ]+$/g, "");
     }
     function arrayIncludes(array, value) {
-      for (let i2 = 0; i2 < array.length; i2++) {
-        if (array[i2] === value) {
+      for (let i = 0; i < array.length; i++) {
+        if (array[i] === value) {
           return true;
         }
       }
@@ -16055,13 +16055,13 @@ var require_cache = __commonJS({
     }
     function findUnescapedQuote(value, start) {
       let escaped = false;
-      for (let i2 = start; i2 < value.length; i2++) {
+      for (let i = start; i < value.length; i++) {
         if (escaped) {
           escaped = false;
-        } else if (value[i2] === "\\") {
+        } else if (value[i] === "\\") {
           escaped = true;
-        } else if (value[i2] === '"') {
-          return i2;
+        } else if (value[i] === '"') {
+          return i;
         }
       }
       return -1;
@@ -16072,22 +16072,22 @@ var require_cache = __commonJS({
       let quoteStart = -1;
       let inQuote = false;
       let escaped = false;
-      for (let i2 = 0; i2 < value.length; i2++) {
+      for (let i = 0; i < value.length; i++) {
         if (inQuote) {
           if (escaped) {
             escaped = false;
-          } else if (value[i2] === "\\") {
+          } else if (value[i] === "\\") {
             escaped = true;
-          } else if (value[i2] === '"') {
+          } else if (value[i] === '"') {
             inQuote = false;
             quoteStart = -1;
           }
-        } else if (value[i2] === '"') {
+        } else if (value[i] === '"') {
           inQuote = true;
-          quoteStart = i2;
-        } else if (value[i2] === ",") {
-          directives.push({ value: value.substring(start, i2), fromMalformedQuote: false });
-          start = i2 + 1;
+          quoteStart = i;
+        } else if (value[i] === ",") {
+          directives.push({ value: value.substring(start, i), fromMalformedQuote: false });
+          start = i + 1;
         }
       }
       if (!inQuote) {
@@ -16097,13 +16097,13 @@ var require_cache = __commonJS({
       const tail = value.substring(start);
       const quoteOffset = quoteStart - start;
       let tailStart = 0;
-      for (let i2 = 0; i2 < tail.length; i2++) {
-        if (tail[i2] === ",") {
+      for (let i = 0; i < tail.length; i++) {
+        if (tail[i] === ",") {
           directives.push({
-            value: tail.substring(tailStart, i2),
+            value: tail.substring(tailStart, i),
             fromMalformedQuote: tailStart > quoteOffset
           });
-          tailStart = i2 + 1;
+          tailStart = i + 1;
         }
       }
       directives.push({
@@ -16133,9 +16133,9 @@ var require_cache = __commonJS({
       }
       let tokenOnlyKey = "";
       let hasInvalidTokenChar = false;
-      for (let i2 = 0; i2 < key.length; i2++) {
-        if (isValidHTTPToken(key[i2])) {
-          tokenOnlyKey += key[i2];
+      for (let i = 0; i < key.length; i++) {
+        if (isValidHTTPToken(key[i])) {
+          tokenOnlyKey += key[i];
         } else {
           hasInvalidTokenChar = true;
         }
@@ -16238,8 +16238,8 @@ var require_cache = __commonJS({
       const invalidNumericDirectives = /* @__PURE__ */ new Set();
       const invalidNoArgumentDirectives = /* @__PURE__ */ new Set();
       const directives = splitCacheControlHeaderValue(Array.isArray(header) ? header.join(",") : header);
-      for (let i2 = 0; i2 < directives.length; i2++) {
-        const directiveRecord = directives[i2];
+      for (let i = 0; i < directives.length; i++) {
+        const directiveRecord = directives[i];
         const directive = directiveRecord.value.toLowerCase();
         const fromMalformedQuote = directiveRecord.fromMalformedQuote;
         const keyValueDelimiter = directive.indexOf("=");
@@ -16311,7 +16311,7 @@ var require_cache = __commonJS({
               if (value[0] === '"') {
                 value = trimOWSEnd(value);
                 let fieldList = "";
-                let lastQuotedPart = i2;
+                let lastQuotedPart = i;
                 let foundEndingQuote = false;
                 const closingQuote = findUnescapedQuote(value, 1);
                 if (closingQuote !== -1) {
@@ -16319,7 +16319,7 @@ var require_cache = __commonJS({
                   foundEndingQuote = true;
                 } else {
                   const fieldListParts = [value.substring(1)];
-                  for (let j2 = i2 + 1; j2 < directives.length; j2++) {
+                  for (let j2 = i + 1; j2 < directives.length; j2++) {
                     const nextPart = trimOWS(directives[j2].value);
                     const closingQuote2 = findUnescapedQuote(nextPart, 0);
                     lastQuotedPart = j2;
@@ -16336,7 +16336,7 @@ var require_cache = __commonJS({
                   output[key] = true;
                   break;
                 }
-                i2 = lastQuotedPart;
+                i = lastQuotedPart;
                 const headers = fieldList.split(",");
                 let validFieldNames = true;
                 for (let j2 = 0; j2 < headers.length; j2++) {
@@ -16399,8 +16399,8 @@ var require_cache = __commonJS({
     function splitVaryHeader(varyHeader) {
       const values = Array.isArray(varyHeader) ? varyHeader : [varyHeader];
       const output = [];
-      for (let i2 = 0; i2 < values.length; i2++) {
-        const parts = values[i2].split(",");
+      for (let i = 0; i < values.length; i++) {
+        const parts = values[i].split(",");
         for (let j2 = 0; j2 < parts.length; j2++) {
           output.push(parts[j2]);
         }
@@ -16409,8 +16409,8 @@ var require_cache = __commonJS({
     }
     function hasVaryStar(varyHeader) {
       const values = splitVaryHeader(varyHeader);
-      for (let i2 = 0; i2 < values.length; i2++) {
-        if (trimOWS(values[i2]).indexOf("*") !== -1) {
+      for (let i = 0; i < values.length; i++) {
+        if (trimOWS(values[i]).indexOf("*") !== -1) {
           return true;
         }
       }
@@ -16457,9 +16457,9 @@ var require_cache = __commonJS({
       if (typeof store !== "object" || store === null) {
         throw new TypeError(`expected type of ${name} to be a CacheStore, got ${store === null ? "null" : typeof store}`);
       }
-      for (const fn of ["get", "createWriteStream", "delete"]) {
-        if (typeof store[fn] !== "function") {
-          throw new TypeError(`${name} needs to have a \`${fn}()\` function`);
+      for (const fn2 of ["get", "createWriteStream", "delete"]) {
+        if (typeof store[fn2] !== "function") {
+          throw new TypeError(`${name} needs to have a \`${fn2}()\` function`);
         }
       }
     }
@@ -17053,8 +17053,8 @@ var require_cache_handler = __commonJS({
       return value.replace(/^[\t ]+|[\t ]+$/g, "");
     }
     function arrayIncludes(array, value) {
-      for (let i2 = 0; i2 < array.length; i2++) {
-        if (array[i2] === value) {
+      for (let i = 0; i < array.length; i++) {
+        if (array[i] === value) {
           return true;
         }
       }
@@ -17062,8 +17062,8 @@ var require_cache_handler = __commonJS({
     }
     function appendConnectionHeaderTokens(headersToRemove, connectionHeader) {
       const values = Array.isArray(connectionHeader) ? connectionHeader : [connectionHeader];
-      for (let i2 = 0; i2 < values.length; i2++) {
-        const tokens = values[i2].split(",");
+      for (let i = 0; i < values.length; i++) {
+        const tokens = values[i].split(",");
         for (let j2 = 0; j2 < tokens.length; j2++) {
           headersToRemove.push(trimOWS(tokens[j2]).toLowerCase());
         }
@@ -17093,8 +17093,8 @@ var require_cache_handler = __commonJS({
         ...cacheKey,
         path: path6
       });
-      for (let i2 = 0; i2 < util.safeHTTPMethods.length; i2++) {
-        const method = util.safeHTTPMethods[i2];
+      for (let i = 0; i < util.safeHTTPMethods.length; i++) {
+        const method = util.safeHTTPMethods[i];
         if (method !== cacheKey.method) {
           deleteCachedValue(store, {
             ...cacheKey,
@@ -17109,8 +17109,8 @@ var require_cache_handler = __commonJS({
         return;
       }
       const values = Array.isArray(headerValue) ? headerValue : [headerValue];
-      for (let i2 = 0; i2 < values.length; i2++) {
-        const path6 = getSameOriginPath(cacheKey, values[i2]);
+      for (let i = 0; i < values.length; i++) {
+        const path6 = getSameOriginPath(cacheKey, values[i]);
         if (path6 !== void 0) {
           deleteCachedUri(store, cacheKey, path6);
         }
@@ -17727,8 +17727,8 @@ var require_memory_cache_store = __commonJS({
       }
     };
     function findEntry(key, entries, now) {
-      for (let i2 = 0; i2 < entries.length; i2++) {
-        const entry = entries[i2];
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
         if (entry.deleteAt > now && entry.method === key.method && varyMatches(key, entry)) {
           return entry;
         }
@@ -17756,8 +17756,8 @@ var require_memory_cache_store = __commonJS({
         if (lhs.length !== rhs.length) {
           return false;
         }
-        for (let i2 = 0; i2 < lhs.length; i2++) {
-          if (lhs[i2] !== rhs[i2]) {
+        for (let i = 0; i < lhs.length; i++) {
+          if (lhs[i] !== rhs[i]) {
             return false;
           }
         }
@@ -17874,10 +17874,10 @@ var require_cache2 = __commonJS({
       if (!Array.isArray(origins)) {
         throw new TypeError(`expected ${name} to be an array or undefined, got ${typeof origins}`);
       }
-      for (let i2 = 0; i2 < origins.length; i2++) {
-        const origin = origins[i2];
+      for (let i = 0; i < origins.length; i++) {
+        const origin = origins[i];
         if (typeof origin !== "string" && !(origin instanceof RegExp)) {
-          throw new TypeError(`expected ${name}[${i2}] to be a string or RegExp, got ${typeof origin}`);
+          throw new TypeError(`expected ${name}[${i}] to be a string or RegExp, got ${typeof origin}`);
         }
       }
     }
@@ -17887,8 +17887,8 @@ var require_cache2 = __commonJS({
       return value.replace(/^[\t ]+|[\t ]+$/g, "");
     }
     function arrayIncludes(array, value) {
-      for (let i2 = 0; i2 < array.length; i2++) {
-        if (array[i2] === value) {
+      for (let i = 0; i < array.length; i++) {
+        if (array[i] === value) {
           return true;
         }
       }
@@ -17900,8 +17900,8 @@ var require_cache2 = __commonJS({
         return false;
       }
       const values = Array.isArray(pragma) ? pragma : [pragma];
-      for (let i2 = 0; i2 < values.length; i2++) {
-        const value = values[i2];
+      for (let i = 0; i < values.length; i++) {
+        const value = values[i];
         if (typeof value !== "string") {
           continue;
         }
@@ -18204,8 +18204,8 @@ var require_cache2 = __commonJS({
         type
       };
       const safeMethodsToNotCache = [];
-      for (let i2 = 0; i2 < util.safeHTTPMethods.length; i2++) {
-        const method = util.safeHTTPMethods[i2];
+      for (let i = 0; i < util.safeHTTPMethods.length; i++) {
+        const method = util.safeHTTPMethods[i];
         if (!arrayIncludes(methods, method)) {
           safeMethodsToNotCache.push(method);
         }
@@ -18218,8 +18218,8 @@ var require_cache2 = __commonJS({
           if (origins !== void 0) {
             const requestOrigin = opts2.origin.toString().toLowerCase();
             let isAllowed = false;
-            for (let i2 = 0; i2 < origins.length; i2++) {
-              const allowed = origins[i2];
+            for (let i = 0; i < origins.length; i++) {
+              const allowed = origins[i];
               if (typeof allowed === "string") {
                 if (allowed.toLowerCase() === requestOrigin) {
                   isAllowed = true;
@@ -18534,8 +18534,8 @@ var require_decompress = __commonJS({
           throw new Error(`too many content-encodings in response: ${parts.length}, maximum allowed is ${maxContentEncodings}`);
         }
         const decompressors = [];
-        for (let i2 = parts.length - 1; i2 >= 0; i2--) {
-          const encoding = parts[i2].trim();
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const encoding = parts[i].trim();
           if (!encoding) continue;
           if (!supportedEncodings[encoding]) {
             decompressors.length = 0;
@@ -18547,9 +18547,9 @@ var require_decompress = __commonJS({
           return decompressors;
         }
         const streams = [];
-        for (let i2 = 0; i2 < decompressors.length; i2++) {
-          streams.push(decompressors[i2]);
-          if (i2 < decompressors.length - 1 && this.#maxSize > 0) {
+        for (let i = 0; i < decompressors.length; i++) {
+          streams.push(decompressors[i]);
+          if (i < decompressors.length - 1 && this.#maxSize > 0) {
             streams.push(createMaxSizeLimiter(this.#maxSize));
           }
         }
@@ -18658,14 +18658,14 @@ var require_decompress = __commonJS({
           const rawHeaders = this.#controller.rawHeaders;
           if (Array.isArray(rawHeaders)) {
             const filteredHeaders = [];
-            for (let i2 = 0; i2 < rawHeaders.length; i2 += 2) {
-              const headerName = rawHeaders[i2];
+            for (let i = 0; i < rawHeaders.length; i += 2) {
+              const headerName = rawHeaders[i];
               const name = Buffer.isBuffer(headerName) ? headerName.toString("latin1") : `${headerName}`;
               const lowerName = name.toLowerCase();
               if (lowerName === "content-encoding" || lowerName === "content-length") {
                 continue;
               }
-              filteredHeaders.push(rawHeaders[i2], rawHeaders[i2 + 1]);
+              filteredHeaders.push(rawHeaders[i], rawHeaders[i + 1]);
             }
             rawHeaders.splice(0, rawHeaders.length, ...filteredHeaders);
           } else if (typeof rawHeaders === "object") {
@@ -18731,7 +18731,7 @@ var require_decompress = __commonJS({
         super.onResponseError(this.#controller, err);
       }
     };
-    function createDecompressInterceptor(options2 = {}) {
+    function createDecompressInterceptor(options = {}) {
       if (!warningEmitted) {
         process.emitWarning(
           "DecompressInterceptor is experimental and subject to change",
@@ -18741,7 +18741,7 @@ var require_decompress = __commonJS({
       }
       return (dispatch) => {
         return (opts, handler) => {
-          const decompressHandler = new DecompressHandler(handler, options2);
+          const decompressHandler = new DecompressHandler(handler, options);
           return dispatch(opts, decompressHandler);
         };
       };
@@ -19578,8 +19578,8 @@ var require_sqlite_cache_store = __commonJS({
         if (lhs.length !== rhs.length) {
           return false;
         }
-        for (let i2 = 0; i2 < lhs.length; i2++) {
-          if (lhs[i2] !== rhs[i2]) {
+        for (let i = 0; i < lhs.length; i++) {
+          if (lhs[i] !== rhs[i]) {
             return false;
           }
         }
@@ -19608,16 +19608,16 @@ var require_headers = __commonJS({
       return code === 10 || code === 13 || code === 9 || code === 32;
     }
     function headerValueNormalize(potentialValue) {
-      let i2 = 0;
+      let i = 0;
       let j2 = potentialValue.length;
-      while (j2 > i2 && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(j2 - 1))) --j2;
-      while (j2 > i2 && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(i2))) ++i2;
-      return i2 === 0 && j2 === potentialValue.length ? potentialValue : potentialValue.substring(i2, j2);
+      while (j2 > i && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(j2 - 1))) --j2;
+      while (j2 > i && isHTTPWhiteSpaceCharCode(potentialValue.charCodeAt(i))) ++i;
+      return i === 0 && j2 === potentialValue.length ? potentialValue : potentialValue.substring(i, j2);
     }
     function fill(headers, object) {
       if (Array.isArray(object)) {
-        for (let i2 = 0; i2 < object.length; ++i2) {
-          const header = object[i2];
+        for (let i = 0; i < object.length; ++i) {
+          const header = object[i];
           if (header.length !== 2) {
             throw webidl.errors.exception({
               header: "Headers constructor",
@@ -19628,8 +19628,8 @@ var require_headers = __commonJS({
         }
       } else if (typeof object === "object" && object !== null) {
         const keys = Object.keys(object);
-        for (let i2 = 0; i2 < keys.length; ++i2) {
-          appendHeader(headers, keys[i2], object[keys[i2]]);
+        for (let i = 0; i < keys.length; ++i) {
+          appendHeader(headers, keys[i], object[keys[i]]);
         }
       } else {
         throw webidl.errors.conversionFailed({
@@ -19673,8 +19673,8 @@ var require_headers = __commonJS({
       if (cookies === null || cookies.length === 1) {
         return headersList.sortedMap = names;
       }
-      for (let i2 = 0; i2 < names.length; ++i2) {
-        const { 0: name, 1: value } = names[i2];
+      for (let i = 0; i < names.length; ++i) {
+        const { 0: name, 1: value } = names[i];
         if (name === "set-cookie") {
           for (let j2 = 0; j2 < cookies.length; ++j2) {
             headers.push([name, cookies[j2]]);
@@ -19819,12 +19819,12 @@ var require_headers = __commonJS({
           const firstValue = iterator.next().value;
           array[0] = [firstValue[0], firstValue[1].value];
           assert(firstValue[1].value !== null);
-          for (let i2 = 1, j2 = 0, right = 0, left = 0, pivot = 0, x2, value; i2 < size; ++i2) {
+          for (let i = 1, j2 = 0, right = 0, left = 0, pivot = 0, x2, value; i < size; ++i) {
             value = iterator.next().value;
-            x2 = array[i2] = [value[0], value[1].value];
+            x2 = array[i] = [value[0], value[1].value];
             assert(x2[1] !== null);
             left = 0;
-            right = i2;
+            right = i;
             while (left < right) {
               pivot = left + (right - left >> 1);
               if (array[pivot][0] <= x2[0]) {
@@ -19833,8 +19833,8 @@ var require_headers = __commonJS({
                 right = pivot;
               }
             }
-            if (i2 !== pivot) {
-              j2 = i2;
+            if (i !== pivot) {
+              j2 = i;
               while (j2 > left) {
                 array[j2] = array[--j2];
               }
@@ -19846,9 +19846,9 @@ var require_headers = __commonJS({
           }
           return array;
         } else {
-          let i2 = 0;
+          let i = 0;
           for (const { 0: name, 1: { value } } of this.headersMap) {
-            array[i2++] = [name, value];
+            array[i++] = [name, value];
             assert(value !== null);
           }
           return array.sort(compareHeaderName);
@@ -19972,9 +19972,9 @@ var require_headers = __commonJS({
         }
         return [];
       }
-      [util.inspect.custom](depth, options2) {
-        options2.depth ??= depth;
-        return `Headers ${util.formatWithOptions(options2, this.#headersList.entries)}`;
+      [util.inspect.custom](depth, options) {
+        options.depth ??= depth;
+        return `Headers ${util.formatWithOptions(options, this.#headersList.entries)}`;
       }
       static getHeadersGuard(o2) {
         return o2.#guard;
@@ -20204,11 +20204,11 @@ var require_response = __commonJS({
         }
         return fromInnerResponse(clonedResponse, getHeadersGuard(this.#headers));
       }
-      [nodeUtil.inspect.custom](depth, options2) {
-        if (options2.depth === null) {
-          options2.depth = 2;
+      [nodeUtil.inspect.custom](depth, options) {
+        if (options.depth === null) {
+          options.depth = 2;
         }
-        options2.colors ??= true;
+        options.colors ??= true;
         const properties = {
           status: this.status,
           statusText: this.statusText,
@@ -20220,7 +20220,7 @@ var require_response = __commonJS({
           type: this.type,
           url: this.url
         };
-        return `Response ${nodeUtil.formatWithOptions(options2, properties)}`;
+        return `Response ${nodeUtil.formatWithOptions(options, properties)}`;
       }
       /**
        * @param {Response} response
@@ -20958,11 +20958,11 @@ var require_request2 = __commonJS({
         }
         return fromInnerRequest(clonedRequest, this.#dispatcher, ac.signal, getHeadersGuard(this.#headers));
       }
-      [nodeUtil.inspect.custom](depth, options2) {
-        if (options2.depth === null) {
-          options2.depth = 2;
+      [nodeUtil.inspect.custom](depth, options) {
+        if (options.depth === null) {
+          options.depth = 2;
         }
-        options2.colors ??= true;
+        options.colors ??= true;
         const properties = {
           method: this.method,
           url: this.url,
@@ -20980,7 +20980,7 @@ var require_request2 = __commonJS({
           isHistoryNavigation: this.isHistoryNavigation,
           signal: this.signal
         };
-        return `Request ${nodeUtil.formatWithOptions(options2, properties)}`;
+        return `Request ${nodeUtil.formatWithOptions(options, properties)}`;
       }
       /**
        * @param {Request} request
@@ -21348,8 +21348,8 @@ var require_subresource_integrity = __commonJS({
       if (actualValueLength !== expectedValueLength) {
         return false;
       }
-      for (let i2 = 0; i2 < actualValueLength; ++i2) {
-        if (actualValue[i2] === expectedValue[i2] || actualValue[i2] === "+" && expectedValue[i2] === "-" || actualValue[i2] === "/" && expectedValue[i2] === "_") {
+      for (let i = 0; i < actualValueLength; ++i) {
+        if (actualValue[i] === expectedValue[i] || actualValue[i] === "+" && expectedValue[i] === "-" || actualValue[i] === "/" && expectedValue[i] === "_") {
           continue;
         }
         return false;
@@ -21431,7 +21431,7 @@ var require_fetch = __commonJS({
     var { dataURLProcessor, serializeAMimeType, minimizeSupportedMimeType } = require_data_url();
     var { getGlobalDispatcher } = require_global2();
     var { webidl } = require_webidl();
-    var { STATUS_CODES } = __require("node:http");
+    var { STATUS_CODES: STATUS_CODES2 } = __require("node:http");
     var { bytesMatch } = require_subresource_integrity();
     var { createDeferredPromise } = require_promise();
     var { isomorphicEncode } = require_infra();
@@ -21473,7 +21473,7 @@ var require_fetch = __commonJS({
     function handleFetchDone(response) {
       finalizeAndReportTiming(response, "fetch");
     }
-    function fetch2(input, init2 = void 0) {
+    function fetch3(input, init2 = void 0) {
       webidl.argumentLengthCheck(arguments, 1, "globalThis.fetch");
       let p2 = createDeferredPromise();
       let requestObject;
@@ -22322,15 +22322,15 @@ var require_fetch = __commonJS({
       return response;
       function dispatch({ body }) {
         const url2 = requestCurrentURL(request);
-        const agent = fetchParams.controller.dispatcher;
+        const agent2 = fetchParams.controller.dispatcher;
         const path6 = url2.pathname + url2.search;
         const hasTrailingQuestionMark = url2.search.length === 0 && url2.href[url2.href.length - url2.hash.length - 1] === "?";
-        return new Promise((resolve3, reject) => agent.dispatch(
+        return new Promise((resolve3, reject) => agent2.dispatch(
           {
             path: hasTrailingQuestionMark ? `${path6}?` : path6,
             origin: url2.origin,
             method: request.method,
-            body: agent.isMockActive ? request.body && (request.body.source || request.body.stream) : body,
+            body: agent2.isMockActive ? request.body && (request.body.source || request.body.stream) : body,
             headers: request.headersList.entries,
             maxRedirections: 0,
             upgrade: request.mode === "websocket" ? "websocket" : void 0
@@ -22357,10 +22357,10 @@ var require_fetch = __commonJS({
                 return false;
               }
               const headersList = new HeadersList();
-              for (let i2 = 0; i2 < rawHeaders.length; i2 += 2) {
-                const nameStr = bufferToLowerCasedHeaderName(rawHeaders[i2]);
-                const value = rawHeaders[i2 + 1];
-                if (Array.isArray(value) && !Buffer.isBuffer(rawHeaders[i2 + 1])) {
+              for (let i = 0; i < rawHeaders.length; i += 2) {
+                const nameStr = bufferToLowerCasedHeaderName(rawHeaders[i]);
+                const value = rawHeaders[i + 1];
+                if (Array.isArray(value) && !Buffer.isBuffer(rawHeaders[i + 1])) {
                   for (const val of value) {
                     headersList.append(nameStr, val.toString("latin1"), true);
                   }
@@ -22379,8 +22379,8 @@ var require_fetch = __commonJS({
                   this.abort(new Error(`too many content-encodings in response: ${codings.length}, maximum allowed is ${maxContentEncodings}`));
                   return true;
                 }
-                for (let i2 = codings.length - 1; i2 >= 0; --i2) {
-                  const coding = codings[i2].trim();
+                for (let i = codings.length - 1; i >= 0; --i) {
+                  const coding = codings[i].trim();
                   if (coding === "x-gzip" || coding === "gzip") {
                     decoders.push(zlib.createGunzip({
                       // Be less strict when decoding compressed responses, since sometimes
@@ -22468,7 +22468,7 @@ var require_fetch = __commonJS({
               }
               resolve3({
                 status,
-                statusText: STATUS_CODES[status],
+                statusText: STATUS_CODES2[status],
                 headersList,
                 socket
               });
@@ -22479,10 +22479,10 @@ var require_fetch = __commonJS({
                 return false;
               }
               const headersList = new HeadersList();
-              for (let i2 = 0; i2 < rawHeaders.length; i2 += 2) {
-                const nameStr = bufferToLowerCasedHeaderName(rawHeaders[i2]);
-                const value = rawHeaders[i2 + 1];
-                if (Array.isArray(value) && !Buffer.isBuffer(rawHeaders[i2 + 1])) {
+              for (let i = 0; i < rawHeaders.length; i += 2) {
+                const nameStr = bufferToLowerCasedHeaderName(rawHeaders[i]);
+                const value = rawHeaders[i + 1];
+                if (Array.isArray(value) && !Buffer.isBuffer(rawHeaders[i + 1])) {
                   for (const val of value) {
                     headersList.append(nameStr, val.toString("latin1"), true);
                   }
@@ -22492,7 +22492,7 @@ var require_fetch = __commonJS({
               }
               resolve3({
                 status,
-                statusText: STATUS_CODES[status],
+                statusText: STATUS_CODES2[status],
                 headersList,
                 socket
               });
@@ -22503,7 +22503,7 @@ var require_fetch = __commonJS({
       }
     }
     module2.exports = {
-      fetch: fetch2,
+      fetch: fetch3,
       Fetch,
       fetching,
       finalizeAndReportTiming
@@ -22568,24 +22568,24 @@ var require_cache3 = __commonJS({
         webidl.util.markAsUncloneable(this);
         this.#relevantRequestResponseList = arguments[1];
       }
-      async match(request, options2 = {}) {
+      async match(request, options = {}) {
         webidl.brandCheck(this, _Cache);
         const prefix = "Cache.match";
         webidl.argumentLengthCheck(arguments, 1, prefix);
         request = webidl.converters.RequestInfo(request);
-        options2 = webidl.converters.CacheQueryOptions(options2, prefix, "options");
-        const p2 = this.#internalMatchAll(request, options2, 1);
+        options = webidl.converters.CacheQueryOptions(options, prefix, "options");
+        const p2 = this.#internalMatchAll(request, options, 1);
         if (p2.length === 0) {
           return;
         }
         return p2[0];
       }
-      async matchAll(request = void 0, options2 = {}) {
+      async matchAll(request = void 0, options = {}) {
         webidl.brandCheck(this, _Cache);
         const prefix = "Cache.matchAll";
         if (request !== void 0) request = webidl.converters.RequestInfo(request);
-        options2 = webidl.converters.CacheQueryOptions(options2, prefix, "options");
-        return this.#internalMatchAll(request, options2);
+        options = webidl.converters.CacheQueryOptions(options, prefix, "options");
+        return this.#internalMatchAll(request, options);
       }
       async add(request) {
         webidl.brandCheck(this, _Cache);
@@ -22614,8 +22614,8 @@ var require_cache3 = __commonJS({
           if (typeof request === "string") {
             continue;
           }
-          const r2 = getRequestState(request);
-          if (!urlIsHttpHttpsScheme(r2.url) || r2.method !== "GET") {
+          const r = getRequestState(request);
+          if (!urlIsHttpHttpsScheme(r.url) || r.method !== "GET") {
             throw webidl.errors.exception({
               header: prefix,
               message: "Expected http/s scheme when method is not GET."
@@ -22624,19 +22624,19 @@ var require_cache3 = __commonJS({
         }
         const fetchControllers = [];
         for (const request of requests) {
-          const r2 = getRequestState(new Request(request));
-          if (!urlIsHttpHttpsScheme(r2.url)) {
+          const r = getRequestState(new Request(request));
+          if (!urlIsHttpHttpsScheme(r.url)) {
             throw webidl.errors.exception({
               header: prefix,
               message: "Expected http/s scheme."
             });
           }
-          r2.initiator = "fetch";
-          r2.destination = "subresource";
-          requestList.push(r2);
+          r.initiator = "fetch";
+          r.destination = "subresource";
+          requestList.push(r);
           const responsePromise = createDeferredPromise();
           fetchControllers.push(fetching({
-            request: r2,
+            request: r,
             processResponse(response) {
               if (response.type === "error" || response.status === 206 || response.status < 200 || response.status > 299) {
                 responsePromise.reject(webidl.errors.exception({
@@ -22782,27 +22782,27 @@ var require_cache3 = __commonJS({
         });
         return cacheJobPromise.promise;
       }
-      async delete(request, options2 = {}) {
+      async delete(request, options = {}) {
         webidl.brandCheck(this, _Cache);
         const prefix = "Cache.delete";
         webidl.argumentLengthCheck(arguments, 1, prefix);
         request = webidl.converters.RequestInfo(request);
-        options2 = webidl.converters.CacheQueryOptions(options2, prefix, "options");
-        let r2 = null;
+        options = webidl.converters.CacheQueryOptions(options, prefix, "options");
+        let r = null;
         if (webidl.is.Request(request)) {
-          r2 = getRequestState(request);
-          if (r2.method !== "GET" && !options2.ignoreMethod) {
+          r = getRequestState(request);
+          if (r.method !== "GET" && !options.ignoreMethod) {
             return false;
           }
         } else {
           assert(typeof request === "string");
-          r2 = getRequestState(new Request(request));
+          r = getRequestState(new Request(request));
         }
         const operations = [];
         const operation = {
           type: "delete",
-          request: r2,
-          options: options2
+          request: r,
+          options
         };
         operations.push(operation);
         const cacheJobPromise = createDeferredPromise();
@@ -22828,20 +22828,20 @@ var require_cache3 = __commonJS({
        * @param {import('../../../types/cache').CacheQueryOptions} options
        * @returns {Promise<readonly Request[]>}
        */
-      async keys(request = void 0, options2 = {}) {
+      async keys(request = void 0, options = {}) {
         webidl.brandCheck(this, _Cache);
         const prefix = "Cache.keys";
         if (request !== void 0) request = webidl.converters.RequestInfo(request);
-        options2 = webidl.converters.CacheQueryOptions(options2, prefix, "options");
-        let r2 = null;
+        options = webidl.converters.CacheQueryOptions(options, prefix, "options");
+        let r = null;
         if (request !== void 0) {
           if (webidl.is.Request(request)) {
-            r2 = getRequestState(request);
-            if (r2.method !== "GET" && !options2.ignoreMethod) {
+            r = getRequestState(request);
+            if (r.method !== "GET" && !options.ignoreMethod) {
               return [];
             }
           } else if (typeof request === "string") {
-            r2 = getRequestState(new Request(request));
+            r = getRequestState(new Request(request));
           }
         }
         const promise = createDeferredPromise();
@@ -22851,7 +22851,7 @@ var require_cache3 = __commonJS({
             requests.push(requestResponse[0]);
           }
         } else {
-          const requestResponses = this.#queryCache(r2, options2);
+          const requestResponses = this.#queryCache(r, options);
           for (const requestResponse of requestResponses) {
             requests.push(requestResponse[0]);
           }
@@ -22916,14 +22916,14 @@ var require_cache3 = __commonJS({
                   message: "put operation should have an associated response"
                 });
               }
-              const r2 = operation.request;
-              if (!urlIsHttpHttpsScheme(r2.url)) {
+              const r = operation.request;
+              if (!urlIsHttpHttpsScheme(r.url)) {
                 throw webidl.errors.exception({
                   header: "Cache.#batchCacheOperations",
                   message: "expected http or https scheme"
                 });
               }
-              if (r2.method !== "GET") {
+              if (r.method !== "GET") {
                 throw webidl.errors.exception({
                   header: "Cache.#batchCacheOperations",
                   message: "not get method"
@@ -22960,12 +22960,12 @@ var require_cache3 = __commonJS({
        * @param {requestResponseList} targetStorage
        * @returns {requestResponseList}
        */
-      #queryCache(requestQuery, options2, targetStorage) {
+      #queryCache(requestQuery, options, targetStorage) {
         const resultList = [];
         const storage = targetStorage ?? this.#relevantRequestResponseList;
         for (const requestResponse of storage) {
           const [cachedRequest, cachedResponse] = requestResponse;
-          if (this.#requestMatchesCachedItem(requestQuery, cachedRequest, cachedResponse, options2)) {
+          if (this.#requestMatchesCachedItem(requestQuery, cachedRequest, cachedResponse, options)) {
             resultList.push(requestResponse);
           }
         }
@@ -22979,17 +22979,17 @@ var require_cache3 = __commonJS({
        * @param {import('../../../types/cache').CacheQueryOptions | undefined} options
        * @returns {boolean}
        */
-      #requestMatchesCachedItem(requestQuery, request, response = null, options2) {
+      #requestMatchesCachedItem(requestQuery, request, response = null, options) {
         const queryURL = new URL(requestQuery.url);
         const cachedURL = new URL(request.url);
-        if (options2?.ignoreSearch) {
+        if (options?.ignoreSearch) {
           cachedURL.search = "";
           queryURL.search = "";
         }
         if (!urlEquals(queryURL, cachedURL, true)) {
           return false;
         }
-        if (response == null || options2?.ignoreVary || !response.headersList.contains("vary")) {
+        if (response == null || options?.ignoreVary || !response.headersList.contains("vary")) {
           return true;
         }
         const fieldValues = getFieldValues(response.headersList.get("vary"));
@@ -23005,16 +23005,16 @@ var require_cache3 = __commonJS({
         }
         return true;
       }
-      #internalMatchAll(request, options2, maxResponses = Infinity) {
-        let r2 = null;
+      #internalMatchAll(request, options, maxResponses = Infinity) {
+        let r = null;
         if (request !== void 0) {
           if (webidl.is.Request(request)) {
-            r2 = getRequestState(request);
-            if (r2.method !== "GET" && !options2.ignoreMethod) {
+            r = getRequestState(request);
+            if (r.method !== "GET" && !options.ignoreMethod) {
               return [];
             }
           } else if (typeof request === "string") {
-            r2 = getRequestState(new Request(request));
+            r = getRequestState(new Request(request));
           }
         }
         const responses = [];
@@ -23023,7 +23023,7 @@ var require_cache3 = __commonJS({
             responses.push(requestResponse[1]);
           }
         } else {
-          const requestResponses = this.#queryCache(r2, options2);
+          const requestResponses = this.#queryCache(r, options);
           for (const requestResponse of requestResponses) {
             responses.push(requestResponse[1]);
           }
@@ -23110,21 +23110,21 @@ var require_cachestorage = __commonJS({
         }
         webidl.util.markAsUncloneable(this);
       }
-      async match(request, options2 = {}) {
+      async match(request, options = {}) {
         webidl.brandCheck(this, _CacheStorage);
         webidl.argumentLengthCheck(arguments, 1, "CacheStorage.match");
         request = webidl.converters.RequestInfo(request);
-        options2 = webidl.converters.MultiCacheQueryOptions(options2);
-        if (options2.cacheName != null) {
-          if (this.#caches.has(options2.cacheName)) {
-            const cacheList = this.#caches.get(options2.cacheName);
+        options = webidl.converters.MultiCacheQueryOptions(options);
+        if (options.cacheName != null) {
+          if (this.#caches.has(options.cacheName)) {
+            const cacheList = this.#caches.get(options.cacheName);
             const cache = new Cache(kConstruct, cacheList);
-            return await cache.match(request, options2);
+            return await cache.match(request, options);
           }
         } else {
           for (const cacheList of this.#caches.values()) {
             const cache = new Cache(kConstruct, cacheList);
-            const response = await cache.match(request, options2);
+            const response = await cache.match(request, options);
             if (response !== void 0) {
               return response;
             }
@@ -23218,8 +23218,8 @@ var require_util4 = __commonJS({
   "node_modules/undici/lib/web/cookies/util.js"(exports, module2) {
     "use strict";
     function isCTLExcludingHtab(value) {
-      for (let i2 = 0; i2 < value.length; ++i2) {
-        const code = value.charCodeAt(i2);
+      for (let i = 0; i < value.length; ++i) {
+        const code = value.charCodeAt(i);
         if (code >= 0 && code <= 8 || code >= 10 && code <= 31 || code === 127) {
           return true;
         }
@@ -23227,8 +23227,8 @@ var require_util4 = __commonJS({
       return false;
     }
     function validateCookieName(name) {
-      for (let i2 = 0; i2 < name.length; ++i2) {
-        const code = name.charCodeAt(i2);
+      for (let i = 0; i < name.length; ++i) {
+        const code = name.charCodeAt(i);
         if (code < 33 || // exclude CTLs (0-31), SP and HT
         code > 126 || // exclude non-ascii and DEL
         code === 34 || // "
@@ -23254,16 +23254,16 @@ var require_util4 = __commonJS({
     }
     function validateCookieValue(value) {
       let len = value.length;
-      let i2 = 0;
+      let i = 0;
       if (value[0] === '"') {
         if (len === 1 || value[len - 1] !== '"') {
           throw new Error("Invalid cookie value");
         }
         --len;
-        ++i2;
+        ++i;
       }
-      while (i2 < len) {
-        const code = value.charCodeAt(i2++);
+      while (i < len) {
+        const code = value.charCodeAt(i++);
         if (code < 33 || // exclude CTLs (0-31)
         code > 126 || // non-ascii and DEL (127)
         code === 34 || // "
@@ -23275,8 +23275,8 @@ var require_util4 = __commonJS({
       }
     }
     function validateCookiePath(path6) {
-      for (let i2 = 0; i2 < path6.length; ++i2) {
-        const code = path6.charCodeAt(i2);
+      for (let i = 0; i < path6.length; ++i) {
+        const code = path6.charCodeAt(i);
         if (code < 32 || // exclude CTLs (0-31)
         code > 126 || // exclude DEL and non-ascii
         code === 59) {
@@ -23297,13 +23297,13 @@ var require_util4 = __commonJS({
         throw new Error("Invalid cookie domain");
       }
       let labelLength = 0;
-      for (let i2 = 0; i2 < domain.length; ++i2) {
-        const code = domain.charCodeAt(i2);
+      for (let i = 0; i < domain.length; ++i) {
+        const code = domain.charCodeAt(i);
         if (code === 46) {
           if (labelLength === 0) {
             throw new Error("Invalid cookie domain");
           }
-          if (domain.charCodeAt(i2 - 1) === 45) {
+          if (domain.charCodeAt(i - 1) === 45) {
             throw new Error("Invalid cookie domain");
           }
           labelLength = 0;
@@ -23346,7 +23346,7 @@ var require_util4 = __commonJS({
       "Nov",
       "Dec"
     ];
-    var IMFPaddedNumbers = Array(61).fill(0).map((_4, i2) => i2.toString().padStart(2, "0"));
+    var IMFPaddedNumbers = Array(61).fill(0).map((_4, i) => i.toString().padStart(2, "0"));
     function toIMFDate(date) {
       if (typeof date === "number") {
         date = new Date(date);
@@ -24058,8 +24058,8 @@ var require_util5 = __commonJS({
       if (protocol.length === 0) {
         return false;
       }
-      for (let i2 = 0; i2 < protocol.length; ++i2) {
-        const code = protocol.charCodeAt(i2);
+      for (let i = 0; i < protocol.length; ++i) {
+        const code = protocol.charCodeAt(i);
         if (code < 33 || // CTL, contains SP (0x20) and HT (0x09)
         code > 126 || code === 34 || // "
         code === 40 || // (
@@ -24121,8 +24121,8 @@ var require_util5 = __commonJS({
       if (value.length === 0) {
         return false;
       }
-      for (let i2 = 0; i2 < value.length; i2++) {
-        const byte = value.charCodeAt(i2);
+      for (let i = 0; i < value.length; i++) {
+        const byte = value.charCodeAt(i);
         if (byte < 48 || byte > 57) {
           return false;
         }
@@ -24208,8 +24208,8 @@ var require_frame = __commonJS({
     var buffer = null;
     var bufIdx = BUFFER_SIZE;
     var randomFillSync = runtimeFeatures.has("crypto") ? __require("node:crypto").randomFillSync : function randomFillSync2(buffer2, _offset, _size) {
-      for (let i2 = 0; i2 < buffer2.length; ++i2) {
-        buffer2[i2] = Math.random() * 255 | 0;
+      for (let i = 0; i < buffer2.length; ++i) {
+        buffer2[i] = Math.random() * 255 | 0;
       }
       return buffer2;
     };
@@ -24256,8 +24256,8 @@ var require_frame = __commonJS({
           buffer2.writeUIntBE(bodyLength, 4, 6);
         }
         buffer2[1] |= 128;
-        for (let i2 = 0; i2 < bodyLength; ++i2) {
-          buffer2[offset + i2] = frameData[i2] ^ maskKey[i2 & 3];
+        for (let i = 0; i < bodyLength; ++i) {
+          buffer2[offset + i] = frameData[i] ^ maskKey[i & 3];
         }
         return buffer2;
       }
@@ -24267,8 +24267,8 @@ var require_frame = __commonJS({
       static createFastTextFrame(buffer2) {
         const maskKey = generateMask();
         const bodyLength = buffer2.length;
-        for (let i2 = 0; i2 < bodyLength; ++i2) {
-          buffer2[i2] ^= maskKey[i2 & 3];
+        for (let i = 0; i < bodyLength; ++i) {
+          buffer2[i] ^= maskKey[i & 3];
         }
         let payloadLength = bodyLength;
         let offset = 6;
@@ -24318,7 +24318,7 @@ var require_connection = __commonJS({
     var { runtimeFeatures } = require_runtime_features();
     var crypto = runtimeFeatures.has("crypto") ? __require("node:crypto") : null;
     var warningEmitted = false;
-    function establishWebSocketConnection(url2, protocols, client, handler, options2) {
+    function establishWebSocketConnection(url2, protocols, client, handler, options) {
       const requestURL = url2;
       requestURL.protocol = url2.protocol === "ws:" ? "http:" : "https:";
       const request = makeRequest({
@@ -24332,8 +24332,8 @@ var require_connection = __commonJS({
         redirect: "error",
         useURLCredentials: true
       });
-      if (options2.headers) {
-        const headersList = getHeadersList(new Headers(options2.headers));
+      if (options.headers) {
+        const headersList = getHeadersList(new Headers(options.headers));
         request.headersList = headersList;
       }
       const keyValue = crypto.randomBytes(16).toString("base64");
@@ -24347,7 +24347,7 @@ var require_connection = __commonJS({
       const controller = fetching({
         request,
         useParallelQueue: true,
-        dispatcher: options2.dispatcher,
+        dispatcher: options.dispatcher,
         processResponse(response) {
           if (response.type === "error" || response.status !== 101) {
             if (response.socket?.session == null) {
@@ -24483,10 +24483,10 @@ var require_permessage_deflate = __commonJS({
       /**
        * @param {Map<string, string>} extensions
        */
-      constructor(extensions, options2) {
+      constructor(extensions, options) {
         this.#options.serverNoContextTakeover = extensions.has("server_no_context_takeover");
         this.#options.serverMaxWindowBits = extensions.get("server_max_window_bits");
-        this.#maxPayloadSize = options2.maxPayloadSize;
+        this.#maxPayloadSize = options.maxPayloadSize;
       }
       /**
        * Decompress a compressed payload.
@@ -24588,14 +24588,14 @@ var require_receiver = __commonJS({
        * @param {Map<string, string>|null} extensions
        * @param {{ maxFragments?: number, maxPayloadSize?: number }} [options]
        */
-      constructor(handler, extensions, options2 = {}) {
+      constructor(handler, extensions, options = {}) {
         super();
         this.#handler = handler;
         this.#extensions = extensions == null ? /* @__PURE__ */ new Map() : extensions;
-        this.#maxFragments = options2.maxFragments ?? 0;
-        this.#maxPayloadSize = options2.maxPayloadSize ?? 0;
+        this.#maxFragments = options.maxFragments ?? 0;
+        this.#maxPayloadSize = options.maxPayloadSize ?? 0;
         if (this.#extensions.has("permessage-deflate")) {
-          this.#extensions.set("permessage-deflate", new PerMessageDeflate(extensions, options2));
+          this.#extensions.set("permessage-deflate", new PerMessageDeflate(extensions, options));
         }
       }
       /**
@@ -24784,31 +24784,31 @@ var require_receiver = __commonJS({
        * @param {number} n
        * @returns {Buffer}
        */
-      consume(n2) {
-        if (n2 > this.#byteOffset) {
+      consume(n) {
+        if (n > this.#byteOffset) {
           throw new Error("Called consume() before buffers satiated.");
-        } else if (n2 === 0) {
+        } else if (n === 0) {
           return emptyBuffer;
         }
-        this.#byteOffset -= n2;
+        this.#byteOffset -= n;
         const first = this.#buffers[0];
-        if (first.length > n2) {
-          this.#buffers[0] = first.subarray(n2, first.length);
-          return first.subarray(0, n2);
-        } else if (first.length === n2) {
+        if (first.length > n) {
+          this.#buffers[0] = first.subarray(n, first.length);
+          return first.subarray(0, n);
+        } else if (first.length === n) {
           return this.#buffers.shift();
         } else {
           let offset = 0;
-          const buffer = Buffer.allocUnsafeSlow(n2);
-          while (offset !== n2) {
+          const buffer = Buffer.allocUnsafeSlow(n);
+          while (offset !== n) {
             const next = this.#buffers[0];
             const length = next.length;
-            if (length + offset === n2) {
+            if (length + offset === n) {
               buffer.set(this.#buffers.shift(), offset);
               break;
-            } else if (length + offset > n2) {
-              buffer.set(next.subarray(0, n2 - offset), offset);
-              this.#buffers[0] = next.subarray(n2 - offset);
+            } else if (length + offset > n) {
+              buffer.set(next.subarray(0, n - offset), offset);
+              this.#buffers[0] = next.subarray(n - offset);
               break;
             } else {
               buffer.set(this.#buffers.shift(), offset);
@@ -24835,8 +24835,8 @@ var require_receiver = __commonJS({
         }
         let offset = 0;
         const output = Buffer.allocUnsafeSlow(this.#fragmentsBytes);
-        for (let i2 = 0; i2 < fragments.length; ++i2) {
-          const buffer = fragments[i2];
+        for (let i = 0; i < fragments.length; ++i) {
+          const buffer = fragments[i];
           output.set(buffer, offset);
           offset += buffer.length;
         }
@@ -25105,9 +25105,9 @@ var require_websocket = __commonJS({
         webidl.util.markAsUncloneable(this);
         const prefix = "WebSocket constructor";
         webidl.argumentLengthCheck(arguments, 1, prefix);
-        const options2 = webidl.converters["DOMString or sequence<DOMString> or WebSocketInit"](protocols, prefix, "options");
+        const options = webidl.converters["DOMString or sequence<DOMString> or WebSocketInit"](protocols, prefix, "options");
         url2 = webidl.converters.USVString(url2);
-        protocols = options2.protocols;
+        protocols = options.protocols;
         const baseURL = environmentSettingsObject.settingsObject.baseUrl;
         const urlRecord = getURLRecord(url2, baseURL);
         if (typeof protocols === "string") {
@@ -25126,7 +25126,7 @@ var require_websocket = __commonJS({
           protocols,
           client,
           this.#handler,
-          options2
+          options
         );
         this.#handler.readyState = _WebSocket.CONNECTING;
         this.#binaryType = "blob";
@@ -25211,15 +25211,15 @@ var require_websocket = __commonJS({
         webidl.brandCheck(this, _WebSocket);
         return this.#events.open;
       }
-      set onopen(fn) {
+      set onopen(fn2) {
         webidl.brandCheck(this, _WebSocket);
         if (this.#events.open) {
           this.removeEventListener("open", this.#events.open);
         }
-        const listener = webidl.converters.EventHandlerNonNull(fn);
+        const listener = webidl.converters.EventHandlerNonNull(fn2);
         if (listener !== null) {
           this.addEventListener("open", listener);
-          this.#events.open = fn;
+          this.#events.open = fn2;
         } else {
           this.#events.open = null;
         }
@@ -25228,15 +25228,15 @@ var require_websocket = __commonJS({
         webidl.brandCheck(this, _WebSocket);
         return this.#events.error;
       }
-      set onerror(fn) {
+      set onerror(fn2) {
         webidl.brandCheck(this, _WebSocket);
         if (this.#events.error) {
           this.removeEventListener("error", this.#events.error);
         }
-        const listener = webidl.converters.EventHandlerNonNull(fn);
+        const listener = webidl.converters.EventHandlerNonNull(fn2);
         if (listener !== null) {
           this.addEventListener("error", listener);
-          this.#events.error = fn;
+          this.#events.error = fn2;
         } else {
           this.#events.error = null;
         }
@@ -25245,15 +25245,15 @@ var require_websocket = __commonJS({
         webidl.brandCheck(this, _WebSocket);
         return this.#events.close;
       }
-      set onclose(fn) {
+      set onclose(fn2) {
         webidl.brandCheck(this, _WebSocket);
         if (this.#events.close) {
           this.removeEventListener("close", this.#events.close);
         }
-        const listener = webidl.converters.EventHandlerNonNull(fn);
+        const listener = webidl.converters.EventHandlerNonNull(fn2);
         if (listener !== null) {
           this.addEventListener("close", listener);
-          this.#events.close = fn;
+          this.#events.close = fn2;
         } else {
           this.#events.close = null;
         }
@@ -25262,15 +25262,15 @@ var require_websocket = __commonJS({
         webidl.brandCheck(this, _WebSocket);
         return this.#events.message;
       }
-      set onmessage(fn) {
+      set onmessage(fn2) {
         webidl.brandCheck(this, _WebSocket);
         if (this.#events.message) {
           this.removeEventListener("message", this.#events.message);
         }
-        const listener = webidl.converters.EventHandlerNonNull(fn);
+        const listener = webidl.converters.EventHandlerNonNull(fn2);
         if (listener !== null) {
           this.addEventListener("message", listener);
-          this.#events.message = fn;
+          this.#events.message = fn2;
         } else {
           this.#events.message = null;
         }
@@ -25641,7 +25641,7 @@ var require_websocketstream = __commonJS({
       };
       /** @type {import('../receiver').ByteParser} */
       #parser;
-      constructor(url2, options2 = void 0) {
+      constructor(url2, options = void 0) {
         if (!emittedExperimentalWarning) {
           process.emitWarning("WebSocketStream is experimental! Expect it to change at any time.", {
             code: "UNDICI-WSS"
@@ -25650,12 +25650,12 @@ var require_websocketstream = __commonJS({
         }
         webidl.argumentLengthCheck(arguments, 1, "WebSocket");
         url2 = webidl.converters.USVString(url2);
-        if (options2 !== null) {
-          options2 = webidl.converters.WebSocketStreamOptions(options2);
+        if (options !== null) {
+          options = webidl.converters.WebSocketStreamOptions(options);
         }
         const baseURL = environmentSettingsObject.settingsObject.baseUrl;
         const urlRecord = getURLRecord(url2, baseURL);
-        const protocols = options2.protocols;
+        const protocols = options.protocols;
         if (protocols.length !== new Set(protocols.map((p2) => p2.toLowerCase())).size) {
           throw new DOMException("Invalid Sec-WebSocket-Protocol value", "SyntaxError");
         }
@@ -25665,8 +25665,8 @@ var require_websocketstream = __commonJS({
         this.#url = urlRecord.toString();
         this.#openedPromise = createDeferredPromise();
         this.#closedPromise = createDeferredPromise();
-        if (options2.signal != null) {
-          const signal = options2.signal;
+        if (options.signal != null) {
+          const signal = options.signal;
           if (signal.aborted) {
             this.#openedPromise.reject(signal.reason);
             this.#closedPromise.reject(signal.reason);
@@ -25688,7 +25688,7 @@ var require_websocketstream = __commonJS({
           protocols,
           client,
           this.#handler,
-          options2
+          options
         );
       }
       // The url getter steps are to return this 's url , serialized .
@@ -25892,8 +25892,8 @@ var require_util6 = __commonJS({
     }
     function isASCIINumber(value) {
       if (value.length === 0) return false;
-      for (let i2 = 0; i2 < value.length; i2++) {
-        if (value.charCodeAt(i2) < 48 || value.charCodeAt(i2) > 57) return false;
+      for (let i = 0; i < value.length; i++) {
+        if (value.charCodeAt(i) < 48 || value.charCodeAt(i) > 57) return false;
       }
       return true;
     }
@@ -25928,16 +25928,16 @@ var require_eventsource_stream = __commonJS({
       if (start >= buffer2.length) {
         return false;
       }
-      for (let i2 = start; i2 < buffer2.length; i2++) {
-        if (buffer2[i2] < 48 || buffer2[i2] > 57) {
+      for (let i = start; i < buffer2.length; i++) {
+        if (buffer2[i] < 48 || buffer2[i] > 57) {
           return false;
         }
       }
       return true;
     }
     function isValidLastEventIdBytes(buffer2, start) {
-      for (let i2 = start; i2 < buffer2.length; i2++) {
-        if (buffer2[i2] === 0) {
+      for (let i = start; i < buffer2.length; i++) {
+        if (buffer2[i] === 0) {
           return false;
         }
       }
@@ -25947,8 +25947,8 @@ var require_eventsource_stream = __commonJS({
       if (length !== field.length) {
         return false;
       }
-      for (let i2 = 0; i2 < length; i2++) {
-        if (line[i2] !== field[i2]) {
+      for (let i = 0; i < length; i++) {
+        if (line[i] !== field[i]) {
           return false;
         }
       }
@@ -26005,16 +26005,16 @@ var require_eventsource_stream = __commonJS({
        * @param {eventSourceSettings} [options.eventSourceSettings]
        * @param {(chunk: any, encoding?: BufferEncoding | undefined) => boolean} [options.push]
        */
-      constructor(options2 = {}) {
-        options2.readableObjectMode = true;
-        super(options2);
-        this.state = options2.eventSourceSettings || {};
-        this.maxEventSize = options2.maxEventSize ?? defaultMaxEventSize;
+      constructor(options = {}) {
+        options.readableObjectMode = true;
+        super(options);
+        this.state = options.eventSourceSettings || {};
+        this.maxEventSize = options.maxEventSize ?? defaultMaxEventSize;
         const parserItemLimit = this.maxEventSize > 0 ? Math.min(maxParserItems, Math.max(minParserItems, Math.floor(this.maxEventSize / bytesPerParserItem))) : 0;
         this.maxDataLines = parserItemLimit;
         this.maxBufferedChunks = parserItemLimit;
-        if (options2.push) {
-          this.push = options2.push;
+        if (options.push) {
+          this.push = options.push;
         }
       }
       /**
@@ -26238,10 +26238,10 @@ ${value}`;
         }
         const chunks = [];
         let length = 0;
-        for (let i2 = this.lineChunkIndex; i2 <= this.chunkIndex; i2++) {
-          const chunk = this.chunks[i2];
-          const start = i2 === this.lineChunkIndex ? this.linePos : 0;
-          const end = i2 === this.chunkIndex ? this.pos : chunk.length;
+        for (let i = this.lineChunkIndex; i <= this.chunkIndex; i++) {
+          const chunk = this.chunks[i];
+          const start = i === this.lineChunkIndex ? this.linePos : 0;
+          const end = i === this.chunkIndex ? this.pos : chunk.length;
           const slice = chunk.subarray(start, end);
           length += slice.length;
           chunks.push(slice);
@@ -26517,14 +26517,14 @@ var require_eventsource = __commonJS({
       get onopen() {
         return this.#events.open;
       }
-      set onopen(fn) {
+      set onopen(fn2) {
         if (this.#events.open) {
           this.removeEventListener("open", this.#events.open);
         }
-        const listener = webidl.converters.EventHandlerNonNull(fn);
+        const listener = webidl.converters.EventHandlerNonNull(fn2);
         if (listener !== null) {
           this.addEventListener("open", listener);
-          this.#events.open = fn;
+          this.#events.open = fn2;
         } else {
           this.#events.open = null;
         }
@@ -26532,14 +26532,14 @@ var require_eventsource = __commonJS({
       get onmessage() {
         return this.#events.message;
       }
-      set onmessage(fn) {
+      set onmessage(fn2) {
         if (this.#events.message) {
           this.removeEventListener("message", this.#events.message);
         }
-        const listener = webidl.converters.EventHandlerNonNull(fn);
+        const listener = webidl.converters.EventHandlerNonNull(fn2);
         if (listener !== null) {
           this.addEventListener("message", listener);
-          this.#events.message = fn;
+          this.#events.message = fn2;
         } else {
           this.#events.message = null;
         }
@@ -26547,14 +26547,14 @@ var require_eventsource = __commonJS({
       get onerror() {
         return this.#events.error;
       }
-      set onerror(fn) {
+      set onerror(fn2) {
         if (this.#events.error) {
           this.removeEventListener("error", this.#events.error);
         }
-        const listener = webidl.converters.EventHandlerNonNull(fn);
+        const listener = webidl.converters.EventHandlerNonNull(fn2);
         if (listener !== null) {
           this.addEventListener("error", listener);
-          this.#events.error = fn;
+          this.#events.error = fn2;
         } else {
           this.#events.error = null;
         }
@@ -26696,7 +26696,7 @@ var require_undici = __commonJS({
       parseHeaders: util.parseHeaders,
       headerNameToString: util.headerNameToString
     };
-    function makeDispatcher(fn) {
+    function makeDispatcher(fn2) {
       return (url2, opts, handler) => {
         if (typeof opts === "function") {
           handler = opts;
@@ -26723,11 +26723,11 @@ var require_undici = __commonJS({
           }
           url2 = util.parseURL(url2);
         }
-        const { agent, dispatcher = getGlobalDispatcher() } = opts;
-        if (agent) {
+        const { agent: agent2, dispatcher = getGlobalDispatcher() } = opts;
+        if (agent2) {
           throw new InvalidArgumentError("unsupported opts.agent. Did you mean opts.client?");
         }
-        return fn.call(dispatcher, {
+        return fn2.call(dispatcher, {
           ...opts,
           origin: url2.origin,
           path: url2.search ? `${url2.pathname}${url2.search}` : url2.pathname,
@@ -26757,8 +26757,8 @@ var require_undici = __commonJS({
       err.stack = stack ? `${stack}
 ${captureLines}` : capture.stack;
     }
-    module2.exports.fetch = function fetch2(init2, options2 = void 0) {
-      return fetchImpl(init2, options2).catch((err) => {
+    module2.exports.fetch = function fetch3(init2, options = void 0) {
+      return fetchImpl(init2, options).catch((err) => {
         if (currentFilename) {
           appendFetchStackTrace(err, currentFilename);
         } else if (err && typeof err === "object") {
@@ -26829,18 +26829,18 @@ ${captureLines}` : capture.stack;
 var require_lib = __commonJS({
   "node_modules/@actions/http-client/lib/index.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -27310,17 +27310,17 @@ var require_lib = __commonJS({
         return additionalHeaders[header] || clientHeader || _default;
       }
       _getAgent(parsedUrl) {
-        let agent;
+        let agent2;
         const proxyUrl = pm.getProxyUrl(parsedUrl);
         const useProxy = proxyUrl && proxyUrl.hostname;
         if (this._keepAlive && useProxy) {
-          agent = this._proxyAgent;
+          agent2 = this._proxyAgent;
         }
         if (!useProxy) {
-          agent = this._agent;
+          agent2 = this._agent;
         }
-        if (agent) {
-          return agent;
+        if (agent2) {
+          return agent2;
         }
         const usingSsl = parsedUrl.protocol === "https:";
         let maxSockets = 100;
@@ -27342,20 +27342,20 @@ var require_lib = __commonJS({
           } else {
             tunnelAgent = overHttps ? tunnel.httpOverHttps : tunnel.httpOverHttp;
           }
-          agent = tunnelAgent(agentOptions);
-          this._proxyAgent = agent;
+          agent2 = tunnelAgent(agentOptions);
+          this._proxyAgent = agent2;
         }
-        if (!agent) {
-          const options2 = { keepAlive: this._keepAlive, maxSockets };
-          agent = usingSsl ? new https.Agent(options2) : new http.Agent(options2);
-          this._agent = agent;
+        if (!agent2) {
+          const options = { keepAlive: this._keepAlive, maxSockets };
+          agent2 = usingSsl ? new https.Agent(options) : new http.Agent(options);
+          this._agent = agent2;
         }
         if (usingSsl && this._ignoreSslError) {
-          agent.options = Object.assign(agent.options || {}, {
+          agent2.options = Object.assign(agent2.options || {}, {
             rejectUnauthorized: false
           });
         }
-        return agent;
+        return agent2;
       }
       _getProxyAgentDispatcher(parsedUrl, proxyUrl) {
         let proxyAgent;
@@ -27380,11 +27380,11 @@ var require_lib = __commonJS({
       _performExponentialBackoff(retryNumber) {
         return __awaiter(this, void 0, void 0, function* () {
           retryNumber = Math.min(ExponentialBackoffCeiling, retryNumber);
-          const ms2 = ExponentialBackoffTimeSlice * Math.pow(2, retryNumber);
-          return new Promise((resolve3) => setTimeout(() => resolve3(), ms2));
+          const ms = ExponentialBackoffTimeSlice * Math.pow(2, retryNumber);
+          return new Promise((resolve3) => setTimeout(() => resolve3(), ms));
         });
       }
-      _processResponse(res, options2) {
+      _processResponse(res, options) {
         return __awaiter(this, void 0, void 0, function* () {
           return new Promise((resolve3, reject) => __awaiter(this, void 0, void 0, function* () {
             const statusCode = res.message.statusCode || 0;
@@ -27410,7 +27410,7 @@ var require_lib = __commonJS({
             try {
               contents = yield res.readBody();
               if (contents && contents.length > 0) {
-                if (options2 && options2.deserializeDates) {
+                if (options && options.deserializeDates) {
                   obj = JSON.parse(contents, dateTimeDeserializer);
                 } else {
                   obj = JSON.parse(contents);
@@ -27482,11 +27482,11 @@ var require_auth = __commonJS({
         this.username = username;
         this.password = password;
       }
-      prepareRequest(options2) {
-        if (!options2.headers) {
+      prepareRequest(options) {
+        if (!options.headers) {
           throw Error("The request has no headers");
         }
-        options2.headers["Authorization"] = `Basic ${Buffer.from(`${this.username}:${this.password}`).toString("base64")}`;
+        options.headers["Authorization"] = `Basic ${Buffer.from(`${this.username}:${this.password}`).toString("base64")}`;
       }
       // This handler cannot handle 401
       canHandleAuthentication() {
@@ -27505,11 +27505,11 @@ var require_auth = __commonJS({
       }
       // currently implements pre-authorization
       // TODO: support preAuth = false where it hooks on 401
-      prepareRequest(options2) {
-        if (!options2.headers) {
+      prepareRequest(options) {
+        if (!options.headers) {
           throw Error("The request has no headers");
         }
-        options2.headers["Authorization"] = `Bearer ${this.token}`;
+        options.headers["Authorization"] = `Bearer ${this.token}`;
       }
       // This handler cannot handle 401
       canHandleAuthentication() {
@@ -27528,11 +27528,11 @@ var require_auth = __commonJS({
       }
       // currently implements pre-authorization
       // TODO: support preAuth = false where it hooks on 401
-      prepareRequest(options2) {
-        if (!options2.headers) {
+      prepareRequest(options) {
+        if (!options.headers) {
           throw Error("The request has no headers");
         }
-        options2.headers["Authorization"] = `Basic ${Buffer.from(`PAT:${this.token}`).toString("base64")}`;
+        options.headers["Authorization"] = `Basic ${Buffer.from(`PAT:${this.token}`).toString("base64")}`;
       }
       // This handler cannot handle 401
       canHandleAuthentication() {
@@ -27735,9 +27735,9 @@ var require_summary = __commonJS({
        *
        * @returns {Promise<Summary>} summary instance
        */
-      write(options2) {
+      write(options) {
         return __awaiter(this, void 0, void 0, function* () {
-          const overwrite = !!(options2 === null || options2 === void 0 ? void 0 : options2.overwrite);
+          const overwrite = !!(options === null || options === void 0 ? void 0 : options.overwrite);
           const filePath = yield this.filePath();
           const writeFunc = overwrite ? writeFile : appendFile;
           yield writeFunc(filePath, this._buffer, { encoding: "utf8" });
@@ -27870,8 +27870,8 @@ var require_summary = __commonJS({
        *
        * @returns {Summary} summary instance
        */
-      addImage(src, alt, options2) {
-        const { width, height } = options2 || {};
+      addImage(src, alt, options) {
+        const { width, height } = options || {};
         const attrs = Object.assign(Object.assign({}, width && { width }), height && { height });
         const element = this.wrap("img", null, Object.assign({ src, alt }, attrs));
         return this.addRaw(element).addEOL();
@@ -27944,18 +27944,18 @@ var require_summary = __commonJS({
 var require_path_utils = __commonJS({
   "node_modules/@actions/core/lib/path-utils.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -27993,14 +27993,14 @@ var require_path_utils = __commonJS({
 var require_io_util = __commonJS({
   "node_modules/@actions/io/lib/io-util.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
       Object.defineProperty(o2, k22, { enumerable: true, get: function() {
-        return m2[k2];
+        return m[k2];
       } });
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -28046,12 +28046,12 @@ var require_io_util = __commonJS({
     var _a;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getCmdPath = exports.tryGetExecutablePath = exports.isRooted = exports.isDirectory = exports.exists = exports.READONLY = exports.UV_FS_O_EXLOCK = exports.IS_WINDOWS = exports.unlink = exports.symlink = exports.stat = exports.rmdir = exports.rm = exports.rename = exports.readlink = exports.readdir = exports.open = exports.mkdir = exports.lstat = exports.copyFile = exports.chmod = void 0;
-    var fs4 = __importStar(__require("fs"));
+    var fs3 = __importStar(__require("fs"));
     var path6 = __importStar(__require("path"));
-    _a = fs4.promises, exports.chmod = _a.chmod, exports.copyFile = _a.copyFile, exports.lstat = _a.lstat, exports.mkdir = _a.mkdir, exports.open = _a.open, exports.readdir = _a.readdir, exports.readlink = _a.readlink, exports.rename = _a.rename, exports.rm = _a.rm, exports.rmdir = _a.rmdir, exports.stat = _a.stat, exports.symlink = _a.symlink, exports.unlink = _a.unlink;
+    _a = fs3.promises, exports.chmod = _a.chmod, exports.copyFile = _a.copyFile, exports.lstat = _a.lstat, exports.mkdir = _a.mkdir, exports.open = _a.open, exports.readdir = _a.readdir, exports.readlink = _a.readlink, exports.rename = _a.rename, exports.rm = _a.rm, exports.rmdir = _a.rmdir, exports.stat = _a.stat, exports.symlink = _a.symlink, exports.unlink = _a.unlink;
     exports.IS_WINDOWS = process.platform === "win32";
     exports.UV_FS_O_EXLOCK = 268435456;
-    exports.READONLY = fs4.constants.O_RDONLY;
+    exports.READONLY = fs3.constants.O_RDONLY;
     function exists(fsPath) {
       return __awaiter(this, void 0, void 0, function* () {
         try {
@@ -28166,14 +28166,14 @@ var require_io_util = __commonJS({
 var require_io = __commonJS({
   "node_modules/@actions/io/lib/io.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
       Object.defineProperty(o2, k22, { enumerable: true, get: function() {
-        return m2[k2];
+        return m[k2];
       } });
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -28221,9 +28221,9 @@ var require_io = __commonJS({
     var assert_1 = __require("assert");
     var path6 = __importStar(__require("path"));
     var ioUtil = __importStar(require_io_util());
-    function cp(source, dest, options2 = {}) {
+    function cp(source, dest, options = {}) {
       return __awaiter(this, void 0, void 0, function* () {
-        const { force, recursive, copySourceDirectory } = readCopyOptions(options2);
+        const { force, recursive, copySourceDirectory } = readCopyOptions(options);
         const destStat = (yield ioUtil.exists(dest)) ? yield ioUtil.stat(dest) : null;
         if (destStat && destStat.isFile() && !force) {
           return;
@@ -28248,7 +28248,7 @@ var require_io = __commonJS({
       });
     }
     exports.cp = cp;
-    function mv(source, dest, options2 = {}) {
+    function mv(source, dest, options = {}) {
       return __awaiter(this, void 0, void 0, function* () {
         if (yield ioUtil.exists(dest)) {
           let destExists = true;
@@ -28257,7 +28257,7 @@ var require_io = __commonJS({
             destExists = yield ioUtil.exists(dest);
           }
           if (destExists) {
-            if (options2.force == null || options2.force) {
+            if (options.force == null || options.force) {
               yield rmRF(dest);
             } else {
               throw new Error("Destination already exists");
@@ -28362,10 +28362,10 @@ var require_io = __commonJS({
       });
     }
     exports.findInPath = findInPath;
-    function readCopyOptions(options2) {
-      const force = options2.force == null ? true : options2.force;
-      const recursive = Boolean(options2.recursive);
-      const copySourceDirectory = options2.copySourceDirectory == null ? true : Boolean(options2.copySourceDirectory);
+    function readCopyOptions(options) {
+      const force = options.force == null ? true : options.force;
+      const recursive = Boolean(options.recursive);
+      const copySourceDirectory = options.copySourceDirectory == null ? true : Boolean(options.copySourceDirectory);
       return { force, recursive, copySourceDirectory };
     }
     function cpDirRecursive(sourceDir, destDir, currentDepth, force) {
@@ -28414,14 +28414,14 @@ var require_io = __commonJS({
 var require_toolrunner = __commonJS({
   "node_modules/@actions/exec/lib/toolrunner.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
       Object.defineProperty(o2, k22, { enumerable: true, get: function() {
-        return m2[k2];
+        return m[k2];
       } });
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -28466,7 +28466,7 @@ var require_toolrunner = __commonJS({
     };
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.argStringToArray = exports.ToolRunner = void 0;
-    var os2 = __importStar(__require("os"));
+    var os = __importStar(__require("os"));
     var events = __importStar(__require("events"));
     var child = __importStar(__require("child_process"));
     var path6 = __importStar(__require("path"));
@@ -28475,23 +28475,23 @@ var require_toolrunner = __commonJS({
     var timers_1 = __require("timers");
     var IS_WINDOWS = process.platform === "win32";
     var ToolRunner = class extends events.EventEmitter {
-      constructor(toolPath, args, options2) {
+      constructor(toolPath, args, options) {
         super();
         if (!toolPath) {
           throw new Error("Parameter 'toolPath' cannot be null or empty.");
         }
         this.toolPath = toolPath;
         this.args = args || [];
-        this.options = options2 || {};
+        this.options = options || {};
       }
       _debug(message) {
         if (this.options.listeners && this.options.listeners.debug) {
           this.options.listeners.debug(message);
         }
       }
-      _getCommandString(options2, noPrefix) {
+      _getCommandString(options, noPrefix) {
         const toolPath = this._getSpawnFileName();
-        const args = this._getSpawnArgs(options2);
+        const args = this._getSpawnArgs(options);
         let cmd = noPrefix ? "" : "[command]";
         if (IS_WINDOWS) {
           if (this._isCmdFile()) {
@@ -28499,7 +28499,7 @@ var require_toolrunner = __commonJS({
             for (const a2 of args) {
               cmd += ` ${a2}`;
             }
-          } else if (options2.windowsVerbatimArguments) {
+          } else if (options.windowsVerbatimArguments) {
             cmd += `"${toolPath}"`;
             for (const a2 of args) {
               cmd += ` ${a2}`;
@@ -28520,15 +28520,15 @@ var require_toolrunner = __commonJS({
       }
       _processLineBuffer(data, strBuffer, onLine) {
         try {
-          let s = strBuffer + data.toString();
-          let n2 = s.indexOf(os2.EOL);
-          while (n2 > -1) {
-            const line = s.substring(0, n2);
+          let s2 = strBuffer + data.toString();
+          let n = s2.indexOf(os.EOL);
+          while (n > -1) {
+            const line = s2.substring(0, n);
             onLine(line);
-            s = s.substring(n2 + os2.EOL.length);
-            n2 = s.indexOf(os2.EOL);
+            s2 = s2.substring(n + os.EOL.length);
+            n = s2.indexOf(os.EOL);
           }
-          return s;
+          return s2;
         } catch (err) {
           this._debug(`error processing line. Failed with error ${err}`);
           return "";
@@ -28542,13 +28542,13 @@ var require_toolrunner = __commonJS({
         }
         return this.toolPath;
       }
-      _getSpawnArgs(options2) {
+      _getSpawnArgs(options) {
         if (IS_WINDOWS) {
           if (this._isCmdFile()) {
             let argline = `/D /S /C "${this._windowsQuoteCmdArg(this.toolPath)}`;
             for (const a2 of this.args) {
               argline += " ";
-              argline += options2.windowsVerbatimArguments ? a2 : this._windowsQuoteCmdArg(a2);
+              argline += options.windowsVerbatimArguments ? a2 : this._windowsQuoteCmdArg(a2);
             }
             argline += '"';
             return [argline];
@@ -28606,11 +28606,11 @@ var require_toolrunner = __commonJS({
         }
         let reverse = '"';
         let quoteHit = true;
-        for (let i2 = arg.length; i2 > 0; i2--) {
-          reverse += arg[i2 - 1];
-          if (quoteHit && arg[i2 - 1] === "\\") {
+        for (let i = arg.length; i > 0; i--) {
+          reverse += arg[i - 1];
+          if (quoteHit && arg[i - 1] === "\\") {
             reverse += "\\";
-          } else if (arg[i2 - 1] === '"') {
+          } else if (arg[i - 1] === '"') {
             quoteHit = true;
             reverse += '"';
           } else {
@@ -28632,11 +28632,11 @@ var require_toolrunner = __commonJS({
         }
         let reverse = '"';
         let quoteHit = true;
-        for (let i2 = arg.length; i2 > 0; i2--) {
-          reverse += arg[i2 - 1];
-          if (quoteHit && arg[i2 - 1] === "\\") {
+        for (let i = arg.length; i > 0; i--) {
+          reverse += arg[i - 1];
+          if (quoteHit && arg[i - 1] === "\\") {
             reverse += "\\";
-          } else if (arg[i2 - 1] === '"') {
+          } else if (arg[i - 1] === '"') {
             quoteHit = true;
             reverse += "\\";
           } else {
@@ -28646,28 +28646,28 @@ var require_toolrunner = __commonJS({
         reverse += '"';
         return reverse.split("").reverse().join("");
       }
-      _cloneExecOptions(options2) {
-        options2 = options2 || {};
+      _cloneExecOptions(options) {
+        options = options || {};
         const result = {
-          cwd: options2.cwd || process.cwd(),
-          env: options2.env || process.env,
-          silent: options2.silent || false,
-          windowsVerbatimArguments: options2.windowsVerbatimArguments || false,
-          failOnStdErr: options2.failOnStdErr || false,
-          ignoreReturnCode: options2.ignoreReturnCode || false,
-          delay: options2.delay || 1e4
+          cwd: options.cwd || process.cwd(),
+          env: options.env || process.env,
+          silent: options.silent || false,
+          windowsVerbatimArguments: options.windowsVerbatimArguments || false,
+          failOnStdErr: options.failOnStdErr || false,
+          ignoreReturnCode: options.ignoreReturnCode || false,
+          delay: options.delay || 1e4
         };
-        result.outStream = options2.outStream || process.stdout;
-        result.errStream = options2.errStream || process.stderr;
+        result.outStream = options.outStream || process.stdout;
+        result.errStream = options.errStream || process.stderr;
         return result;
       }
-      _getSpawnOptions(options2, toolPath) {
-        options2 = options2 || {};
+      _getSpawnOptions(options, toolPath) {
+        options = options || {};
         const result = {};
-        result.cwd = options2.cwd;
-        result.env = options2.env;
-        result["windowsVerbatimArguments"] = options2.windowsVerbatimArguments || this._isCmdFile();
-        if (options2.windowsVerbatimArguments) {
+        result.cwd = options.cwd;
+        result.env = options.env;
+        result["windowsVerbatimArguments"] = options.windowsVerbatimArguments || this._isCmdFile();
+        if (options.windowsVerbatimArguments) {
           result.argv0 = `"${toolPath}"`;
         }
         return result;
@@ -28695,7 +28695,7 @@ var require_toolrunner = __commonJS({
             }
             const optionsNonNull = this._cloneExecOptions(this.options);
             if (!optionsNonNull.silent && optionsNonNull.outStream) {
-              optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os2.EOL);
+              optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + os.EOL);
             }
             const state = new ExecState(optionsNonNull, this.toolPath);
             state.on("debug", (message) => {
@@ -28730,8 +28730,8 @@ var require_toolrunner = __commonJS({
                   this.options.listeners.stderr(data);
                 }
                 if (!optionsNonNull.silent && optionsNonNull.errStream && optionsNonNull.outStream) {
-                  const s = optionsNonNull.failOnStdErr ? optionsNonNull.errStream : optionsNonNull.outStream;
-                  s.write(data);
+                  const s2 = optionsNonNull.failOnStdErr ? optionsNonNull.errStream : optionsNonNull.outStream;
+                  s2.write(data);
                 }
                 errbuffer = this._processLineBuffer(data, errbuffer, (line) => {
                   if (this.options.listeners && this.options.listeners.errline) {
@@ -28796,8 +28796,8 @@ var require_toolrunner = __commonJS({
         arg += c2;
         escaped = false;
       }
-      for (let i2 = 0; i2 < argString.length; i2++) {
-        const c2 = argString.charAt(i2);
+      for (let i = 0; i < argString.length; i++) {
+        const c2 = argString.charAt(i);
         if (c2 === '"') {
           if (!escaped) {
             inQuotes = !inQuotes;
@@ -28830,7 +28830,7 @@ var require_toolrunner = __commonJS({
     }
     exports.argStringToArray = argStringToArray;
     var ExecState = class _ExecState extends events.EventEmitter {
-      constructor(options2, toolPath) {
+      constructor(options, toolPath) {
         super();
         this.processClosed = false;
         this.processError = "";
@@ -28843,10 +28843,10 @@ var require_toolrunner = __commonJS({
         if (!toolPath) {
           throw new Error("toolPath must not be empty");
         }
-        this.options = options2;
+        this.options = options;
         this.toolPath = toolPath;
-        if (options2.delay) {
-          this.delay = options2.delay;
+        if (options.delay) {
+          this.delay = options.delay;
         }
       }
       CheckComplete() {
@@ -28898,14 +28898,14 @@ var require_toolrunner = __commonJS({
 var require_exec = __commonJS({
   "node_modules/@actions/exec/lib/exec.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
       Object.defineProperty(o2, k22, { enumerable: true, get: function() {
-        return m2[k2];
+        return m[k2];
       } });
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -28951,29 +28951,29 @@ var require_exec = __commonJS({
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getExecOutput = exports.exec = void 0;
     var string_decoder_1 = __require("string_decoder");
-    var tr = __importStar(require_toolrunner());
-    function exec2(commandLine, args, options2) {
+    var tr2 = __importStar(require_toolrunner());
+    function exec2(commandLine, args, options) {
       return __awaiter(this, void 0, void 0, function* () {
-        const commandArgs = tr.argStringToArray(commandLine);
+        const commandArgs = tr2.argStringToArray(commandLine);
         if (commandArgs.length === 0) {
           throw new Error(`Parameter 'commandLine' cannot be null or empty.`);
         }
         const toolPath = commandArgs[0];
         args = commandArgs.slice(1).concat(args || []);
-        const runner = new tr.ToolRunner(toolPath, args, options2);
+        const runner = new tr2.ToolRunner(toolPath, args, options);
         return runner.exec();
       });
     }
     exports.exec = exec2;
-    function getExecOutput(commandLine, args, options2) {
+    function getExecOutput(commandLine, args, options) {
       var _a, _b;
       return __awaiter(this, void 0, void 0, function* () {
         let stdout = "";
         let stderr = "";
         const stdoutDecoder = new string_decoder_1.StringDecoder("utf8");
         const stderrDecoder = new string_decoder_1.StringDecoder("utf8");
-        const originalStdoutListener = (_a = options2 === null || options2 === void 0 ? void 0 : options2.listeners) === null || _a === void 0 ? void 0 : _a.stdout;
-        const originalStdErrListener = (_b = options2 === null || options2 === void 0 ? void 0 : options2.listeners) === null || _b === void 0 ? void 0 : _b.stderr;
+        const originalStdoutListener = (_a = options === null || options === void 0 ? void 0 : options.listeners) === null || _a === void 0 ? void 0 : _a.stdout;
+        const originalStdErrListener = (_b = options === null || options === void 0 ? void 0 : options.listeners) === null || _b === void 0 ? void 0 : _b.stderr;
         const stdErrListener = (data) => {
           stderr += stderrDecoder.write(data);
           if (originalStdErrListener) {
@@ -28986,8 +28986,8 @@ var require_exec = __commonJS({
             originalStdoutListener(data);
           }
         };
-        const listeners = Object.assign(Object.assign({}, options2 === null || options2 === void 0 ? void 0 : options2.listeners), { stdout: stdOutListener, stderr: stdErrListener });
-        const exitCode = yield exec2(commandLine, args, Object.assign(Object.assign({}, options2), { listeners }));
+        const listeners = Object.assign(Object.assign({}, options === null || options === void 0 ? void 0 : options.listeners), { stdout: stdOutListener, stderr: stdErrListener });
+        const exitCode = yield exec2(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
         stdout += stdoutDecoder.end();
         stderr += stderrDecoder.end();
         return {
@@ -29005,18 +29005,18 @@ var require_exec = __commonJS({
 var require_platform = __commonJS({
   "node_modules/@actions/core/lib/platform.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -29124,18 +29124,18 @@ var require_platform = __commonJS({
 var require_core = __commonJS({
   "node_modules/@actions/core/lib/core.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -29183,7 +29183,7 @@ var require_core = __commonJS({
     var command_1 = require_command();
     var file_command_1 = require_file_command();
     var utils_1 = require_utils();
-    var os2 = __importStar(__require("os"));
+    var os = __importStar(__require("os"));
     var path6 = __importStar(__require("path"));
     var oidc_utils_1 = require_oidc_utils();
     var ExitCode;
@@ -29215,29 +29215,29 @@ var require_core = __commonJS({
       process.env["PATH"] = `${inputPath}${path6.delimiter}${process.env["PATH"]}`;
     }
     exports.addPath = addPath;
-    function getInput3(name, options2) {
+    function getInput3(name, options) {
       const val = process.env[`INPUT_${name.replace(/ /g, "_").toUpperCase()}`] || "";
-      if (options2 && options2.required && !val) {
+      if (options && options.required && !val) {
         throw new Error(`Input required and not supplied: ${name}`);
       }
-      if (options2 && options2.trimWhitespace === false) {
+      if (options && options.trimWhitespace === false) {
         return val;
       }
       return val.trim();
     }
     exports.getInput = getInput3;
-    function getMultilineInput(name, options2) {
-      const inputs = getInput3(name, options2).split("\n").filter((x2) => x2 !== "");
-      if (options2 && options2.trimWhitespace === false) {
+    function getMultilineInput(name, options) {
+      const inputs = getInput3(name, options).split("\n").filter((x2) => x2 !== "");
+      if (options && options.trimWhitespace === false) {
         return inputs;
       }
       return inputs.map((input) => input.trim());
     }
     exports.getMultilineInput = getMultilineInput;
-    function getBooleanInput(name, options2) {
+    function getBooleanInput(name, options) {
       const trueValue = ["true", "True", "TRUE"];
       const falseValue = ["false", "False", "FALSE"];
-      const val = getInput3(name, options2);
+      const val = getInput3(name, options);
       if (trueValue.includes(val))
         return true;
       if (falseValue.includes(val))
@@ -29251,12 +29251,12 @@ Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
       if (filePath) {
         return (0, file_command_1.issueFileCommand)("OUTPUT", (0, file_command_1.prepareKeyValueMessage)(name, value));
       }
-      process.stdout.write(os2.EOL);
+      process.stdout.write(os.EOL);
       (0, command_1.issueCommand)("set-output", { name }, (0, utils_1.toCommandValue)(value));
     }
     exports.setOutput = setOutput2;
-    function setCommandEcho(enabled2) {
-      (0, command_1.issue)("echo", enabled2 ? "on" : "off");
+    function setCommandEcho(enabled) {
+      (0, command_1.issue)("echo", enabled ? "on" : "off");
     }
     exports.setCommandEcho = setCommandEcho;
     function setFailed2(message) {
@@ -29285,7 +29285,7 @@ Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
     }
     exports.notice = notice;
     function info3(message) {
-      process.stdout.write(message + os2.EOL);
+      process.stdout.write(message + os.EOL);
     }
     exports.info = info3;
     function startGroup(name) {
@@ -29296,12 +29296,12 @@ Support boolean input list: \`true | True | TRUE | false | False | FALSE\``);
       (0, command_1.issue)("endgroup");
     }
     exports.endGroup = endGroup;
-    function group(name, fn) {
+    function group(name, fn2) {
       return __awaiter(this, void 0, void 0, function* () {
         startGroup(name);
         let result;
         try {
-          result = yield fn();
+          result = yield fn2();
         } finally {
           endGroup();
         }
@@ -29412,18 +29412,18 @@ var require_context = __commonJS({
 var require_utils3 = __commonJS({
   "node_modules/@actions/github/lib/internal/utils.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -29470,13 +29470,13 @@ var require_utils3 = __commonJS({
     exports.getApiBaseUrl = exports.getProxyFetch = exports.getProxyAgentDispatcher = exports.getProxyAgent = exports.getAuthString = void 0;
     var httpClient = __importStar(require_lib());
     var undici_1 = require_undici();
-    function getAuthString(token, options2) {
-      if (!token && !options2.auth) {
+    function getAuthString(token, options) {
+      if (!token && !options.auth) {
         throw new Error("Parameter token or opts.auth is required");
-      } else if (token && options2.auth) {
+      } else if (token && options.auth) {
         throw new Error("Parameters token and opts.auth may not both be specified");
       }
-      return typeof options2.auth === "string" ? options2.auth : `token ${token}`;
+      return typeof options.auth === "string" ? options.auth : `token ${token}`;
     }
     exports.getAuthString = getAuthString;
     function getProxyAgent(destinationUrl) {
@@ -29526,24 +29526,24 @@ var require_dist_node = __commonJS({
 var require_register = __commonJS({
   "node_modules/before-after-hook/lib/register.js"(exports, module2) {
     module2.exports = register;
-    function register(state, name, method, options2) {
+    function register(state, name, method, options) {
       if (typeof method !== "function") {
         throw new Error("method for before hook must be a function");
       }
-      if (!options2) {
-        options2 = {};
+      if (!options) {
+        options = {};
       }
       if (Array.isArray(name)) {
         return name.reverse().reduce(function(callback, name2) {
-          return register.bind(null, state, name2, callback, options2);
+          return register.bind(null, state, name2, callback, options);
         }, method)();
       }
       return Promise.resolve().then(function() {
         if (!state.registry[name]) {
-          return method(options2);
+          return method(options);
         }
         return state.registry[name].reduce(function(method2, registered) {
-          return registered.hook.bind(null, method2, options2);
+          return registered.hook.bind(null, method2, options);
         }, method)();
       });
     }
@@ -29560,25 +29560,25 @@ var require_add = __commonJS({
         state.registry[name] = [];
       }
       if (kind === "before") {
-        hook = function(method, options2) {
-          return Promise.resolve().then(orig.bind(null, options2)).then(method.bind(null, options2));
+        hook = function(method, options) {
+          return Promise.resolve().then(orig.bind(null, options)).then(method.bind(null, options));
         };
       }
       if (kind === "after") {
-        hook = function(method, options2) {
+        hook = function(method, options) {
           var result;
-          return Promise.resolve().then(method.bind(null, options2)).then(function(result_) {
+          return Promise.resolve().then(method.bind(null, options)).then(function(result_) {
             result = result_;
-            return orig(result, options2);
+            return orig(result, options);
           }).then(function() {
             return result;
           });
         };
       }
       if (kind === "error") {
-        hook = function(method, options2) {
-          return Promise.resolve().then(method.bind(null, options2)).catch(function(error3) {
-            return orig(error3, options2);
+        hook = function(method, options) {
+          return Promise.resolve().then(method.bind(null, options)).catch(function(error3) {
+            return orig(error3, options);
           });
         };
       }
@@ -29725,16 +29725,16 @@ var require_dist_node2 = __commonJS({
       const Ctor = Object.prototype.hasOwnProperty.call(proto, "constructor") && proto.constructor;
       return typeof Ctor === "function" && Ctor instanceof Ctor && Function.prototype.call(Ctor) === Function.prototype.call(value);
     }
-    function mergeDeep(defaults, options2) {
+    function mergeDeep(defaults, options) {
       const result = Object.assign({}, defaults);
-      Object.keys(options2).forEach((key) => {
-        if (isPlainObject4(options2[key])) {
+      Object.keys(options).forEach((key) => {
+        if (isPlainObject4(options[key])) {
           if (!(key in defaults))
-            Object.assign(result, { [key]: options2[key] });
+            Object.assign(result, { [key]: options[key] });
           else
-            result[key] = mergeDeep(defaults[key], options2[key]);
+            result[key] = mergeDeep(defaults[key], options[key]);
         } else {
-          Object.assign(result, { [key]: options2[key] });
+          Object.assign(result, { [key]: options[key] });
         }
       });
       return result;
@@ -29747,18 +29747,18 @@ var require_dist_node2 = __commonJS({
       }
       return obj;
     }
-    function merge(defaults, route, options2) {
+    function merge(defaults, route, options) {
       if (typeof route === "string") {
         let [method, url2] = route.split(" ");
-        options2 = Object.assign(url2 ? { method, url: url2 } : { url: method }, options2);
+        options = Object.assign(url2 ? { method, url: url2 } : { url: method }, options);
       } else {
-        options2 = Object.assign({}, route);
+        options = Object.assign({}, route);
       }
-      options2.headers = lowercaseKeys(options2.headers);
-      removeUndefinedProperties(options2);
-      removeUndefinedProperties(options2.headers);
-      const mergedOptions = mergeDeep(defaults || {}, options2);
-      if (options2.url === "/graphql") {
+      options.headers = lowercaseKeys(options.headers);
+      removeUndefinedProperties(options);
+      removeUndefinedProperties(options.headers);
+      const mergedOptions = mergeDeep(defaults || {}, options);
+      if (options.url === "/graphql") {
         if (defaults && defaults.mediaType.previews?.length) {
           mergedOptions.mediaType.previews = defaults.mediaType.previews.filter(
             (preview) => !mergedOptions.mediaType.previews.includes(preview)
@@ -29931,12 +29931,12 @@ var require_dist_node2 = __commonJS({
         return template.replace(/\/$/, "");
       }
     }
-    function parse(options2) {
-      let method = options2.method.toUpperCase();
-      let url2 = (options2.url || "/").replace(/:([a-z]\w+)/g, "{$1}");
-      let headers = Object.assign({}, options2.headers);
+    function parse(options) {
+      let method = options.method.toUpperCase();
+      let url2 = (options.url || "/").replace(/:([a-z]\w+)/g, "{$1}");
+      let headers = Object.assign({}, options.headers);
       let body;
-      let parameters = omit2(options2, [
+      let parameters = omit2(options, [
         "method",
         "baseUrl",
         "url",
@@ -29947,25 +29947,25 @@ var require_dist_node2 = __commonJS({
       const urlVariableNames = extractUrlVariableNames(url2);
       url2 = parseUrl(url2).expand(parameters);
       if (!/^http/.test(url2)) {
-        url2 = options2.baseUrl + url2;
+        url2 = options.baseUrl + url2;
       }
-      const omittedParameters = Object.keys(options2).filter((option) => urlVariableNames.includes(option)).concat("baseUrl");
+      const omittedParameters = Object.keys(options).filter((option) => urlVariableNames.includes(option)).concat("baseUrl");
       const remainingParameters = omit2(parameters, omittedParameters);
       const isBinaryRequest = /application\/octet-stream/i.test(headers.accept);
       if (!isBinaryRequest) {
-        if (options2.mediaType.format) {
+        if (options.mediaType.format) {
           headers.accept = headers.accept.split(/,/).map(
             (format) => format.replace(
               /application\/vnd(\.\w+)(\.v3)?(\.\w+)?(\+json)?$/,
-              `application/vnd$1$2.${options2.mediaType.format}`
+              `application/vnd$1$2.${options.mediaType.format}`
             )
           ).join(",");
         }
         if (url2.endsWith("/graphql")) {
-          if (options2.mediaType.previews?.length) {
+          if (options.mediaType.previews?.length) {
             const previewsFromAcceptHeader = headers.accept.match(/(?<![\w-])[\w-]+(?=-preview)/g) || [];
-            headers.accept = previewsFromAcceptHeader.concat(options2.mediaType.previews).map((preview) => {
-              const format = options2.mediaType.format ? `.${options2.mediaType.format}` : "+json";
+            headers.accept = previewsFromAcceptHeader.concat(options.mediaType.previews).map((preview) => {
+              const format = options.mediaType.format ? `.${options.mediaType.format}` : "+json";
               return `application/vnd.github.${preview}-preview${format}`;
             }).join(",");
           }
@@ -29991,11 +29991,11 @@ var require_dist_node2 = __commonJS({
       return Object.assign(
         { method, url: url2, headers },
         typeof body !== "undefined" ? { body } : null,
-        options2.request ? { request: options2.request } : null
+        options.request ? { request: options.request } : null
       );
     }
-    function endpointWithDefaults(defaults, route, options2) {
-      return parse(merge(defaults, route, options2));
+    function endpointWithDefaults(defaults, route, options) {
+      return parse(merge(defaults, route, options));
     }
     function withDefaults(oldDefaults, newDefaults) {
       const DEFAULTS2 = merge(oldDefaults, newDefaults);
@@ -30033,20 +30033,20 @@ var require_dist_node3 = __commonJS({
 var require_wrappy = __commonJS({
   "node_modules/wrappy/wrappy.js"(exports, module2) {
     module2.exports = wrappy;
-    function wrappy(fn, cb) {
-      if (fn && cb) return wrappy(fn)(cb);
-      if (typeof fn !== "function")
+    function wrappy(fn2, cb) {
+      if (fn2 && cb) return wrappy(fn2)(cb);
+      if (typeof fn2 !== "function")
         throw new TypeError("need wrapper function");
-      Object.keys(fn).forEach(function(k2) {
-        wrapper[k2] = fn[k2];
+      Object.keys(fn2).forEach(function(k2) {
+        wrapper[k2] = fn2[k2];
       });
       return wrapper;
       function wrapper() {
         var args = new Array(arguments.length);
-        for (var i2 = 0; i2 < args.length; i2++) {
-          args[i2] = arguments[i2];
+        for (var i = 0; i < args.length; i++) {
+          args[i] = arguments[i];
         }
-        var ret = fn.apply(this, args);
+        var ret = fn2.apply(this, args);
         var cb2 = args[args.length - 1];
         if (typeof ret === "function" && ret !== cb2) {
           Object.keys(cb2).forEach(function(k2) {
@@ -30079,23 +30079,23 @@ var require_once = __commonJS({
         configurable: true
       });
     });
-    function once(fn) {
+    function once(fn2) {
       var f2 = function() {
         if (f2.called) return f2.value;
         f2.called = true;
-        return f2.value = fn.apply(this, arguments);
+        return f2.value = fn2.apply(this, arguments);
       };
       f2.called = false;
       return f2;
     }
-    function onceStrict(fn) {
+    function onceStrict(fn2) {
       var f2 = function() {
         if (f2.called)
           throw new Error(f2.onceError);
         f2.called = true;
-        return f2.value = fn.apply(this, arguments);
+        return f2.value = fn2.apply(this, arguments);
       };
-      var name = fn.name || "Function wrapped with `once`";
+      var name = fn2.name || "Function wrapped with `once`";
       f2.onceError = name + " shouldn't be called more than once";
       f2.called = false;
       return f2;
@@ -30144,7 +30144,7 @@ var require_dist_node4 = __commonJS({
     var logOnceCode = (0, import_once.default)((deprecation) => console.warn(deprecation));
     var logOnceHeaders = (0, import_once.default)((deprecation) => console.warn(deprecation));
     var RequestError = class extends Error {
-      constructor(message, statusCode, options2) {
+      constructor(message, statusCode, options) {
         super(message);
         if (Error.captureStackTrace) {
           Error.captureStackTrace(this, this.constructor);
@@ -30152,17 +30152,17 @@ var require_dist_node4 = __commonJS({
         this.name = "HttpError";
         this.status = statusCode;
         let headers;
-        if ("headers" in options2 && typeof options2.headers !== "undefined") {
-          headers = options2.headers;
+        if ("headers" in options && typeof options.headers !== "undefined") {
+          headers = options.headers;
         }
-        if ("response" in options2) {
-          this.response = options2.response;
-          headers = options2.response.headers;
+        if ("response" in options) {
+          this.response = options.response;
+          headers = options.response.headers;
         }
-        const requestCopy = Object.assign({}, options2.request);
-        if (options2.request.headers.authorization) {
-          requestCopy.headers = Object.assign({}, options2.request.headers, {
-            authorization: options2.request.headers.authorization.replace(
+        const requestCopy = Object.assign({}, options.request);
+        if (options.request.headers.authorization) {
+          requestCopy.headers = Object.assign({}, options.request.headers, {
+            authorization: options.request.headers.authorization.replace(
               /(?<! ) .*$/,
               " [REDACTED]"
             )
@@ -30249,16 +30249,16 @@ var require_dist_node5 = __commonJS({
       let headers = {};
       let status;
       let url2;
-      let { fetch: fetch2 } = globalThis;
+      let { fetch: fetch3 } = globalThis;
       if ((_b = requestOptions.request) == null ? void 0 : _b.fetch) {
-        fetch2 = requestOptions.request.fetch;
+        fetch3 = requestOptions.request.fetch;
       }
-      if (!fetch2) {
+      if (!fetch3) {
         throw new Error(
           "fetch is not set. Please pass a fetch implementation as new Octokit({ request: { fetch }}). Learn more at https://github.com/octokit/octokit.js/#fetch-missing"
         );
       }
-      return fetch2(requestOptions.url, {
+      return fetch3(requestOptions.url, {
         method: requestOptions.method,
         body: requestOptions.body,
         redirect: (_c = requestOptions.request) == null ? void 0 : _c.redirect,
@@ -30467,14 +30467,14 @@ var require_dist_node6 = __commonJS({
     ];
     var FORBIDDEN_VARIABLE_OPTIONS = ["query", "method", "url"];
     var GHES_V3_SUFFIX_REGEX = /\/api\/v3\/?$/;
-    function graphql(request2, query, options2) {
-      if (options2) {
-        if (typeof query === "string" && "query" in options2) {
+    function graphql(request2, query, options) {
+      if (options) {
+        if (typeof query === "string" && "query" in options) {
           return Promise.reject(
             new Error(`[@octokit/graphql] "query" cannot be used as variable name`)
           );
         }
-        for (const key in options2) {
+        for (const key in options) {
           if (!FORBIDDEN_VARIABLE_OPTIONS.includes(key)) continue;
           return Promise.reject(
             new Error(
@@ -30483,7 +30483,7 @@ var require_dist_node6 = __commonJS({
           );
         }
       }
-      const parsedOptions = typeof query === "string" ? Object.assign({ query }, options2) : query;
+      const parsedOptions = typeof query === "string" ? Object.assign({ query }, options) : query;
       const requestOptions = Object.keys(
         parsedOptions
       ).reduce((result, key) => {
@@ -30518,8 +30518,8 @@ var require_dist_node6 = __commonJS({
     }
     function withDefaults(request2, newDefaults) {
       const newRequest = request2.defaults(newDefaults);
-      const newApi = (query, options2) => {
-        return graphql(newRequest, query, options2);
+      const newApi = (query, options) => {
+        return graphql(newRequest, query, options);
       };
       return Object.assign(newApi, {
         defaults: withDefaults.bind(null, newRequest),
@@ -30672,18 +30672,18 @@ var require_dist_node8 = __commonJS({
       static defaults(defaults) {
         const OctokitWithDefaults = class extends this {
           constructor(...args) {
-            const options2 = args[0] || {};
+            const options = args[0] || {};
             if (typeof defaults === "function") {
-              super(defaults(options2));
+              super(defaults(options));
               return;
             }
             super(
               Object.assign(
                 {},
                 defaults,
-                options2,
-                options2.userAgent && defaults.userAgent ? {
-                  userAgent: `${options2.userAgent} ${defaults.userAgent}`
+                options,
+                options.userAgent && defaults.userAgent ? {
+                  userAgent: `${options.userAgent} ${defaults.userAgent}`
                 } : null
               )
             );
@@ -30711,12 +30711,12 @@ var require_dist_node8 = __commonJS({
         };
         return NewOctokit;
       }
-      constructor(options2 = {}) {
+      constructor(options = {}) {
         const hook = new import_before_after_hook.Collection();
         const requestDefaults = {
           baseUrl: import_request.request.endpoint.DEFAULTS.baseUrl,
           headers: {},
-          request: Object.assign({}, options2.request, {
+          request: Object.assign({}, options.request, {
             // @ts-ignore internal usage only, no need to type
             hook: hook.bind(null, "request")
           }),
@@ -30725,32 +30725,32 @@ var require_dist_node8 = __commonJS({
             format: ""
           }
         };
-        requestDefaults.headers["user-agent"] = options2.userAgent ? `${options2.userAgent} ${userAgentTrail}` : userAgentTrail;
-        if (options2.baseUrl) {
-          requestDefaults.baseUrl = options2.baseUrl;
+        requestDefaults.headers["user-agent"] = options.userAgent ? `${options.userAgent} ${userAgentTrail}` : userAgentTrail;
+        if (options.baseUrl) {
+          requestDefaults.baseUrl = options.baseUrl;
         }
-        if (options2.previews) {
-          requestDefaults.mediaType.previews = options2.previews;
+        if (options.previews) {
+          requestDefaults.mediaType.previews = options.previews;
         }
-        if (options2.timeZone) {
-          requestDefaults.headers["time-zone"] = options2.timeZone;
+        if (options.timeZone) {
+          requestDefaults.headers["time-zone"] = options.timeZone;
         }
         this.request = import_request.request.defaults(requestDefaults);
         this.graphql = (0, import_graphql2.withCustomRequest)(this.request).defaults(requestDefaults);
-        this.log = createLogger(options2.log);
+        this.log = createLogger(options.log);
         this.hook = hook;
-        if (!options2.authStrategy) {
-          if (!options2.auth) {
+        if (!options.authStrategy) {
+          if (!options.auth) {
             this.auth = async () => ({
               type: "unauthenticated"
             });
           } else {
-            const auth = (0, import_auth_token.createTokenAuth)(options2.auth);
+            const auth = (0, import_auth_token.createTokenAuth)(options.auth);
             hook.wrap("request", auth.hook);
             this.auth = auth;
           }
         } else {
-          const { authStrategy, ...otherOptions } = options2;
+          const { authStrategy, ...otherOptions } = options;
           const auth = authStrategy(
             Object.assign(
               {
@@ -30764,15 +30764,15 @@ var require_dist_node8 = __commonJS({
                 octokit: this,
                 octokitOptions: otherOptions
               },
-              options2.auth
+              options.auth
             )
           );
           hook.wrap("request", auth.hook);
           this.auth = auth;
         }
         const classConstructor = this.constructor;
-        for (let i2 = 0; i2 < classConstructor.plugins.length; ++i2) {
-          Object.assign(this, classConstructor.plugins[i2](this, options2));
+        for (let i = 0; i < classConstructor.plugins.length; ++i) {
+          Object.assign(this, classConstructor.plugins[i](this, options));
         }
       }
     };
@@ -32879,13 +32879,13 @@ var require_dist_node9 = __commonJS({
     function decorate(octokit, scope, methodName, defaults, decorations) {
       const requestWithDefaults = octokit.request.defaults(defaults);
       function withDecorations(...args) {
-        let options2 = requestWithDefaults.endpoint.merge(...args);
+        let options = requestWithDefaults.endpoint.merge(...args);
         if (decorations.mapToData) {
-          options2 = Object.assign({}, options2, {
-            data: options2[decorations.mapToData],
+          options = Object.assign({}, options, {
+            data: options[decorations.mapToData],
             [decorations.mapToData]: void 0
           });
-          return requestWithDefaults(options2);
+          return requestWithDefaults(options);
         }
         if (decorations.renamed) {
           const [newScope, newMethodName] = decorations.renamed;
@@ -32897,21 +32897,21 @@ var require_dist_node9 = __commonJS({
           octokit.log.warn(decorations.deprecated);
         }
         if (decorations.renamedParameters) {
-          const options22 = requestWithDefaults.endpoint.merge(...args);
+          const options2 = requestWithDefaults.endpoint.merge(...args);
           for (const [name, alias] of Object.entries(
             decorations.renamedParameters
           )) {
-            if (name in options22) {
+            if (name in options2) {
               octokit.log.warn(
                 `"${name}" parameter is deprecated for "octokit.${scope}.${methodName}()". Use "${alias}" instead`
               );
-              if (!(alias in options22)) {
-                options22[alias] = options22[name];
+              if (!(alias in options2)) {
+                options2[alias] = options2[name];
               }
-              delete options22[name];
+              delete options2[name];
             }
           }
-          return requestWithDefaults(options22);
+          return requestWithDefaults(options2);
         }
         return requestWithDefaults(...args);
       }
@@ -32994,11 +32994,11 @@ var require_dist_node10 = __commonJS({
       return response;
     }
     function iterator(octokit, route, parameters) {
-      const options2 = typeof route === "function" ? route.endpoint(parameters) : octokit.request.endpoint(route, parameters);
+      const options = typeof route === "function" ? route.endpoint(parameters) : octokit.request.endpoint(route, parameters);
       const requestMethod = typeof route === "function" ? route : octokit.request;
-      const method = options2.method;
-      const headers = options2.headers;
-      let url2 = options2.url;
+      const method = options.method;
+      const headers = options.headers;
+      let url2 = options.url;
       return {
         [Symbol.asyncIterator]: () => ({
           async next() {
@@ -33318,18 +33318,18 @@ var require_dist_node10 = __commonJS({
 var require_utils4 = __commonJS({
   "node_modules/@actions/github/lib/utils.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -33362,8 +33362,8 @@ var require_utils4 = __commonJS({
       }
     };
     exports.GitHub = core_1.Octokit.plugin(plugin_rest_endpoint_methods_1.restEndpointMethods, plugin_paginate_rest_1.paginateRest).defaults(exports.defaults);
-    function getOctokitOptions(token, options2) {
-      const opts = Object.assign({}, options2 || {});
+    function getOctokitOptions(token, options) {
+      const opts = Object.assign({}, options || {});
       const auth = Utils.getAuthString(token, opts);
       if (auth) {
         opts.auth = auth;
@@ -33378,18 +33378,18 @@ var require_utils4 = __commonJS({
 var require_github = __commonJS({
   "node_modules/@actions/github/lib/github.js"(exports) {
     "use strict";
-    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+    var __createBinding = exports && exports.__createBinding || (Object.create ? (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      var desc = Object.getOwnPropertyDescriptor(m2, k2);
-      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
+      var desc = Object.getOwnPropertyDescriptor(m, k2);
+      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m2[k2];
+          return m[k2];
         } };
       }
       Object.defineProperty(o2, k22, desc);
-    }) : (function(o2, m2, k2, k22) {
+    }) : (function(o2, m, k2, k22) {
       if (k22 === void 0) k22 = k2;
-      o2[k22] = m2[k2];
+      o2[k22] = m[k2];
     }));
     var __setModuleDefault = exports && exports.__setModuleDefault || (Object.create ? (function(o2, v2) {
       Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
@@ -33410,9 +33410,9 @@ var require_github = __commonJS({
     var Context = __importStar(require_context());
     var utils_1 = require_utils4();
     exports.context = new Context.Context();
-    function getOctokit3(token, options2, ...additionalPlugins) {
+    function getOctokit3(token, options, ...additionalPlugins) {
       const GitHubWithPlugins = utils_1.GitHub.plugin(...additionalPlugins);
-      return new GitHubWithPlugins((0, utils_1.getOctokitOptions)(token, options2));
+      return new GitHubWithPlugins((0, utils_1.getOctokitOptions)(token, options));
     }
     exports.getOctokit = getOctokit3;
   }
@@ -33780,11 +33780,11 @@ var require_code = __commonJS({
     exports._CodeOrName = _CodeOrName;
     exports.IDENTIFIER = /^[a-z$_][a-z$_0-9]*$/i;
     var Name = class extends _CodeOrName {
-      constructor(s) {
+      constructor(s2) {
         super();
-        if (!exports.IDENTIFIER.test(s))
+        if (!exports.IDENTIFIER.test(s2))
           throw new Error("CodeGen: name must be a valid identifier");
-        this.str = s;
+        this.str = s2;
       }
       toString() {
         return this.str;
@@ -33813,7 +33813,7 @@ var require_code = __commonJS({
       }
       get str() {
         var _a;
-        return (_a = this._str) !== null && _a !== void 0 ? _a : this._str = this._items.reduce((s, c2) => `${s}${c2}`, "");
+        return (_a = this._str) !== null && _a !== void 0 ? _a : this._str = this._items.reduce((s2, c2) => `${s2}${c2}`, "");
       }
       get names() {
         var _a;
@@ -33828,10 +33828,10 @@ var require_code = __commonJS({
     exports.nil = new _Code("");
     function _4(strs, ...args) {
       const code = [strs[0]];
-      let i2 = 0;
-      while (i2 < args.length) {
-        addCodeArg(code, args[i2]);
-        code.push(strs[++i2]);
+      let i = 0;
+      while (i < args.length) {
+        addCodeArg(code, args[i]);
+        code.push(strs[++i]);
       }
       return new _Code(code);
     }
@@ -33839,11 +33839,11 @@ var require_code = __commonJS({
     var plus = new _Code("+");
     function str(strs, ...args) {
       const expr = [safeStringify(strs[0])];
-      let i2 = 0;
-      while (i2 < args.length) {
+      let i = 0;
+      while (i < args.length) {
         expr.push(plus);
-        addCodeArg(expr, args[i2]);
-        expr.push(plus, safeStringify(strs[++i2]));
+        addCodeArg(expr, args[i]);
+        expr.push(plus, safeStringify(strs[++i]));
       }
       optimize(expr);
       return new _Code(expr);
@@ -33859,17 +33859,17 @@ var require_code = __commonJS({
     }
     exports.addCodeArg = addCodeArg;
     function optimize(expr) {
-      let i2 = 1;
-      while (i2 < expr.length - 1) {
-        if (expr[i2] === plus) {
-          const res = mergeExprItems(expr[i2 - 1], expr[i2 + 1]);
+      let i = 1;
+      while (i < expr.length - 1) {
+        if (expr[i] === plus) {
+          const res = mergeExprItems(expr[i - 1], expr[i + 1]);
           if (res !== void 0) {
-            expr.splice(i2 - 1, 3, res);
+            expr.splice(i - 1, 3, res);
             continue;
           }
-          expr[i2++] = "+";
+          expr[i++] = "+";
         }
-        i2++;
+        i++;
       }
     }
     function mergeExprItems(a2, b2) {
@@ -34012,9 +34012,9 @@ var require_scope = __commonJS({
           vs = this._values[prefix] = /* @__PURE__ */ new Map();
         }
         vs.set(valueKey, name);
-        const s = this._scope[prefix] || (this._scope[prefix] = []);
-        const itemIndex = s.length;
-        s[itemIndex] = value.ref;
+        const s2 = this._scope[prefix] || (this._scope[prefix] = []);
+        const itemIndex = s2.length;
+        s2[itemIndex] = value.ref;
         name.setValue(value, { property: prefix, itemIndex });
         return name;
       }
@@ -34245,36 +34245,36 @@ var require_codegen = __commonJS({
         this.nodes = nodes;
       }
       render(opts) {
-        return this.nodes.reduce((code, n2) => code + n2.render(opts), "");
+        return this.nodes.reduce((code, n) => code + n.render(opts), "");
       }
       optimizeNodes() {
         const { nodes } = this;
-        let i2 = nodes.length;
-        while (i2--) {
-          const n2 = nodes[i2].optimizeNodes();
-          if (Array.isArray(n2))
-            nodes.splice(i2, 1, ...n2);
-          else if (n2)
-            nodes[i2] = n2;
+        let i = nodes.length;
+        while (i--) {
+          const n = nodes[i].optimizeNodes();
+          if (Array.isArray(n))
+            nodes.splice(i, 1, ...n);
+          else if (n)
+            nodes[i] = n;
           else
-            nodes.splice(i2, 1);
+            nodes.splice(i, 1);
         }
         return nodes.length > 0 ? this : void 0;
       }
       optimizeNames(names, constants) {
         const { nodes } = this;
-        let i2 = nodes.length;
-        while (i2--) {
-          const n2 = nodes[i2];
-          if (n2.optimizeNames(names, constants))
+        let i = nodes.length;
+        while (i--) {
+          const n = nodes[i];
+          if (n.optimizeNames(names, constants))
             continue;
-          subtractNames(names, n2.names);
-          nodes.splice(i2, 1);
+          subtractNames(names, n.names);
+          nodes.splice(i, 1);
         }
         return nodes.length > 0 ? this : void 0;
       }
       get names() {
-        return this.nodes.reduce((names, n2) => addNames(names, n2.names), {});
+        return this.nodes.reduce((names, n) => addNames(names, n.names), {});
       }
     };
     var BlockNode = class extends ParentNode {
@@ -34305,8 +34305,8 @@ var require_codegen = __commonJS({
           return this.nodes;
         let e2 = this.else;
         if (e2) {
-          const ns2 = e2.optimizeNodes();
-          e2 = this.else = Array.isArray(ns2) ? new Else(ns2) : ns2;
+          const ns = e2.optimizeNodes();
+          e2 = this.else = Array.isArray(ns) ? new Else(ns) : ns;
         }
         if (e2) {
           if (cond === false)
@@ -34596,8 +34596,8 @@ var require_codegen = __commonJS({
         const name = this._scope.toName(nameOrPrefix);
         if (this.opts.es5) {
           const arr = iterable instanceof code_1.Name ? iterable : this.var("_arr", iterable);
-          return this.forRange("_i", 0, (0, code_1._)`${arr}.length`, (i2) => {
-            this.var(name, (0, code_1._)`${arr}[${i2}]`);
+          return this.forRange("_i", 0, (0, code_1._)`${arr}.length`, (i) => {
+            this.var(name, (0, code_1._)`${arr}[${i}]`);
             forBody(name);
           });
         }
@@ -34685,8 +34685,8 @@ var require_codegen = __commonJS({
       endFunc() {
         return this._endBlockNode(Func);
       }
-      optimize(n2 = 1) {
-        while (n2-- > 0) {
+      optimize(n = 1) {
+        while (n-- > 0) {
           this._root.optimizeNodes();
           this._root.optimizeNames(this._root.names, this._constants);
         }
@@ -34700,37 +34700,37 @@ var require_codegen = __commonJS({
         this._nodes.push(node);
       }
       _endBlockNode(N1, N2) {
-        const n2 = this._currNode;
-        if (n2 instanceof N1 || N2 && n2 instanceof N2) {
+        const n = this._currNode;
+        if (n instanceof N1 || N2 && n instanceof N2) {
           this._nodes.pop();
           return this;
         }
         throw new Error(`CodeGen: not in block "${N2 ? `${N1.kind}/${N2.kind}` : N1.kind}"`);
       }
       _elseNode(node) {
-        const n2 = this._currNode;
-        if (!(n2 instanceof If)) {
+        const n = this._currNode;
+        if (!(n instanceof If)) {
           throw new Error('CodeGen: "else" without "if"');
         }
-        this._currNode = n2.else = node;
+        this._currNode = n.else = node;
         return this;
       }
       get _root() {
         return this._nodes[0];
       }
       get _currNode() {
-        const ns2 = this._nodes;
-        return ns2[ns2.length - 1];
+        const ns = this._nodes;
+        return ns[ns.length - 1];
       }
       set _currNode(node) {
-        const ns2 = this._nodes;
-        ns2[ns2.length - 1] = node;
+        const ns = this._nodes;
+        ns[ns.length - 1] = node;
       }
     };
     exports.CodeGen = CodeGen;
     function addNames(names, from) {
-      for (const n2 in from)
-        names[n2] = (names[n2] || 0) + (from[n2] || 0);
+      for (const n in from)
+        names[n] = (names[n] || 0) + (from[n] || 0);
       return names;
     }
     function addExprNames(names, from) {
@@ -34750,11 +34750,11 @@ var require_codegen = __commonJS({
           items.push(c2);
         return items;
       }, []));
-      function replaceName(n2) {
-        const c2 = constants[n2.str];
-        if (c2 === void 0 || names[n2.str] !== 1)
-          return n2;
-        delete names[n2.str];
+      function replaceName(n) {
+        const c2 = constants[n.str];
+        if (c2 === void 0 || names[n.str] !== 1)
+          return n;
+        delete names[n.str];
         return c2;
       }
       function canOptimize(e2) {
@@ -34762,8 +34762,8 @@ var require_codegen = __commonJS({
       }
     }
     function subtractNames(names, from) {
-      for (const n2 in from)
-        names[n2] = (names[n2] || 0) - (from[n2] || 0);
+      for (const n in from)
+        names[n] = (names[n] || 0) - (from[n] || 0);
     }
     function not(x2) {
       return typeof x2 == "boolean" || typeof x2 == "number" || x2 === null ? !x2 : (0, code_1._)`!${par(x2)}`;
@@ -34775,12 +34775,12 @@ var require_codegen = __commonJS({
     }
     exports.and = and;
     var orCode = mappend(exports.operators.OR);
-    function or(...args) {
+    function or2(...args) {
       return args.reduce(orCode);
     }
-    exports.or = or;
+    exports.or = or2;
     function mappend(op) {
-      return (x2, y2) => x2 === code_1.nil ? y2 : y2 === code_1.nil ? x2 : (0, code_1._)`${par(x2)} ${op} ${par(y2)}`;
+      return (x2, y) => x2 === code_1.nil ? y : y === code_1.nil ? x2 : (0, code_1._)`${par(x2)} ${op} ${par(y)}`;
     }
     function par(x2) {
       return x2 instanceof code_1.Name ? x2 : (0, code_1._)`(${x2})`;
@@ -34909,17 +34909,17 @@ var require_util7 = __commonJS({
         resultToName: (gen, items) => gen.var("items", items)
       })
     };
-    function evaluatedPropsToName(gen, ps2) {
-      if (ps2 === true)
+    function evaluatedPropsToName(gen, ps) {
+      if (ps === true)
         return gen.var("props", true);
       const props = gen.var("props", (0, codegen_1._)`{}`);
-      if (ps2 !== void 0)
-        setEvaluated(gen, props, ps2);
+      if (ps !== void 0)
+        setEvaluated(gen, props, ps);
       return props;
     }
     exports.evaluatedPropsToName = evaluatedPropsToName;
-    function setEvaluated(gen, props, ps2) {
-      Object.keys(ps2).forEach((p2) => gen.assign((0, codegen_1._)`${props}${(0, codegen_1.getProperty)(p2)}`, true));
+    function setEvaluated(gen, props, ps) {
+      Object.keys(ps).forEach((p2) => gen.assign((0, codegen_1._)`${props}${(0, codegen_1.getProperty)(p2)}`, true));
     }
     exports.setEvaluated = setEvaluated;
     var snippets = {};
@@ -35041,8 +35041,8 @@ var require_errors2 = __commonJS({
       if (errsCount === void 0)
         throw new Error("ajv implementation error");
       const err = gen.name("err");
-      gen.forRange("i", errsCount, names_1.default.errors, (i2) => {
-        gen.const(err, (0, codegen_1._)`${names_1.default.vErrors}[${i2}]`);
+      gen.forRange("i", errsCount, names_1.default.errors, (i) => {
+        gen.const(err, (0, codegen_1._)`${names_1.default.vErrors}[${i}]`);
         gen.if((0, codegen_1._)`${err}.instancePath === undefined`, () => gen.assign((0, codegen_1._)`${err}.instancePath`, (0, codegen_1.strConcat)(names_1.default.instancePath, it2.errorPath)));
         gen.assign((0, codegen_1._)`${err}.schemaPath`, (0, codegen_1.str)`${it2.errSchemaPath}/${keyword}`);
         if (it2.opts.verbose) {
@@ -35255,8 +35255,8 @@ var require_dataType = __commonJS({
       return types;
     }
     exports.getSchemaTypes = getSchemaTypes;
-    function getJSONTypes(ts2) {
-      const types = Array.isArray(ts2) ? ts2 : ts2 ? [ts2] : [];
+    function getJSONTypes(ts) {
+      const types = Array.isArray(ts) ? ts : ts ? [ts] : [];
       if (types.every(rules_1.isJSONType))
         return types;
       throw new Error("type must be JSONType or JSONType[]: " + types.join(","));
@@ -35280,7 +35280,7 @@ var require_dataType = __commonJS({
     exports.coerceAndCheckDataType = coerceAndCheckDataType;
     var COERCIBLE = /* @__PURE__ */ new Set(["string", "number", "integer", "boolean", "null"]);
     function coerceToTypes(types, coerceTypes) {
-      return coerceTypes ? types.filter((t2) => COERCIBLE.has(t2) || coerceTypes === "array" && t2 === "array") : [];
+      return coerceTypes ? types.filter((t) => COERCIBLE.has(t) || coerceTypes === "array" && t === "array") : [];
     }
     function coerceData(it2, types, coerceTo) {
       const { gen, data, opts } = it2;
@@ -35290,9 +35290,9 @@ var require_dataType = __commonJS({
         gen.if((0, codegen_1._)`${dataType} == 'object' && Array.isArray(${data}) && ${data}.length == 1`, () => gen.assign(data, (0, codegen_1._)`${data}[0]`).assign(dataType, (0, codegen_1._)`typeof ${data}`).if(checkDataTypes(types, data, opts.strictNumbers), () => gen.assign(coerced, data)));
       }
       gen.if((0, codegen_1._)`${coerced} !== undefined`);
-      for (const t2 of coerceTo) {
-        if (COERCIBLE.has(t2) || t2 === "array" && opts.coerceTypes === "array") {
-          coerceSpecificType(t2);
+      for (const t of coerceTo) {
+        if (COERCIBLE.has(t) || t === "array" && opts.coerceTypes === "array") {
+          coerceSpecificType(t);
         }
       }
       gen.else();
@@ -35302,8 +35302,8 @@ var require_dataType = __commonJS({
         gen.assign(data, coerced);
         assignParentData(it2, coerced);
       });
-      function coerceSpecificType(t2) {
-        switch (t2) {
+      function coerceSpecificType(t) {
+        switch (t) {
           case "string":
             gen.elseIf((0, codegen_1._)`${dataType} == "number" || ${dataType} == "boolean"`).assign(coerced, (0, codegen_1._)`"" + ${data}`).elseIf((0, codegen_1._)`${data} === null`).assign(coerced, (0, codegen_1._)`""`);
             return;
@@ -35375,8 +35375,8 @@ var require_dataType = __commonJS({
       }
       if (types.number)
         delete types.integer;
-      for (const t2 in types)
-        cond = (0, codegen_1.and)(cond, checkDataType(t2, data, strictNums, correct));
+      for (const t in types)
+        cond = (0, codegen_1.and)(cond, checkDataType(t, data, strictNums, correct));
       return cond;
     }
     exports.checkDataTypes = checkDataTypes;
@@ -35422,7 +35422,7 @@ var require_defaults = __commonJS({
           assignDefault(it2, key, properties[key].default);
         }
       } else if (ty === "array" && Array.isArray(items)) {
-        items.forEach((sch, i2) => assignDefault(it2, i2, sch.default));
+        items.forEach((sch, i) => assignDefault(it2, i, sch.default));
       }
     }
     exports.assignDefaults = assignDefaults;
@@ -35576,10 +35576,10 @@ var require_code2 = __commonJS({
       return valid;
       function validateItems(notValid) {
         const len = gen.const("len", (0, codegen_1._)`${data}.length`);
-        gen.forRange("i", 0, len, (i2) => {
+        gen.forRange("i", 0, len, (i) => {
           cxt.subschema({
             keyword,
-            dataProp: i2,
+            dataProp: i,
             dataPropType: util_1.Type.Num
           }, valid);
           gen.if((0, codegen_1.not)(valid), notValid);
@@ -35598,10 +35598,10 @@ var require_code2 = __commonJS({
         return;
       const valid = gen.let("valid", false);
       const schValid = gen.name("_valid");
-      gen.block(() => schema.forEach((_sch, i2) => {
+      gen.block(() => schema.forEach((_sch, i) => {
         const schCxt = cxt.subschema({
           keyword,
-          schemaProp: i2,
+          schemaProp: i,
           compositeRule: true
         }, schValid);
         gen.assign(valid, (0, codegen_1._)`${valid} || ${schValid}`);
@@ -35824,12 +35824,12 @@ var require_fast_deep_equal = __commonJS({
       if (a2 === b2) return true;
       if (a2 && b2 && typeof a2 == "object" && typeof b2 == "object") {
         if (a2.constructor !== b2.constructor) return false;
-        var length, i2, keys;
+        var length, i, keys;
         if (Array.isArray(a2)) {
           length = a2.length;
           if (length != b2.length) return false;
-          for (i2 = length; i2-- !== 0; )
-            if (!equal(a2[i2], b2[i2])) return false;
+          for (i = length; i-- !== 0; )
+            if (!equal(a2[i], b2[i])) return false;
           return true;
         }
         if (a2.constructor === RegExp) return a2.source === b2.source && a2.flags === b2.flags;
@@ -35838,10 +35838,10 @@ var require_fast_deep_equal = __commonJS({
         keys = Object.keys(a2);
         length = keys.length;
         if (length !== Object.keys(b2).length) return false;
-        for (i2 = length; i2-- !== 0; )
-          if (!Object.prototype.hasOwnProperty.call(b2, keys[i2])) return false;
-        for (i2 = length; i2-- !== 0; ) {
-          var key = keys[i2];
+        for (i = length; i-- !== 0; )
+          if (!Object.prototype.hasOwnProperty.call(b2, keys[i])) return false;
+        for (i = length; i-- !== 0; ) {
+          var key = keys[i];
           if (!equal(a2[key], b2[key])) return false;
         }
         return true;
@@ -35918,8 +35918,8 @@ var require_json_schema_traverse = __commonJS({
           var sch = schema[key];
           if (Array.isArray(sch)) {
             if (key in traverse.arrayKeywords) {
-              for (var i2 = 0; i2 < sch.length; i2++)
-                _traverse(opts, pre, post, sch[i2], jsonPtr + "/" + key + "/" + i2, rootSchema, jsonPtr, key, schema, i2);
+              for (var i = 0; i < sch.length; i++)
+                _traverse(opts, pre, post, sch[i], jsonPtr + "/" + key + "/" + i, rootSchema, jsonPtr, key, schema, i);
             }
           } else if (key in traverse.propsKeywords) {
             if (sch && typeof sch == "object") {
@@ -36334,25 +36334,25 @@ var require_validate = __commonJS({
         it2.dataTypes = types;
         return;
       }
-      types.forEach((t2) => {
-        if (!includesType(it2.dataTypes, t2)) {
-          strictTypesError(it2, `type "${t2}" not allowed by context "${it2.dataTypes.join(",")}"`);
+      types.forEach((t) => {
+        if (!includesType(it2.dataTypes, t)) {
+          strictTypesError(it2, `type "${t}" not allowed by context "${it2.dataTypes.join(",")}"`);
         }
       });
       narrowSchemaTypes(it2, types);
     }
-    function checkMultipleTypes(it2, ts2) {
-      if (ts2.length > 1 && !(ts2.length === 2 && ts2.includes("null"))) {
+    function checkMultipleTypes(it2, ts) {
+      if (ts.length > 1 && !(ts.length === 2 && ts.includes("null"))) {
         strictTypesError(it2, "use allowUnionTypes to allow union type keyword");
       }
     }
-    function checkKeywordTypes(it2, ts2) {
+    function checkKeywordTypes(it2, ts) {
       const rules9 = it2.self.RULES.all;
       for (const keyword in rules9) {
         const rule = rules9[keyword];
         if (typeof rule == "object" && (0, applicability_1.shouldUseRule)(it2.schema, rule)) {
           const { type } = rule.definition;
-          if (type.length && !type.some((t2) => hasApplicableType(ts2, t2))) {
+          if (type.length && !type.some((t) => hasApplicableType(ts, t))) {
             strictTypesError(it2, `missing type "${type.join(",")}" for keyword "${keyword}"`);
           }
         }
@@ -36361,18 +36361,18 @@ var require_validate = __commonJS({
     function hasApplicableType(schTs, kwdT) {
       return schTs.includes(kwdT) || kwdT === "number" && schTs.includes("integer");
     }
-    function includesType(ts2, t2) {
-      return ts2.includes(t2) || t2 === "integer" && ts2.includes("number");
+    function includesType(ts, t) {
+      return ts.includes(t) || t === "integer" && ts.includes("number");
     }
     function narrowSchemaTypes(it2, withTypes) {
-      const ts2 = [];
-      for (const t2 of it2.dataTypes) {
-        if (includesType(withTypes, t2))
-          ts2.push(t2);
-        else if (withTypes.includes("integer") && t2 === "number")
-          ts2.push("integer");
+      const ts = [];
+      for (const t of it2.dataTypes) {
+        if (includesType(withTypes, t))
+          ts.push(t);
+        else if (withTypes.includes("integer") && t === "number")
+          ts.push("integer");
       }
-      it2.dataTypes = ts2;
+      it2.dataTypes = ts;
     }
     function strictTypesError(it2, msg) {
       const schemaPath = it2.schemaEnv.baseId + it2.errSchemaPath;
@@ -36912,8 +36912,8 @@ var require_utils5 = __commonJS({
     var BYTE_HEX = new Array(256);
     {
       const HEX_DIGITS = "0123456789ABCDEF";
-      for (let i2 = 0; i2 < 256; i2++) {
-        BYTE_HEX[i2] = "%" + HEX_DIGITS[i2 >> 4] + HEX_DIGITS[i2 & 15];
+      for (let i = 0; i < 256; i++) {
+        BYTE_HEX[i] = "%" + HEX_DIGITS[i >> 4] + HEX_DIGITS[i & 15];
       }
     }
     function percentEncodeNonAscii(cp) {
@@ -36928,24 +36928,24 @@ var require_utils5 = __commonJS({
     function stringArrayToHexStripped(input) {
       let acc = "";
       let code = 0;
-      let i2 = 0;
-      for (i2 = 0; i2 < input.length; i2++) {
-        code = input[i2].charCodeAt(0);
+      let i = 0;
+      for (i = 0; i < input.length; i++) {
+        code = input[i].charCodeAt(0);
         if (code === 48) {
           continue;
         }
         if (!(code >= 48 && code <= 57 || code >= 65 && code <= 70 || code >= 97 && code <= 102)) {
           return "";
         }
-        acc += input[i2];
+        acc += input[i];
         break;
       }
-      for (i2 += 1; i2 < input.length; i2++) {
-        code = input[i2].charCodeAt(0);
+      for (i += 1; i < input.length; i++) {
+        code = input[i].charCodeAt(0);
         if (!(code >= 48 && code <= 57 || code >= 65 && code <= 70 || code >= 97 && code <= 102)) {
           return "";
         }
-        acc += input[i2];
+        acc += input[i];
       }
       return acc;
     }
@@ -36955,10 +36955,10 @@ var require_utils5 = __commonJS({
     var nonSimpleDomain = RegExp.prototype.test.bind(/[^!"$&'()*+,\-.;=_`a-z{}~]/u);
     function isZoneIdentifier(zone) {
       if (zone.length === 0) return false;
-      for (let i2 = 0; i2 < zone.length; i2++) {
-        if (isZoneCharacter(zone[i2])) continue;
-        if (zone[i2] === "%" && i2 + 2 < zone.length && isHexPair(zone.slice(i2 + 1, i2 + 3))) {
-          i2 += 2;
+      for (let i = 0; i < zone.length; i++) {
+        if (isZoneCharacter(zone[i])) continue;
+        if (zone[i] === "%" && i + 2 < zone.length && isHexPair(zone.slice(i + 1, i + 3))) {
+          i += 2;
           continue;
         }
         return false;
@@ -36970,9 +36970,9 @@ var require_utils5 = __commonJS({
       let bestLength = 0;
       let runStart = -1;
       let runLength = 0;
-      for (let i2 = 0; i2 < hextets.length; i2++) {
-        if (hextets[i2] === "0") {
-          if (runStart === -1) runStart = i2;
+      for (let i = 0; i < hextets.length; i++) {
+        if (hextets[i] === "0") {
+          if (runStart === -1) runStart = i;
           runLength++;
           if (runLength > bestLength) {
             bestLength = runLength;
@@ -36999,16 +36999,16 @@ var require_utils5 = __commonJS({
       }
       const parts = left.concat(right);
       let hextetCount = 0;
-      for (let i2 = 0; i2 < parts.length; i2++) {
-        const part = parts[i2];
+      for (let i = 0; i < parts.length; i++) {
+        const part = parts[i];
         if (part === "") return void 0;
         if (part.indexOf(".") !== -1) {
-          if (i2 !== parts.length - 1 || compression !== -1 && right.length === 0 || !isIPv4(part)) return void 0;
+          if (i !== parts.length - 1 || compression !== -1 && right.length === 0 || !isIPv4(part)) return void 0;
           hextetCount += 2;
           continue;
         }
         if (!isHextet(part)) return void 0;
-        parts[i2] = parseInt(part, 16).toString(16);
+        parts[i] = parseInt(part, 16).toString(16);
         hextetCount++;
       }
       if (compression === -1) {
@@ -37017,8 +37017,8 @@ var require_utils5 = __commonJS({
       }
       if (hextetCount >= 8) return void 0;
       const expanded = parts.slice(0, left.length);
-      for (let i2 = hextetCount; i2 < 8; i2++) expanded.push("0");
-      for (let i2 = left.length; i2 < parts.length; i2++) expanded.push(parts[i2]);
+      for (let i = hextetCount; i < 8; i++) expanded.push("0");
+      for (let i = left.length; i < parts.length; i++) expanded.push(parts[i]);
       return compressIPv6ZeroRun(expanded);
     }
     function normalizeIPv6(host) {
@@ -37051,8 +37051,8 @@ var require_utils5 = __commonJS({
     }
     function findToken(str, token) {
       let ind = 0;
-      for (let i2 = 0; i2 < str.length; i2++) {
-        if (str[i2] === token) ind++;
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] === token) ind++;
       }
       return ind;
     }
@@ -37144,9 +37144,9 @@ var require_utils5 = __commonJS({
         return input;
       }
       let output = "";
-      for (let i2 = 0; i2 < input.length; i2++) {
-        if (input[i2] === "%" && i2 + 2 < input.length) {
-          const hex = input.slice(i2 + 1, i2 + 3);
+      for (let i = 0; i < input.length; i++) {
+        if (input[i] === "%" && i + 2 < input.length) {
+          const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             const normalizedHex = hex.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
@@ -37155,20 +37155,20 @@ var require_utils5 = __commonJS({
             } else {
               output += "%" + normalizedHex;
             }
-            i2 += 2;
+            i += 2;
             continue;
           }
         }
-        output += input[i2];
+        output += input[i];
       }
       return output;
     }
     function normalizePathEncoding(input) {
       let output = "";
-      for (let i2 = 0; i2 < input.length; i2++) {
-        const ch = input[i2];
-        if (ch === "%" && i2 + 2 < input.length) {
-          const hex = input.slice(i2 + 1, i2 + 3);
+      for (let i = 0; i < input.length; i++) {
+        const ch = input[i];
+        if (ch === "%" && i + 2 < input.length) {
+          const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             const normalizedHex = hex.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
@@ -37177,23 +37177,23 @@ var require_utils5 = __commonJS({
             } else {
               output += "%" + normalizedHex;
             }
-            i2 += 2;
+            i += 2;
             continue;
           }
         }
         if (isPathCharacter(ch)) {
           output += ch;
         } else {
-          const code = input.charCodeAt(i2);
+          const code = input.charCodeAt(i);
           if (code < 128) {
             output += isEscapeSafe(code) ? ch : BYTE_HEX[code];
           } else if (code < 55296 || code > 57343) {
             output += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i2 + 1 < input.length) {
-            const low = input.charCodeAt(i2 + 1);
+          } else if (code <= 56319 && i + 1 < input.length) {
+            const low = input.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
               output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
-              i2++;
+              i++;
             } else {
               output += percentEncodeNonAscii(65533);
             }
@@ -37207,13 +37207,13 @@ var require_utils5 = __commonJS({
     function serializePathEncoding(input, pathNoScheme = false) {
       let output = "";
       let firstSegment = pathNoScheme && input[0] !== "/";
-      for (let i2 = 0; i2 < input.length; i2++) {
-        const ch = input[i2];
-        if (ch === "%" && i2 + 2 < input.length) {
-          const hex = input.slice(i2 + 1, i2 + 3);
+      for (let i = 0; i < input.length; i++) {
+        const ch = input[i];
+        if (ch === "%" && i + 2 < input.length) {
+          const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             output += "%" + hex.toUpperCase();
-            i2 += 2;
+            i += 2;
             continue;
           }
         }
@@ -37223,16 +37223,16 @@ var require_utils5 = __commonJS({
         if (isPathCharacter(ch) && (ch !== ":" || !firstSegment)) {
           output += ch;
         } else {
-          const code = input.charCodeAt(i2);
+          const code = input.charCodeAt(i);
           if (code < 128) {
             output += BYTE_HEX[code];
           } else if (code < 55296 || code > 57343) {
             output += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i2 + 1 < input.length) {
-            const low = input.charCodeAt(i2 + 1);
+          } else if (code <= 56319 && i + 1 < input.length) {
+            const low = input.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
               output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
-              i2++;
+              i++;
             } else {
               output += percentEncodeNonAscii(65533);
             }
@@ -37245,29 +37245,29 @@ var require_utils5 = __commonJS({
     }
     function encodeComponent(input, isAllowed) {
       let output = "";
-      for (let i2 = 0; i2 < input.length; i2++) {
-        const ch = input[i2];
-        if (ch === "%" && i2 + 2 < input.length) {
-          const hex = input.slice(i2 + 1, i2 + 3);
+      for (let i = 0; i < input.length; i++) {
+        const ch = input[i];
+        if (ch === "%" && i + 2 < input.length) {
+          const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             output += "%" + hex.toUpperCase();
-            i2 += 2;
+            i += 2;
             continue;
           }
         }
         if (isAllowed(ch)) {
           output += ch;
         } else {
-          const code = input.charCodeAt(i2);
+          const code = input.charCodeAt(i);
           if (code < 128) {
             output += BYTE_HEX[code];
           } else if (code < 55296 || code > 57343) {
             output += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i2 + 1 < input.length) {
-            const low = input.charCodeAt(i2 + 1);
+          } else if (code <= 56319 && i + 1 < input.length) {
+            const low = input.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
               output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
-              i2++;
+              i++;
             } else {
               output += percentEncodeNonAscii(65533);
             }
@@ -37292,10 +37292,10 @@ var require_utils5 = __commonJS({
     }
     function normalizeQueryFragmentEncoding(input) {
       let output = "";
-      for (let i2 = 0; i2 < input.length; i2++) {
-        const ch = input[i2];
-        if (ch === "%" && i2 + 2 < input.length) {
-          const hex = input.slice(i2 + 1, i2 + 3);
+      for (let i = 0; i < input.length; i++) {
+        const ch = input[i];
+        if (ch === "%" && i + 2 < input.length) {
+          const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             const normalizedHex = hex.toUpperCase();
             const decoded = String.fromCharCode(parseInt(normalizedHex, 16));
@@ -37304,23 +37304,23 @@ var require_utils5 = __commonJS({
             } else {
               output += "%" + normalizedHex;
             }
-            i2 += 2;
+            i += 2;
             continue;
           }
         }
         if (isQueryFragmentCharacter(ch)) {
           output += ch;
         } else {
-          const code = input.charCodeAt(i2);
+          const code = input.charCodeAt(i);
           if (code < 128) {
             output += isEscapeSafe(code) ? ch : BYTE_HEX[code];
           } else if (code < 55296 || code > 57343) {
             output += percentEncodeNonAscii(code);
-          } else if (code <= 56319 && i2 + 1 < input.length) {
-            const low = input.charCodeAt(i2 + 1);
+          } else if (code <= 56319 && i + 1 < input.length) {
+            const low = input.charCodeAt(i + 1);
             if (low >= 56320 && low <= 57343) {
               output += percentEncodeNonAscii(65536 + (code - 55296 << 10) + (low - 56320));
-              i2++;
+              i++;
             } else {
               output += percentEncodeNonAscii(65533);
             }
@@ -37333,16 +37333,16 @@ var require_utils5 = __commonJS({
     }
     function escapePreservingEscapes(input) {
       let output = "";
-      for (let i2 = 0; i2 < input.length; i2++) {
-        if (input[i2] === "%" && i2 + 2 < input.length) {
-          const hex = input.slice(i2 + 1, i2 + 3);
+      for (let i = 0; i < input.length; i++) {
+        if (input[i] === "%" && i + 2 < input.length) {
+          const hex = input.slice(i + 1, i + 3);
           if (isHexPair(hex)) {
             output += "%" + hex.toUpperCase();
-            i2 += 2;
+            i += 2;
             continue;
           }
         }
-        output += escape(input[i2]);
+        output += escape(input[i]);
       }
       return output;
     }
@@ -37474,49 +37474,49 @@ var require_schemes = __commonJS({
       wsComponent.fragment = void 0;
       return wsComponent;
     }
-    function urnParse(urnComponent, options2) {
+    function urnParse(urnComponent, options) {
       if (!urnComponent.path) {
         urnComponent.error = "URN can not be parsed";
         return urnComponent;
       }
       const matches = urnComponent.path.match(URN_REG);
       if (matches && matches[0] === urnComponent.path) {
-        const scheme = options2.scheme || urnComponent.scheme || "urn";
+        const scheme = options.scheme || urnComponent.scheme || "urn";
         urnComponent.nid = matches[1].toLowerCase();
         urnComponent.nss = matches[2];
-        const urnScheme = `${scheme}:${options2.nid || urnComponent.nid}`;
+        const urnScheme = `${scheme}:${options.nid || urnComponent.nid}`;
         const schemeHandler = getSchemeHandler(urnScheme);
         urnComponent.path = void 0;
         if (schemeHandler) {
-          urnComponent = schemeHandler.parse(urnComponent, options2);
+          urnComponent = schemeHandler.parse(urnComponent, options);
         }
       } else {
         urnComponent.error = urnComponent.error || "URN can not be parsed.";
       }
       return urnComponent;
     }
-    function urnSerialize(urnComponent, options2) {
+    function urnSerialize(urnComponent, options) {
       if (urnComponent.nid === void 0) {
         throw new Error("URN without nid cannot be serialized");
       }
-      const scheme = options2.scheme || urnComponent.scheme || "urn";
+      const scheme = options.scheme || urnComponent.scheme || "urn";
       const nid = urnComponent.nid.toLowerCase();
-      const urnScheme = `${scheme}:${options2.nid || nid}`;
+      const urnScheme = `${scheme}:${options.nid || nid}`;
       const schemeHandler = getSchemeHandler(urnScheme);
       if (schemeHandler) {
-        urnComponent = schemeHandler.serialize(urnComponent, options2);
+        urnComponent = schemeHandler.serialize(urnComponent, options);
       }
       const uriComponent = urnComponent;
       const nss = urnComponent.nss;
-      uriComponent.path = `${nid || options2.nid}:${nss}`;
-      options2.skipEscape = true;
+      uriComponent.path = `${nid || options.nid}:${nss}`;
+      options.skipEscape = true;
       return uriComponent;
     }
-    function urnuuidParse(urnComponent, options2) {
+    function urnuuidParse(urnComponent, options) {
       const uuidComponent = urnComponent;
       uuidComponent.uuid = uuidComponent.nss;
       uuidComponent.nss = void 0;
-      if (!options2.tolerant && (!uuidComponent.uuid || !isUUID(uuidComponent.uuid))) {
+      if (!options.tolerant && (!uuidComponent.uuid || !isUUID(uuidComponent.uuid))) {
         uuidComponent.error = uuidComponent.error || "UUID is not valid.";
       }
       return uuidComponent;
@@ -37625,18 +37625,18 @@ var require_fast_uri = __commonJS({
       }
       return decodedScheme;
     }
-    function normalize(uri, options2) {
+    function normalize(uri, options) {
       if (typeof uri === "string") {
         uri = /** @type {T} */
-        normalizeString(uri, options2);
+        normalizeString(uri, options);
       } else if (typeof uri === "object") {
         uri = /** @type {T} */
-        parse(serialize(uri, options2), options2);
+        parse(serialize(uri, options), options);
       }
       return uri;
     }
-    function resolve3(baseURI, relativeURI, options2) {
-      const schemelessOptions = options2 ? Object.assign({ scheme: "null" }, options2) : { scheme: "null" };
+    function resolve3(baseURI, relativeURI, options) {
+      const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
         malformedAuthorityOrPort: baseMalformed,
@@ -37657,10 +37657,10 @@ var require_fast_uri = __commonJS({
         throw new Error(baseParsed.error || relativeParsed.error || "URI is malformed.");
       }
       const resolved = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
-      const resolvedSchemeHandler = getSchemeHandler(options2 && options2.scheme || resolved.scheme);
+      const resolvedSchemeHandler = getSchemeHandler(options && options.scheme || resolved.scheme);
       const resolvedHost = resolved.host;
       const resolvedHostIsIP = resolvedHost !== void 0 && resolvedHost !== "" && (isIPv4(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
-      canonicalizeHost(resolved, options2 || {}, resolvedSchemeHandler, resolvedHostIsIP);
+      canonicalizeHost(resolved, options || {}, resolvedSchemeHandler, resolvedHostIsIP);
       const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !new RegExp("\\P{ASCII}", "u").test(resolvedHost);
       if (resolved.error && !encodedASCIIHost) {
         throw new Error(resolved.error);
@@ -37668,14 +37668,14 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative3, options2, skipNormalization) {
+    function resolveComponent(base, relative3, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base = parse(serialize(base, options2), options2);
-        relative3 = parse(serialize(relative3, options2), options2);
+        base = parse(serialize(base, options), options);
+        relative3 = parse(serialize(relative3, options), options);
       }
-      options2 = options2 || {};
-      if (!options2.tolerant && relative3.scheme) {
+      options = options || {};
+      if (!options.tolerant && relative3.scheme) {
         target.scheme = relative3.scheme;
         target.userinfo = relative3.userinfo;
         target.host = relative3.host;
@@ -37721,9 +37721,9 @@ var require_fast_uri = __commonJS({
       target.fragment = relative3.fragment;
       return target;
     }
-    function equal(uriA, uriB, options2) {
-      const normalizedA = normalizeComparableURI(uriA, options2);
-      const normalizedB = normalizeComparableURI(uriB, options2);
+    function equal(uriA, uriB, options) {
+      const normalizedA = normalizeComparableURI(uriA, options);
+      const normalizedB = normalizeComparableURI(uriB, options);
       return normalizedA !== void 0 && normalizedB !== void 0 && normalizedA === normalizedB;
     }
     function serialize(cmpts, opts) {
@@ -37743,29 +37743,29 @@ var require_fast_uri = __commonJS({
         secure: cmpts.secure,
         error: ""
       };
-      const options2 = Object.assign({}, opts);
+      const options = Object.assign({}, opts);
       const uriTokens = [];
       if (component.scheme) {
         component.scheme = decodeValidScheme(component.scheme);
       }
-      const schemeHandler = getSchemeHandler(options2.scheme || component.scheme);
-      if (schemeHandler && schemeHandler.serialize) schemeHandler.serialize(component, options2);
+      const schemeHandler = getSchemeHandler(options.scheme || component.scheme);
+      if (schemeHandler && schemeHandler.serialize) schemeHandler.serialize(component, options);
       const hasAuthority = component.userinfo !== void 0 || component.host !== void 0 || component.port !== void 0;
-      const pathNoScheme = !options2.skipEscape && component.scheme === void 0 && !hasAuthority;
+      const pathNoScheme = !options.skipEscape && component.scheme === void 0 && !hasAuthority;
       if (component.path !== void 0) {
-        if (!options2.skipEscape) {
+        if (!options.skipEscape) {
           component.path = serializePathEncoding(component.path, pathNoScheme);
         } else {
           component.path = normalizePercentEncoding(component.path);
         }
       }
-      if (options2.reference !== "suffix" && component.scheme) {
+      if (options.reference !== "suffix" && component.scheme) {
         component.scheme = decodeValidScheme(component.scheme);
         uriTokens.push(component.scheme, ":");
       }
       const authority = recomposeAuthority(component);
       if (authority !== void 0) {
-        if (options2.reference !== "suffix") {
+        if (options.reference !== "suffix") {
           uriTokens.push("//");
         }
         uriTokens.push(authority);
@@ -37774,17 +37774,17 @@ var require_fast_uri = __commonJS({
         }
       }
       if (component.path !== void 0) {
-        let s = component.path;
-        if (!options2.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) {
-          s = removeDotSegments(s);
+        let s2 = component.path;
+        if (!options.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) {
+          s2 = removeDotSegments(s2);
         }
         if (pathNoScheme) {
-          s = serializePathEncoding(s, true);
+          s2 = serializePathEncoding(s2, true);
         }
-        if (authority === void 0 && s[0] === "/" && s[1] === "/") {
-          s = "/%2F" + s.slice(2);
+        if (authority === void 0 && s2[0] === "/" && s2[1] === "/") {
+          s2 = "/%2F" + s2.slice(2);
         }
-        uriTokens.push(s);
+        uriTokens.push(s2);
       }
       if (component.query !== void 0) {
         uriTokens.push("?", encodeQuery(component.query));
@@ -37824,8 +37824,8 @@ var require_fast_uri = __commonJS({
       const host = matches[4];
       return hasMalformedPercentEncoding(matches[3]) || host !== void 0 && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
     }
-    function canonicalizeHost(parsed, options2, schemeHandler, isIP) {
-      if (!options2.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options2.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+    function canonicalizeHost(parsed, options, schemeHandler, isIP) {
+      if (!options.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
         try {
           parsed.host = new URL("http://" + parsed.host).hostname;
         } catch (e2) {
@@ -37836,7 +37836,7 @@ var require_fast_uri = __commonJS({
       return false;
     }
     function parseWithStatus(uri, opts) {
-      const options2 = Object.assign({}, opts);
+      const options = Object.assign({}, opts);
       const parsed = {
         scheme: void 0,
         userinfo: void 0,
@@ -37853,9 +37853,9 @@ var require_fast_uri = __commonJS({
       let malformedIPLiteral = false;
       let malformedScheme = false;
       let isIP = false;
-      if (options2.reference === "suffix") {
-        if (options2.scheme) {
-          uri = options2.scheme + ":" + uri;
+      if (options.reference === "suffix") {
+        if (options.scheme) {
+          uri = options.scheme + ":" + uri;
         } else {
           uri = "//" + uri;
         }
@@ -37935,12 +37935,12 @@ var require_fast_uri = __commonJS({
         } else {
           parsed.reference = "uri";
         }
-        if (options2.reference && options2.reference !== "suffix" && options2.reference !== parsed.reference) {
-          parsed.error = parsed.error || "URI is not a " + options2.reference + " reference.";
+        if (options.reference && options.reference !== "suffix" && options.reference !== parsed.reference) {
+          parsed.error = parsed.error || "URI is not a " + options.reference + " reference.";
         }
-        const schemeHandler = getSchemeHandler(options2.scheme || parsed.scheme);
+        const schemeHandler = getSchemeHandler(options.scheme || parsed.scheme);
         if (!malformedIPLiteral) {
-          malformedHost = canonicalizeHost(parsed, options2, schemeHandler, isIP);
+          malformedHost = canonicalizeHost(parsed, options, schemeHandler, isIP);
         }
         if (uri.indexOf("%") !== -1 && parsed.host !== void 0 && !malformedIPLiteral) {
           let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
@@ -37961,7 +37961,7 @@ var require_fast_uri = __commonJS({
           }
         }
         if (schemeHandler && schemeHandler.parse) {
-          schemeHandler.parse(parsed, options2);
+          schemeHandler.parse(parsed, options);
           if (schemeHandler === SCHEMES.urn && parsed.nid === void 0) {
             malformedSchemeSpecific = true;
           }
@@ -38114,23 +38114,23 @@ var require_core2 = __commonJS({
     };
     var MAX_EXPRESSION = 200;
     function requiredOptions(o2) {
-      var _a, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l, _m, _o2, _p, _q, _r, _s, _t2, _u, _v, _w, _x, _y, _z, _0;
-      const s = o2.strict;
+      var _a, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l, _m, _o2, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
+      const s2 = o2.strict;
       const _optz = (_a = o2.code) === null || _a === void 0 ? void 0 : _a.optimize;
       const optimize = _optz === true || _optz === void 0 ? 1 : _optz || 0;
       const regExp = (_c = (_b = o2.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c !== void 0 ? _c : defaultRegExp;
       const uriResolver = (_d = o2.uriResolver) !== null && _d !== void 0 ? _d : uri_1.default;
       return {
-        strictSchema: (_f = (_e2 = o2.strictSchema) !== null && _e2 !== void 0 ? _e2 : s) !== null && _f !== void 0 ? _f : true,
-        strictNumbers: (_h = (_g = o2.strictNumbers) !== null && _g !== void 0 ? _g : s) !== null && _h !== void 0 ? _h : true,
-        strictTypes: (_k = (_j = o2.strictTypes) !== null && _j !== void 0 ? _j : s) !== null && _k !== void 0 ? _k : "log",
-        strictTuples: (_m = (_l = o2.strictTuples) !== null && _l !== void 0 ? _l : s) !== null && _m !== void 0 ? _m : "log",
-        strictRequired: (_p = (_o2 = o2.strictRequired) !== null && _o2 !== void 0 ? _o2 : s) !== null && _p !== void 0 ? _p : false,
+        strictSchema: (_f = (_e2 = o2.strictSchema) !== null && _e2 !== void 0 ? _e2 : s2) !== null && _f !== void 0 ? _f : true,
+        strictNumbers: (_h = (_g = o2.strictNumbers) !== null && _g !== void 0 ? _g : s2) !== null && _h !== void 0 ? _h : true,
+        strictTypes: (_k = (_j = o2.strictTypes) !== null && _j !== void 0 ? _j : s2) !== null && _k !== void 0 ? _k : "log",
+        strictTuples: (_m = (_l = o2.strictTuples) !== null && _l !== void 0 ? _l : s2) !== null && _m !== void 0 ? _m : "log",
+        strictRequired: (_p = (_o2 = o2.strictRequired) !== null && _o2 !== void 0 ? _o2 : s2) !== null && _p !== void 0 ? _p : false,
         code: o2.code ? { ...o2.code, optimize, regExp } : { optimize, regExp },
         loopRequired: (_q = o2.loopRequired) !== null && _q !== void 0 ? _q : MAX_EXPRESSION,
         loopEnum: (_r = o2.loopEnum) !== null && _r !== void 0 ? _r : MAX_EXPRESSION,
         meta: (_s = o2.meta) !== null && _s !== void 0 ? _s : true,
-        messages: (_t2 = o2.messages) !== null && _t2 !== void 0 ? _t2 : true,
+        messages: (_t = o2.messages) !== null && _t !== void 0 ? _t : true,
         inlineRefs: (_u = o2.inlineRefs) !== null && _u !== void 0 ? _u : true,
         schemaId: (_v = o2.schemaId) !== null && _v !== void 0 ? _v : "$id",
         addUsedSchema: (_w = o2.addUsedSchema) !== null && _w !== void 0 ? _w : true,
@@ -38404,7 +38404,7 @@ var require_core2 = __commonJS({
           type: (0, dataType_1.getJSONTypes)(def.type),
           schemaType: (0, dataType_1.getJSONTypes)(def.schemaType)
         };
-        (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k2) => addRule.call(this, k2, definition) : (k2) => definition.type.forEach((t2) => addRule.call(this, k2, definition, t2)));
+        (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k2) => addRule.call(this, k2, definition) : (k2) => definition.type.forEach((t) => addRule.call(this, k2, definition, t)));
         return this;
       }
       getKeyword(keyword) {
@@ -38417,9 +38417,9 @@ var require_core2 = __commonJS({
         delete RULES.keywords[keyword];
         delete RULES.all[keyword];
         for (const group of RULES.rules) {
-          const i2 = group.rules.findIndex((rule) => rule.keyword === keyword);
-          if (i2 >= 0)
-            group.rules.splice(i2, 1);
+          const i = group.rules.findIndex((rule) => rule.keyword === keyword);
+          if (i >= 0)
+            group.rules.splice(i, 1);
         }
         return this;
       }
@@ -38522,10 +38522,10 @@ var require_core2 = __commonJS({
     Ajv.ValidationError = validation_error_1.default;
     Ajv.MissingRefError = ref_error_1.default;
     exports.default = Ajv;
-    function checkOptions(checkOpts, options2, msg, log = "error") {
+    function checkOptions(checkOpts, options, msg, log = "error") {
       for (const key in checkOpts) {
         const opt = key;
-        if (opt in options2)
+        if (opt in options)
           this.logger[log](`${msg}: option ${key}. ${checkOpts[opt]}`);
       }
     }
@@ -38603,7 +38603,7 @@ var require_core2 = __commonJS({
       if (dataType && post)
         throw new Error('keyword with "post" flag cannot have "type"');
       const { RULES } = this;
-      let ruleGroup = post ? RULES.post : RULES.rules.find(({ type: t2 }) => t2 === dataType);
+      let ruleGroup = post ? RULES.post : RULES.rules.find(({ type: t }) => t === dataType);
       if (!ruleGroup) {
         ruleGroup = { type: dataType, rules: [] };
         RULES.rules.push(ruleGroup);
@@ -38627,9 +38627,9 @@ var require_core2 = __commonJS({
       (_a = definition.implements) === null || _a === void 0 ? void 0 : _a.forEach((kwd) => this.addKeyword(kwd));
     }
     function addBeforeRule(ruleGroup, rule, before) {
-      const i2 = ruleGroup.rules.findIndex((_rule) => _rule.keyword === before);
-      if (i2 >= 0) {
-        ruleGroup.rules.splice(i2, 0, rule);
+      const i = ruleGroup.rules.findIndex((_rule) => _rule.keyword === before);
+      if (i >= 0) {
+        ruleGroup.rules.splice(i, 0, rule);
       } else {
         ruleGroup.rules.push(rule);
         this.logger.warn(`rule ${before} is not defined`);
@@ -39193,8 +39193,8 @@ var require_uniqueItems = __commonJS({
     var util_1 = require_util7();
     var equal_1 = require_equal();
     var error3 = {
-      message: ({ params: { i: i2, j: j2 } }) => (0, codegen_1.str)`must NOT have duplicate items (items ## ${j2} and ${i2} are identical)`,
-      params: ({ params: { i: i2, j: j2 } }) => (0, codegen_1._)`{i: ${i2}, j: ${j2}}`
+      message: ({ params: { i, j: j2 } }) => (0, codegen_1.str)`must NOT have duplicate items (items ## ${j2} and ${i} are identical)`,
+      params: ({ params: { i, j: j2 } }) => (0, codegen_1._)`{i: ${i}, j: ${j2}}`
     };
     var def = {
       keyword: "uniqueItems",
@@ -39211,21 +39211,21 @@ var require_uniqueItems = __commonJS({
         cxt.block$data(valid, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
         cxt.ok(valid);
         function validateUniqueItems() {
-          const i2 = gen.let("i", (0, codegen_1._)`${data}.length`);
+          const i = gen.let("i", (0, codegen_1._)`${data}.length`);
           const j2 = gen.let("j");
-          cxt.setParams({ i: i2, j: j2 });
+          cxt.setParams({ i, j: j2 });
           gen.assign(valid, true);
-          gen.if((0, codegen_1._)`${i2} > 1`, () => (canOptimize() ? loopN : loopN2)(i2, j2));
+          gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j2));
         }
         function canOptimize() {
-          return itemTypes.length > 0 && !itemTypes.some((t2) => t2 === "object" || t2 === "array");
+          return itemTypes.length > 0 && !itemTypes.some((t) => t === "object" || t === "array");
         }
-        function loopN(i2, j2) {
+        function loopN(i, j2) {
           const item = gen.name("item");
           const wrongType = (0, dataType_1.checkDataTypes)(itemTypes, item, it2.opts.strictNumbers, dataType_1.DataType.Wrong);
           const indices = gen.const("indices", (0, codegen_1._)`{}`);
-          gen.for((0, codegen_1._)`;${i2}--;`, () => {
-            gen.let(item, (0, codegen_1._)`${data}[${i2}]`);
+          gen.for((0, codegen_1._)`;${i}--;`, () => {
+            gen.let(item, (0, codegen_1._)`${data}[${i}]`);
             gen.if(wrongType, (0, codegen_1._)`continue`);
             if (itemTypes.length > 1)
               gen.if((0, codegen_1._)`typeof ${item} == "string"`, (0, codegen_1._)`${item} += "_"`);
@@ -39233,13 +39233,13 @@ var require_uniqueItems = __commonJS({
               gen.assign(j2, (0, codegen_1._)`${indices}[${item}]`);
               cxt.error();
               gen.assign(valid, false).break();
-            }).code((0, codegen_1._)`${indices}[${item}] = ${i2}`);
+            }).code((0, codegen_1._)`${indices}[${item}] = ${i}`);
           });
         }
-        function loopN2(i2, j2) {
+        function loopN2(i, j2) {
           const eql = (0, util_1.useFunc)(gen, equal_1.default);
           const outer = gen.name("outer");
-          gen.label(outer).for((0, codegen_1._)`;${i2}--;`, () => gen.for((0, codegen_1._)`${j2} = ${i2}; ${j2}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i2}], ${data}[${j2}])`, () => {
+          gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j2} = ${i}; ${j2}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j2}])`, () => {
             cxt.error();
             gen.assign(valid, false).break(outer);
           })));
@@ -39311,16 +39311,16 @@ var require_enum = __commonJS({
           if (!Array.isArray(schema))
             throw new Error("ajv implementation error");
           const vSchema = gen.const("vSchema", schemaCode);
-          valid = (0, codegen_1.or)(...schema.map((_x, i2) => equalCode(vSchema, i2)));
+          valid = (0, codegen_1.or)(...schema.map((_x, i) => equalCode(vSchema, i)));
         }
         cxt.pass(valid);
         function loopEnum() {
           gen.assign(valid, false);
           gen.forOf("v", schemaCode, (v2) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v2})`, () => gen.assign(valid, true).break()));
         }
-        function equalCode(vSchema, i2) {
-          const sch = schema[i2];
-          return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data}, ${vSchema}[${i2}])` : (0, codegen_1._)`${data} === ${sch}`;
+        function equalCode(vSchema, i) {
+          const sch = schema[i];
+          return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data}, ${vSchema}[${i}])` : (0, codegen_1._)`${data} === ${sch}`;
         }
       }
     };
@@ -39411,8 +39411,8 @@ var require_additionalItems = __commonJS({
         cxt.ok(valid);
       }
       function validateItems(valid) {
-        gen.forRange("i", items.length, len, (i2) => {
-          cxt.subschema({ keyword, dataProp: i2, dataPropType: util_1.Type.Num }, valid);
+        gen.forRange("i", items.length, len, (i) => {
+          cxt.subschema({ keyword, dataProp: i, dataPropType: util_1.Type.Num }, valid);
           if (!it2.allErrors)
             gen.if((0, codegen_1.not)(valid), () => gen.break());
         });
@@ -39455,22 +39455,22 @@ var require_items = __commonJS({
       }
       const valid = gen.name("valid");
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
-      schArr.forEach((sch, i2) => {
+      schArr.forEach((sch, i) => {
         if ((0, util_1.alwaysValidSchema)(it2, sch))
           return;
-        gen.if((0, codegen_1._)`${len} > ${i2}`, () => cxt.subschema({
+        gen.if((0, codegen_1._)`${len} > ${i}`, () => cxt.subschema({
           keyword,
-          schemaProp: i2,
-          dataProp: i2
+          schemaProp: i,
+          dataProp: i
         }, valid));
         cxt.ok(valid);
       });
       function checkStrictTuple(sch) {
         const { opts, errSchemaPath } = it2;
-        const l2 = schArr.length;
-        const fullTuple = l2 === sch.minItems && (l2 === sch.maxItems || sch[extraItems] === false);
+        const l = schArr.length;
+        const fullTuple = l === sch.minItems && (l === sch.maxItems || sch[extraItems] === false);
         if (opts.strictTuples && !fullTuple) {
-          const msg = `"${keyword}" is ${l2}-tuple, but minItems or maxItems/${extraItems} are not specified or different at path "${errSchemaPath}"`;
+          const msg = `"${keyword}" is ${l}-tuple, but minItems or maxItems/${extraItems} are not specified or different at path "${errSchemaPath}"`;
           (0, util_1.checkStrictMode)(it2, msg, opts.strictTuples);
         }
       }
@@ -39598,10 +39598,10 @@ var require_contains = __commonJS({
           validateItems(schValid, () => gen.if(schValid, () => checkLimits(count)));
         }
         function validateItems(_valid, block) {
-          gen.forRange("i", 0, len, (i2) => {
+          gen.forRange("i", 0, len, (i) => {
             cxt.subschema({
               keyword: "contains",
-              dataProp: i2,
+              dataProp: i,
               dataPropType: util_1.Type.Num,
               compositeRule: true
             }, _valid);
@@ -40080,23 +40080,23 @@ var require_oneOf = __commonJS({
         gen.block(validateOneOf);
         cxt.result(valid, () => cxt.reset(), () => cxt.error(true));
         function validateOneOf() {
-          schArr.forEach((sch, i2) => {
+          schArr.forEach((sch, i) => {
             let schCxt;
             if ((0, util_1.alwaysValidSchema)(it2, sch)) {
               gen.var(schValid, true);
             } else {
               schCxt = cxt.subschema({
                 keyword: "oneOf",
-                schemaProp: i2,
+                schemaProp: i,
                 compositeRule: true
               }, schValid);
             }
-            if (i2 > 0) {
-              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing, (0, codegen_1._)`[${passing}, ${i2}]`).else();
+            if (i > 0) {
+              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
             }
             gen.if(schValid, () => {
               gen.assign(valid, true);
-              gen.assign(passing, i2);
+              gen.assign(passing, i);
               if (schCxt)
                 cxt.mergeEvaluated(schCxt, codegen_1.Name);
             });
@@ -40122,10 +40122,10 @@ var require_allOf = __commonJS({
         if (!Array.isArray(schema))
           throw new Error("ajv implementation error");
         const valid = gen.name("valid");
-        schema.forEach((sch, i2) => {
+        schema.forEach((sch, i) => {
           if ((0, util_1.alwaysValidSchema)(it2, sch))
             return;
-          const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i2 }, valid, true);
+          const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i }, valid, true);
           cxt.ok(valid);
           cxt.mergeEvaluated(schCxt);
         });
@@ -40531,12 +40531,12 @@ var require_unevaluatedProperties = __commonJS({
           return (0, codegen_1._)`!${evaluatedProps} || !${evaluatedProps}[${key}]`;
         }
         function unevaluatedStatic(evaluatedProps, key) {
-          const ps2 = [];
+          const ps = [];
           for (const p2 in evaluatedProps) {
             if (evaluatedProps[p2] === true)
-              ps2.push((0, codegen_1._)`${key} !== ${p2}`);
+              ps.push((0, codegen_1._)`${key} !== ${p2}`);
           }
-          return (0, codegen_1.and)(...ps2);
+          return (0, codegen_1.and)(...ps);
         }
       }
     };
@@ -40576,8 +40576,8 @@ var require_unevaluatedItems = __commonJS({
         }
         it2.items = true;
         function validateItems(valid, from) {
-          gen.forRange("i", from, len, (i2) => {
-            cxt.subschema({ keyword: "unevaluatedItems", dataProp: i2, dataPropType: util_1.Type.Num }, valid);
+          gen.forRange("i", from, len, (i) => {
+            cxt.subschema({ keyword: "unevaluatedItems", dataProp: i, dataPropType: util_1.Type.Num }, valid);
             if (!it2.allErrors)
               gen.if((0, codegen_1.not)(valid), () => gen.break());
           });
@@ -40843,15 +40843,15 @@ var require_discriminator = __commonJS({
           const discriminatorMapping = {};
           const topRequired = hasRequired(parentSchema);
           let tagRequired = true;
-          for (let i2 = 0; i2 < parentSchemaVariants.length; i2++) {
-            let sch = parentSchemaVariants[i2];
+          for (let i = 0; i < parentSchemaVariants.length; i++) {
+            let sch = parentSchemaVariants[i];
             const schRef = sch === null || sch === void 0 ? void 0 : sch.$ref;
             if (schRef && schema.mapping) {
               const { mapping } = schema;
               const matchedKeys = Object.keys(mapping).filter((key) => mapping[key] === sch.$ref);
               if (matchedKeys.length) {
                 for (const key of matchedKeys) {
-                  addMapping(key, i2);
+                  addMapping(key, i);
                 }
                 continue;
               }
@@ -40871,7 +40871,7 @@ var require_discriminator = __commonJS({
               throw new Error(`discriminator: ${keyword} subschemas (or referenced schemas) must have "properties/${tagName}" or match mapping`);
             }
             tagRequired = tagRequired && (topRequired || hasRequired(sch));
-            addMappings(propSch, i2);
+            addMappings(propSch, i);
           }
           if (!tagRequired)
             throw new Error(`discriminator: "${tagName}" must be required`);
@@ -40890,22 +40890,22 @@ var require_discriminator = __commonJS({
             }
             return false;
           }
-          function addMappings(sch, i2) {
+          function addMappings(sch, i) {
             if (sch.const) {
-              addMapping(sch.const, i2);
+              addMapping(sch.const, i);
             } else if (sch.enum) {
               for (const tagValue of sch.enum) {
-                addMapping(tagValue, i2);
+                addMapping(tagValue, i);
               }
             } else {
               throw new Error(`discriminator: "properties/${tagName}" must have "const" or "enum"`);
             }
           }
-          function addMapping(tagValue, i2) {
+          function addMapping(tagValue, i) {
             if (typeof tagValue != "string" || tagValue in discriminatorMapping) {
               throw new Error(`discriminator: "${tagName}" values must be unique strings`);
             }
-            discriminatorMapping[tagValue] = i2;
+            discriminatorMapping[tagValue] = i;
           }
         }
       }
@@ -41492,7 +41492,7 @@ var require_formats = __commonJS({
         const matches = TIME.exec(str);
         if (!matches)
           return false;
-        const hr = +matches[1];
+        const hr2 = +matches[1];
         const min = +matches[2];
         const sec = +matches[3];
         const tz = matches[4];
@@ -41501,10 +41501,10 @@ var require_formats = __commonJS({
         const tzM = +(matches[7] || 0);
         if (tzH > 23 || tzM > 59 || strictTimeZone && !tz)
           return false;
-        if (hr <= 23 && min <= 59 && sec < 60)
+        if (hr2 <= 23 && min <= 59 && sec < 60)
           return true;
         const utcMin = min - tzM * tzSign;
-        const utcHr = hr - tzH * tzSign - (utcMin < 0 ? 1 : 0);
+        const utcHr = hr2 - tzH * tzSign - (utcMin < 0 ? 1 : 0);
         return (utcHr === 23 || utcHr === -1) && (utcMin === 59 || utcMin === -1) && sec < 61;
       };
     }
@@ -41605,11 +41605,11 @@ var require_code3 = __commonJS({
     exports._CodeOrName = _CodeOrName;
     exports.IDENTIFIER = /^[a-z$_][a-z$_0-9]*$/i;
     var Name = class extends _CodeOrName {
-      constructor(s) {
+      constructor(s2) {
         super();
-        if (!exports.IDENTIFIER.test(s))
+        if (!exports.IDENTIFIER.test(s2))
           throw new Error("CodeGen: name must be a valid identifier");
-        this.str = s;
+        this.str = s2;
       }
       toString() {
         return this.str;
@@ -41638,7 +41638,7 @@ var require_code3 = __commonJS({
       }
       get str() {
         var _a;
-        return (_a = this._str) !== null && _a !== void 0 ? _a : this._str = this._items.reduce((s, c2) => `${s}${c2}`, "");
+        return (_a = this._str) !== null && _a !== void 0 ? _a : this._str = this._items.reduce((s2, c2) => `${s2}${c2}`, "");
       }
       get names() {
         var _a;
@@ -41653,10 +41653,10 @@ var require_code3 = __commonJS({
     exports.nil = new _Code("");
     function _4(strs, ...args) {
       const code = [strs[0]];
-      let i2 = 0;
-      while (i2 < args.length) {
-        addCodeArg(code, args[i2]);
-        code.push(strs[++i2]);
+      let i = 0;
+      while (i < args.length) {
+        addCodeArg(code, args[i]);
+        code.push(strs[++i]);
       }
       return new _Code(code);
     }
@@ -41664,11 +41664,11 @@ var require_code3 = __commonJS({
     var plus = new _Code("+");
     function str(strs, ...args) {
       const expr = [safeStringify(strs[0])];
-      let i2 = 0;
-      while (i2 < args.length) {
+      let i = 0;
+      while (i < args.length) {
         expr.push(plus);
-        addCodeArg(expr, args[i2]);
-        expr.push(plus, safeStringify(strs[++i2]));
+        addCodeArg(expr, args[i]);
+        expr.push(plus, safeStringify(strs[++i]));
       }
       optimize(expr);
       return new _Code(expr);
@@ -41684,17 +41684,17 @@ var require_code3 = __commonJS({
     }
     exports.addCodeArg = addCodeArg;
     function optimize(expr) {
-      let i2 = 1;
-      while (i2 < expr.length - 1) {
-        if (expr[i2] === plus) {
-          const res = mergeExprItems(expr[i2 - 1], expr[i2 + 1]);
+      let i = 1;
+      while (i < expr.length - 1) {
+        if (expr[i] === plus) {
+          const res = mergeExprItems(expr[i - 1], expr[i + 1]);
           if (res !== void 0) {
-            expr.splice(i2 - 1, 3, res);
+            expr.splice(i - 1, 3, res);
             continue;
           }
-          expr[i2++] = "+";
+          expr[i++] = "+";
         }
-        i2++;
+        i++;
       }
     }
     function mergeExprItems(a2, b2) {
@@ -41837,9 +41837,9 @@ var require_scope2 = __commonJS({
           vs = this._values[prefix] = /* @__PURE__ */ new Map();
         }
         vs.set(valueKey, name);
-        const s = this._scope[prefix] || (this._scope[prefix] = []);
-        const itemIndex = s.length;
-        s[itemIndex] = value.ref;
+        const s2 = this._scope[prefix] || (this._scope[prefix] = []);
+        const itemIndex = s2.length;
+        s2[itemIndex] = value.ref;
         name.setValue(value, { property: prefix, itemIndex });
         return name;
       }
@@ -42070,36 +42070,36 @@ var require_codegen2 = __commonJS({
         this.nodes = nodes;
       }
       render(opts) {
-        return this.nodes.reduce((code, n2) => code + n2.render(opts), "");
+        return this.nodes.reduce((code, n) => code + n.render(opts), "");
       }
       optimizeNodes() {
         const { nodes } = this;
-        let i2 = nodes.length;
-        while (i2--) {
-          const n2 = nodes[i2].optimizeNodes();
-          if (Array.isArray(n2))
-            nodes.splice(i2, 1, ...n2);
-          else if (n2)
-            nodes[i2] = n2;
+        let i = nodes.length;
+        while (i--) {
+          const n = nodes[i].optimizeNodes();
+          if (Array.isArray(n))
+            nodes.splice(i, 1, ...n);
+          else if (n)
+            nodes[i] = n;
           else
-            nodes.splice(i2, 1);
+            nodes.splice(i, 1);
         }
         return nodes.length > 0 ? this : void 0;
       }
       optimizeNames(names, constants) {
         const { nodes } = this;
-        let i2 = nodes.length;
-        while (i2--) {
-          const n2 = nodes[i2];
-          if (n2.optimizeNames(names, constants))
+        let i = nodes.length;
+        while (i--) {
+          const n = nodes[i];
+          if (n.optimizeNames(names, constants))
             continue;
-          subtractNames(names, n2.names);
-          nodes.splice(i2, 1);
+          subtractNames(names, n.names);
+          nodes.splice(i, 1);
         }
         return nodes.length > 0 ? this : void 0;
       }
       get names() {
-        return this.nodes.reduce((names, n2) => addNames(names, n2.names), {});
+        return this.nodes.reduce((names, n) => addNames(names, n.names), {});
       }
     };
     var BlockNode = class extends ParentNode {
@@ -42130,8 +42130,8 @@ var require_codegen2 = __commonJS({
           return this.nodes;
         let e2 = this.else;
         if (e2) {
-          const ns2 = e2.optimizeNodes();
-          e2 = this.else = Array.isArray(ns2) ? new Else(ns2) : ns2;
+          const ns = e2.optimizeNodes();
+          e2 = this.else = Array.isArray(ns) ? new Else(ns) : ns;
         }
         if (e2) {
           if (cond === false)
@@ -42421,8 +42421,8 @@ var require_codegen2 = __commonJS({
         const name = this._scope.toName(nameOrPrefix);
         if (this.opts.es5) {
           const arr = iterable instanceof code_1.Name ? iterable : this.var("_arr", iterable);
-          return this.forRange("_i", 0, (0, code_1._)`${arr}.length`, (i2) => {
-            this.var(name, (0, code_1._)`${arr}[${i2}]`);
+          return this.forRange("_i", 0, (0, code_1._)`${arr}.length`, (i) => {
+            this.var(name, (0, code_1._)`${arr}[${i}]`);
             forBody(name);
           });
         }
@@ -42510,8 +42510,8 @@ var require_codegen2 = __commonJS({
       endFunc() {
         return this._endBlockNode(Func);
       }
-      optimize(n2 = 1) {
-        while (n2-- > 0) {
+      optimize(n = 1) {
+        while (n-- > 0) {
           this._root.optimizeNodes();
           this._root.optimizeNames(this._root.names, this._constants);
         }
@@ -42525,37 +42525,37 @@ var require_codegen2 = __commonJS({
         this._nodes.push(node);
       }
       _endBlockNode(N1, N2) {
-        const n2 = this._currNode;
-        if (n2 instanceof N1 || N2 && n2 instanceof N2) {
+        const n = this._currNode;
+        if (n instanceof N1 || N2 && n instanceof N2) {
           this._nodes.pop();
           return this;
         }
         throw new Error(`CodeGen: not in block "${N2 ? `${N1.kind}/${N2.kind}` : N1.kind}"`);
       }
       _elseNode(node) {
-        const n2 = this._currNode;
-        if (!(n2 instanceof If)) {
+        const n = this._currNode;
+        if (!(n instanceof If)) {
           throw new Error('CodeGen: "else" without "if"');
         }
-        this._currNode = n2.else = node;
+        this._currNode = n.else = node;
         return this;
       }
       get _root() {
         return this._nodes[0];
       }
       get _currNode() {
-        const ns2 = this._nodes;
-        return ns2[ns2.length - 1];
+        const ns = this._nodes;
+        return ns[ns.length - 1];
       }
       set _currNode(node) {
-        const ns2 = this._nodes;
-        ns2[ns2.length - 1] = node;
+        const ns = this._nodes;
+        ns[ns.length - 1] = node;
       }
     };
     exports.CodeGen = CodeGen;
     function addNames(names, from) {
-      for (const n2 in from)
-        names[n2] = (names[n2] || 0) + (from[n2] || 0);
+      for (const n in from)
+        names[n] = (names[n] || 0) + (from[n] || 0);
       return names;
     }
     function addExprNames(names, from) {
@@ -42575,11 +42575,11 @@ var require_codegen2 = __commonJS({
           items.push(c2);
         return items;
       }, []));
-      function replaceName(n2) {
-        const c2 = constants[n2.str];
-        if (c2 === void 0 || names[n2.str] !== 1)
-          return n2;
-        delete names[n2.str];
+      function replaceName(n) {
+        const c2 = constants[n.str];
+        if (c2 === void 0 || names[n.str] !== 1)
+          return n;
+        delete names[n.str];
         return c2;
       }
       function canOptimize(e2) {
@@ -42587,8 +42587,8 @@ var require_codegen2 = __commonJS({
       }
     }
     function subtractNames(names, from) {
-      for (const n2 in from)
-        names[n2] = (names[n2] || 0) - (from[n2] || 0);
+      for (const n in from)
+        names[n] = (names[n] || 0) - (from[n] || 0);
     }
     function not(x2) {
       return typeof x2 == "boolean" || typeof x2 == "number" || x2 === null ? !x2 : (0, code_1._)`!${par(x2)}`;
@@ -42600,12 +42600,12 @@ var require_codegen2 = __commonJS({
     }
     exports.and = and;
     var orCode = mappend(exports.operators.OR);
-    function or(...args) {
+    function or2(...args) {
       return args.reduce(orCode);
     }
-    exports.or = or;
+    exports.or = or2;
     function mappend(op) {
-      return (x2, y2) => x2 === code_1.nil ? y2 : y2 === code_1.nil ? x2 : (0, code_1._)`${par(x2)} ${op} ${par(y2)}`;
+      return (x2, y) => x2 === code_1.nil ? y : y === code_1.nil ? x2 : (0, code_1._)`${par(x2)} ${op} ${par(y)}`;
     }
     function par(x2) {
       return x2 instanceof code_1.Name ? x2 : (0, code_1._)`(${x2})`;
@@ -42734,17 +42734,17 @@ var require_util8 = __commonJS({
         resultToName: (gen, items) => gen.var("items", items)
       })
     };
-    function evaluatedPropsToName(gen, ps2) {
-      if (ps2 === true)
+    function evaluatedPropsToName(gen, ps) {
+      if (ps === true)
         return gen.var("props", true);
       const props = gen.var("props", (0, codegen_1._)`{}`);
-      if (ps2 !== void 0)
-        setEvaluated(gen, props, ps2);
+      if (ps !== void 0)
+        setEvaluated(gen, props, ps);
       return props;
     }
     exports.evaluatedPropsToName = evaluatedPropsToName;
-    function setEvaluated(gen, props, ps2) {
-      Object.keys(ps2).forEach((p2) => gen.assign((0, codegen_1._)`${props}${(0, codegen_1.getProperty)(p2)}`, true));
+    function setEvaluated(gen, props, ps) {
+      Object.keys(ps).forEach((p2) => gen.assign((0, codegen_1._)`${props}${(0, codegen_1.getProperty)(p2)}`, true));
     }
     exports.setEvaluated = setEvaluated;
     var snippets = {};
@@ -42866,8 +42866,8 @@ var require_errors3 = __commonJS({
       if (errsCount === void 0)
         throw new Error("ajv implementation error");
       const err = gen.name("err");
-      gen.forRange("i", errsCount, names_1.default.errors, (i2) => {
-        gen.const(err, (0, codegen_1._)`${names_1.default.vErrors}[${i2}]`);
+      gen.forRange("i", errsCount, names_1.default.errors, (i) => {
+        gen.const(err, (0, codegen_1._)`${names_1.default.vErrors}[${i}]`);
         gen.if((0, codegen_1._)`${err}.instancePath === undefined`, () => gen.assign((0, codegen_1._)`${err}.instancePath`, (0, codegen_1.strConcat)(names_1.default.instancePath, it2.errorPath)));
         gen.assign((0, codegen_1._)`${err}.schemaPath`, (0, codegen_1.str)`${it2.errSchemaPath}/${keyword}`);
         if (it2.opts.verbose) {
@@ -43080,8 +43080,8 @@ var require_dataType2 = __commonJS({
       return types;
     }
     exports.getSchemaTypes = getSchemaTypes;
-    function getJSONTypes(ts2) {
-      const types = Array.isArray(ts2) ? ts2 : ts2 ? [ts2] : [];
+    function getJSONTypes(ts) {
+      const types = Array.isArray(ts) ? ts : ts ? [ts] : [];
       if (types.every(rules_1.isJSONType))
         return types;
       throw new Error("type must be JSONType or JSONType[]: " + types.join(","));
@@ -43105,7 +43105,7 @@ var require_dataType2 = __commonJS({
     exports.coerceAndCheckDataType = coerceAndCheckDataType;
     var COERCIBLE = /* @__PURE__ */ new Set(["string", "number", "integer", "boolean", "null"]);
     function coerceToTypes(types, coerceTypes) {
-      return coerceTypes ? types.filter((t2) => COERCIBLE.has(t2) || coerceTypes === "array" && t2 === "array") : [];
+      return coerceTypes ? types.filter((t) => COERCIBLE.has(t) || coerceTypes === "array" && t === "array") : [];
     }
     function coerceData(it2, types, coerceTo) {
       const { gen, data, opts } = it2;
@@ -43115,9 +43115,9 @@ var require_dataType2 = __commonJS({
         gen.if((0, codegen_1._)`${dataType} == 'object' && Array.isArray(${data}) && ${data}.length == 1`, () => gen.assign(data, (0, codegen_1._)`${data}[0]`).assign(dataType, (0, codegen_1._)`typeof ${data}`).if(checkDataTypes(types, data, opts.strictNumbers), () => gen.assign(coerced, data)));
       }
       gen.if((0, codegen_1._)`${coerced} !== undefined`);
-      for (const t2 of coerceTo) {
-        if (COERCIBLE.has(t2) || t2 === "array" && opts.coerceTypes === "array") {
-          coerceSpecificType(t2);
+      for (const t of coerceTo) {
+        if (COERCIBLE.has(t) || t === "array" && opts.coerceTypes === "array") {
+          coerceSpecificType(t);
         }
       }
       gen.else();
@@ -43127,8 +43127,8 @@ var require_dataType2 = __commonJS({
         gen.assign(data, coerced);
         assignParentData(it2, coerced);
       });
-      function coerceSpecificType(t2) {
-        switch (t2) {
+      function coerceSpecificType(t) {
+        switch (t) {
           case "string":
             gen.elseIf((0, codegen_1._)`${dataType} == "number" || ${dataType} == "boolean"`).assign(coerced, (0, codegen_1._)`"" + ${data}`).elseIf((0, codegen_1._)`${data} === null`).assign(coerced, (0, codegen_1._)`""`);
             return;
@@ -43200,8 +43200,8 @@ var require_dataType2 = __commonJS({
       }
       if (types.number)
         delete types.integer;
-      for (const t2 in types)
-        cond = (0, codegen_1.and)(cond, checkDataType(t2, data, strictNums, correct));
+      for (const t in types)
+        cond = (0, codegen_1.and)(cond, checkDataType(t, data, strictNums, correct));
       return cond;
     }
     exports.checkDataTypes = checkDataTypes;
@@ -43247,7 +43247,7 @@ var require_defaults2 = __commonJS({
           assignDefault(it2, key, properties[key].default);
         }
       } else if (ty === "array" && Array.isArray(items)) {
-        items.forEach((sch, i2) => assignDefault(it2, i2, sch.default));
+        items.forEach((sch, i) => assignDefault(it2, i, sch.default));
       }
     }
     exports.assignDefaults = assignDefaults;
@@ -43401,10 +43401,10 @@ var require_code4 = __commonJS({
       return valid;
       function validateItems(notValid) {
         const len = gen.const("len", (0, codegen_1._)`${data}.length`);
-        gen.forRange("i", 0, len, (i2) => {
+        gen.forRange("i", 0, len, (i) => {
           cxt.subschema({
             keyword,
-            dataProp: i2,
+            dataProp: i,
             dataPropType: util_1.Type.Num
           }, valid);
           gen.if((0, codegen_1.not)(valid), notValid);
@@ -43423,10 +43423,10 @@ var require_code4 = __commonJS({
         return;
       const valid = gen.let("valid", false);
       const schValid = gen.name("_valid");
-      gen.block(() => schema.forEach((_sch, i2) => {
+      gen.block(() => schema.forEach((_sch, i) => {
         const schCxt = cxt.subschema({
           keyword,
-          schemaProp: i2,
+          schemaProp: i,
           compositeRule: true
         }, schValid);
         gen.assign(valid, (0, codegen_1._)`${valid} || ${schValid}`);
@@ -44036,25 +44036,25 @@ var require_validate2 = __commonJS({
         it2.dataTypes = types;
         return;
       }
-      types.forEach((t2) => {
-        if (!includesType(it2.dataTypes, t2)) {
-          strictTypesError(it2, `type "${t2}" not allowed by context "${it2.dataTypes.join(",")}"`);
+      types.forEach((t) => {
+        if (!includesType(it2.dataTypes, t)) {
+          strictTypesError(it2, `type "${t}" not allowed by context "${it2.dataTypes.join(",")}"`);
         }
       });
       narrowSchemaTypes(it2, types);
     }
-    function checkMultipleTypes(it2, ts2) {
-      if (ts2.length > 1 && !(ts2.length === 2 && ts2.includes("null"))) {
+    function checkMultipleTypes(it2, ts) {
+      if (ts.length > 1 && !(ts.length === 2 && ts.includes("null"))) {
         strictTypesError(it2, "use allowUnionTypes to allow union type keyword");
       }
     }
-    function checkKeywordTypes(it2, ts2) {
+    function checkKeywordTypes(it2, ts) {
       const rules9 = it2.self.RULES.all;
       for (const keyword in rules9) {
         const rule = rules9[keyword];
         if (typeof rule == "object" && (0, applicability_1.shouldUseRule)(it2.schema, rule)) {
           const { type } = rule.definition;
-          if (type.length && !type.some((t2) => hasApplicableType(ts2, t2))) {
+          if (type.length && !type.some((t) => hasApplicableType(ts, t))) {
             strictTypesError(it2, `missing type "${type.join(",")}" for keyword "${keyword}"`);
           }
         }
@@ -44063,18 +44063,18 @@ var require_validate2 = __commonJS({
     function hasApplicableType(schTs, kwdT) {
       return schTs.includes(kwdT) || kwdT === "number" && schTs.includes("integer");
     }
-    function includesType(ts2, t2) {
-      return ts2.includes(t2) || t2 === "integer" && ts2.includes("number");
+    function includesType(ts, t) {
+      return ts.includes(t) || t === "integer" && ts.includes("number");
     }
     function narrowSchemaTypes(it2, withTypes) {
-      const ts2 = [];
-      for (const t2 of it2.dataTypes) {
-        if (includesType(withTypes, t2))
-          ts2.push(t2);
-        else if (withTypes.includes("integer") && t2 === "number")
-          ts2.push("integer");
+      const ts = [];
+      for (const t of it2.dataTypes) {
+        if (includesType(withTypes, t))
+          ts.push(t);
+        else if (withTypes.includes("integer") && t === "number")
+          ts.push("integer");
       }
-      it2.dataTypes = ts2;
+      it2.dataTypes = ts;
     }
     function strictTypesError(it2, msg) {
       const schemaPath = it2.schemaEnv.baseId + it2.errSchemaPath;
@@ -44697,23 +44697,23 @@ var require_core5 = __commonJS({
     };
     var MAX_EXPRESSION = 200;
     function requiredOptions(o2) {
-      var _a, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l, _m, _o2, _p, _q, _r, _s, _t2, _u, _v, _w, _x, _y, _z, _0;
-      const s = o2.strict;
+      var _a, _b, _c, _d, _e2, _f, _g, _h, _j, _k, _l, _m, _o2, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0;
+      const s2 = o2.strict;
       const _optz = (_a = o2.code) === null || _a === void 0 ? void 0 : _a.optimize;
       const optimize = _optz === true || _optz === void 0 ? 1 : _optz || 0;
       const regExp = (_c = (_b = o2.code) === null || _b === void 0 ? void 0 : _b.regExp) !== null && _c !== void 0 ? _c : defaultRegExp;
       const uriResolver = (_d = o2.uriResolver) !== null && _d !== void 0 ? _d : uri_1.default;
       return {
-        strictSchema: (_f = (_e2 = o2.strictSchema) !== null && _e2 !== void 0 ? _e2 : s) !== null && _f !== void 0 ? _f : true,
-        strictNumbers: (_h = (_g = o2.strictNumbers) !== null && _g !== void 0 ? _g : s) !== null && _h !== void 0 ? _h : true,
-        strictTypes: (_k = (_j = o2.strictTypes) !== null && _j !== void 0 ? _j : s) !== null && _k !== void 0 ? _k : "log",
-        strictTuples: (_m = (_l = o2.strictTuples) !== null && _l !== void 0 ? _l : s) !== null && _m !== void 0 ? _m : "log",
-        strictRequired: (_p = (_o2 = o2.strictRequired) !== null && _o2 !== void 0 ? _o2 : s) !== null && _p !== void 0 ? _p : false,
+        strictSchema: (_f = (_e2 = o2.strictSchema) !== null && _e2 !== void 0 ? _e2 : s2) !== null && _f !== void 0 ? _f : true,
+        strictNumbers: (_h = (_g = o2.strictNumbers) !== null && _g !== void 0 ? _g : s2) !== null && _h !== void 0 ? _h : true,
+        strictTypes: (_k = (_j = o2.strictTypes) !== null && _j !== void 0 ? _j : s2) !== null && _k !== void 0 ? _k : "log",
+        strictTuples: (_m = (_l = o2.strictTuples) !== null && _l !== void 0 ? _l : s2) !== null && _m !== void 0 ? _m : "log",
+        strictRequired: (_p = (_o2 = o2.strictRequired) !== null && _o2 !== void 0 ? _o2 : s2) !== null && _p !== void 0 ? _p : false,
         code: o2.code ? { ...o2.code, optimize, regExp } : { optimize, regExp },
         loopRequired: (_q = o2.loopRequired) !== null && _q !== void 0 ? _q : MAX_EXPRESSION,
         loopEnum: (_r = o2.loopEnum) !== null && _r !== void 0 ? _r : MAX_EXPRESSION,
         meta: (_s = o2.meta) !== null && _s !== void 0 ? _s : true,
-        messages: (_t2 = o2.messages) !== null && _t2 !== void 0 ? _t2 : true,
+        messages: (_t = o2.messages) !== null && _t !== void 0 ? _t : true,
         inlineRefs: (_u = o2.inlineRefs) !== null && _u !== void 0 ? _u : true,
         schemaId: (_v = o2.schemaId) !== null && _v !== void 0 ? _v : "$id",
         addUsedSchema: (_w = o2.addUsedSchema) !== null && _w !== void 0 ? _w : true,
@@ -44987,7 +44987,7 @@ var require_core5 = __commonJS({
           type: (0, dataType_1.getJSONTypes)(def.type),
           schemaType: (0, dataType_1.getJSONTypes)(def.schemaType)
         };
-        (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k2) => addRule.call(this, k2, definition) : (k2) => definition.type.forEach((t2) => addRule.call(this, k2, definition, t2)));
+        (0, util_1.eachItem)(keyword, definition.type.length === 0 ? (k2) => addRule.call(this, k2, definition) : (k2) => definition.type.forEach((t) => addRule.call(this, k2, definition, t)));
         return this;
       }
       getKeyword(keyword) {
@@ -45000,9 +45000,9 @@ var require_core5 = __commonJS({
         delete RULES.keywords[keyword];
         delete RULES.all[keyword];
         for (const group of RULES.rules) {
-          const i2 = group.rules.findIndex((rule) => rule.keyword === keyword);
-          if (i2 >= 0)
-            group.rules.splice(i2, 1);
+          const i = group.rules.findIndex((rule) => rule.keyword === keyword);
+          if (i >= 0)
+            group.rules.splice(i, 1);
         }
         return this;
       }
@@ -45105,10 +45105,10 @@ var require_core5 = __commonJS({
     Ajv.ValidationError = validation_error_1.default;
     Ajv.MissingRefError = ref_error_1.default;
     exports.default = Ajv;
-    function checkOptions(checkOpts, options2, msg, log = "error") {
+    function checkOptions(checkOpts, options, msg, log = "error") {
       for (const key in checkOpts) {
         const opt = key;
-        if (opt in options2)
+        if (opt in options)
           this.logger[log](`${msg}: option ${key}. ${checkOpts[opt]}`);
       }
     }
@@ -45186,7 +45186,7 @@ var require_core5 = __commonJS({
       if (dataType && post)
         throw new Error('keyword with "post" flag cannot have "type"');
       const { RULES } = this;
-      let ruleGroup = post ? RULES.post : RULES.rules.find(({ type: t2 }) => t2 === dataType);
+      let ruleGroup = post ? RULES.post : RULES.rules.find(({ type: t }) => t === dataType);
       if (!ruleGroup) {
         ruleGroup = { type: dataType, rules: [] };
         RULES.rules.push(ruleGroup);
@@ -45210,9 +45210,9 @@ var require_core5 = __commonJS({
       (_a = definition.implements) === null || _a === void 0 ? void 0 : _a.forEach((kwd) => this.addKeyword(kwd));
     }
     function addBeforeRule(ruleGroup, rule, before) {
-      const i2 = ruleGroup.rules.findIndex((_rule) => _rule.keyword === before);
-      if (i2 >= 0) {
-        ruleGroup.rules.splice(i2, 0, rule);
+      const i = ruleGroup.rules.findIndex((_rule) => _rule.keyword === before);
+      if (i >= 0) {
+        ruleGroup.rules.splice(i, 0, rule);
       } else {
         ruleGroup.rules.push(rule);
         this.logger.warn(`rule ${before} is not defined`);
@@ -45776,8 +45776,8 @@ var require_uniqueItems2 = __commonJS({
     var util_1 = require_util8();
     var equal_1 = require_equal2();
     var error3 = {
-      message: ({ params: { i: i2, j: j2 } }) => (0, codegen_1.str)`must NOT have duplicate items (items ## ${j2} and ${i2} are identical)`,
-      params: ({ params: { i: i2, j: j2 } }) => (0, codegen_1._)`{i: ${i2}, j: ${j2}}`
+      message: ({ params: { i, j: j2 } }) => (0, codegen_1.str)`must NOT have duplicate items (items ## ${j2} and ${i} are identical)`,
+      params: ({ params: { i, j: j2 } }) => (0, codegen_1._)`{i: ${i}, j: ${j2}}`
     };
     var def = {
       keyword: "uniqueItems",
@@ -45794,21 +45794,21 @@ var require_uniqueItems2 = __commonJS({
         cxt.block$data(valid, validateUniqueItems, (0, codegen_1._)`${schemaCode} === false`);
         cxt.ok(valid);
         function validateUniqueItems() {
-          const i2 = gen.let("i", (0, codegen_1._)`${data}.length`);
+          const i = gen.let("i", (0, codegen_1._)`${data}.length`);
           const j2 = gen.let("j");
-          cxt.setParams({ i: i2, j: j2 });
+          cxt.setParams({ i, j: j2 });
           gen.assign(valid, true);
-          gen.if((0, codegen_1._)`${i2} > 1`, () => (canOptimize() ? loopN : loopN2)(i2, j2));
+          gen.if((0, codegen_1._)`${i} > 1`, () => (canOptimize() ? loopN : loopN2)(i, j2));
         }
         function canOptimize() {
-          return itemTypes.length > 0 && !itemTypes.some((t2) => t2 === "object" || t2 === "array");
+          return itemTypes.length > 0 && !itemTypes.some((t) => t === "object" || t === "array");
         }
-        function loopN(i2, j2) {
+        function loopN(i, j2) {
           const item = gen.name("item");
           const wrongType = (0, dataType_1.checkDataTypes)(itemTypes, item, it2.opts.strictNumbers, dataType_1.DataType.Wrong);
           const indices = gen.const("indices", (0, codegen_1._)`{}`);
-          gen.for((0, codegen_1._)`;${i2}--;`, () => {
-            gen.let(item, (0, codegen_1._)`${data}[${i2}]`);
+          gen.for((0, codegen_1._)`;${i}--;`, () => {
+            gen.let(item, (0, codegen_1._)`${data}[${i}]`);
             gen.if(wrongType, (0, codegen_1._)`continue`);
             if (itemTypes.length > 1)
               gen.if((0, codegen_1._)`typeof ${item} == "string"`, (0, codegen_1._)`${item} += "_"`);
@@ -45816,13 +45816,13 @@ var require_uniqueItems2 = __commonJS({
               gen.assign(j2, (0, codegen_1._)`${indices}[${item}]`);
               cxt.error();
               gen.assign(valid, false).break();
-            }).code((0, codegen_1._)`${indices}[${item}] = ${i2}`);
+            }).code((0, codegen_1._)`${indices}[${item}] = ${i}`);
           });
         }
-        function loopN2(i2, j2) {
+        function loopN2(i, j2) {
           const eql = (0, util_1.useFunc)(gen, equal_1.default);
           const outer = gen.name("outer");
-          gen.label(outer).for((0, codegen_1._)`;${i2}--;`, () => gen.for((0, codegen_1._)`${j2} = ${i2}; ${j2}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i2}], ${data}[${j2}])`, () => {
+          gen.label(outer).for((0, codegen_1._)`;${i}--;`, () => gen.for((0, codegen_1._)`${j2} = ${i}; ${j2}--;`, () => gen.if((0, codegen_1._)`${eql}(${data}[${i}], ${data}[${j2}])`, () => {
             cxt.error();
             gen.assign(valid, false).break(outer);
           })));
@@ -45894,16 +45894,16 @@ var require_enum2 = __commonJS({
           if (!Array.isArray(schema))
             throw new Error("ajv implementation error");
           const vSchema = gen.const("vSchema", schemaCode);
-          valid = (0, codegen_1.or)(...schema.map((_x, i2) => equalCode(vSchema, i2)));
+          valid = (0, codegen_1.or)(...schema.map((_x, i) => equalCode(vSchema, i)));
         }
         cxt.pass(valid);
         function loopEnum() {
           gen.assign(valid, false);
           gen.forOf("v", schemaCode, (v2) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v2})`, () => gen.assign(valid, true).break()));
         }
-        function equalCode(vSchema, i2) {
-          const sch = schema[i2];
-          return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data}, ${vSchema}[${i2}])` : (0, codegen_1._)`${data} === ${sch}`;
+        function equalCode(vSchema, i) {
+          const sch = schema[i];
+          return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data}, ${vSchema}[${i}])` : (0, codegen_1._)`${data} === ${sch}`;
         }
       }
     };
@@ -45994,8 +45994,8 @@ var require_additionalItems2 = __commonJS({
         cxt.ok(valid);
       }
       function validateItems(valid) {
-        gen.forRange("i", items.length, len, (i2) => {
-          cxt.subschema({ keyword, dataProp: i2, dataPropType: util_1.Type.Num }, valid);
+        gen.forRange("i", items.length, len, (i) => {
+          cxt.subschema({ keyword, dataProp: i, dataPropType: util_1.Type.Num }, valid);
           if (!it2.allErrors)
             gen.if((0, codegen_1.not)(valid), () => gen.break());
         });
@@ -46038,22 +46038,22 @@ var require_items2 = __commonJS({
       }
       const valid = gen.name("valid");
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
-      schArr.forEach((sch, i2) => {
+      schArr.forEach((sch, i) => {
         if ((0, util_1.alwaysValidSchema)(it2, sch))
           return;
-        gen.if((0, codegen_1._)`${len} > ${i2}`, () => cxt.subschema({
+        gen.if((0, codegen_1._)`${len} > ${i}`, () => cxt.subschema({
           keyword,
-          schemaProp: i2,
-          dataProp: i2
+          schemaProp: i,
+          dataProp: i
         }, valid));
         cxt.ok(valid);
       });
       function checkStrictTuple(sch) {
         const { opts, errSchemaPath } = it2;
-        const l2 = schArr.length;
-        const fullTuple = l2 === sch.minItems && (l2 === sch.maxItems || sch[extraItems] === false);
+        const l = schArr.length;
+        const fullTuple = l === sch.minItems && (l === sch.maxItems || sch[extraItems] === false);
         if (opts.strictTuples && !fullTuple) {
-          const msg = `"${keyword}" is ${l2}-tuple, but minItems or maxItems/${extraItems} are not specified or different at path "${errSchemaPath}"`;
+          const msg = `"${keyword}" is ${l}-tuple, but minItems or maxItems/${extraItems} are not specified or different at path "${errSchemaPath}"`;
           (0, util_1.checkStrictMode)(it2, msg, opts.strictTuples);
         }
       }
@@ -46181,10 +46181,10 @@ var require_contains2 = __commonJS({
           validateItems(schValid, () => gen.if(schValid, () => checkLimits(count)));
         }
         function validateItems(_valid, block) {
-          gen.forRange("i", 0, len, (i2) => {
+          gen.forRange("i", 0, len, (i) => {
             cxt.subschema({
               keyword: "contains",
-              dataProp: i2,
+              dataProp: i,
               dataPropType: util_1.Type.Num,
               compositeRule: true
             }, _valid);
@@ -46663,23 +46663,23 @@ var require_oneOf2 = __commonJS({
         gen.block(validateOneOf);
         cxt.result(valid, () => cxt.reset(), () => cxt.error(true));
         function validateOneOf() {
-          schArr.forEach((sch, i2) => {
+          schArr.forEach((sch, i) => {
             let schCxt;
             if ((0, util_1.alwaysValidSchema)(it2, sch)) {
               gen.var(schValid, true);
             } else {
               schCxt = cxt.subschema({
                 keyword: "oneOf",
-                schemaProp: i2,
+                schemaProp: i,
                 compositeRule: true
               }, schValid);
             }
-            if (i2 > 0) {
-              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing, (0, codegen_1._)`[${passing}, ${i2}]`).else();
+            if (i > 0) {
+              gen.if((0, codegen_1._)`${schValid} && ${valid}`).assign(valid, false).assign(passing, (0, codegen_1._)`[${passing}, ${i}]`).else();
             }
             gen.if(schValid, () => {
               gen.assign(valid, true);
-              gen.assign(passing, i2);
+              gen.assign(passing, i);
               if (schCxt)
                 cxt.mergeEvaluated(schCxt, codegen_1.Name);
             });
@@ -46705,10 +46705,10 @@ var require_allOf2 = __commonJS({
         if (!Array.isArray(schema))
           throw new Error("ajv implementation error");
         const valid = gen.name("valid");
-        schema.forEach((sch, i2) => {
+        schema.forEach((sch, i) => {
           if ((0, util_1.alwaysValidSchema)(it2, sch))
             return;
-          const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i2 }, valid, true);
+          const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i }, valid, true);
           cxt.ok(valid);
           cxt.mergeEvaluated(schCxt);
         });
@@ -47090,15 +47090,15 @@ var require_discriminator2 = __commonJS({
           const discriminatorMapping = {};
           const topRequired = hasRequired(parentSchema);
           let tagRequired = true;
-          for (let i2 = 0; i2 < parentSchemaVariants.length; i2++) {
-            let sch = parentSchemaVariants[i2];
+          for (let i = 0; i < parentSchemaVariants.length; i++) {
+            let sch = parentSchemaVariants[i];
             const schRef = sch === null || sch === void 0 ? void 0 : sch.$ref;
             if (schRef && schema.mapping) {
               const { mapping } = schema;
               const matchedKeys = Object.keys(mapping).filter((key) => mapping[key] === sch.$ref);
               if (matchedKeys.length) {
                 for (const key of matchedKeys) {
-                  addMapping(key, i2);
+                  addMapping(key, i);
                 }
                 continue;
               }
@@ -47118,7 +47118,7 @@ var require_discriminator2 = __commonJS({
               throw new Error(`discriminator: ${keyword} subschemas (or referenced schemas) must have "properties/${tagName}" or match mapping`);
             }
             tagRequired = tagRequired && (topRequired || hasRequired(sch));
-            addMappings(propSch, i2);
+            addMappings(propSch, i);
           }
           if (!tagRequired)
             throw new Error(`discriminator: "${tagName}" must be required`);
@@ -47137,22 +47137,22 @@ var require_discriminator2 = __commonJS({
             }
             return false;
           }
-          function addMappings(sch, i2) {
+          function addMappings(sch, i) {
             if (sch.const) {
-              addMapping(sch.const, i2);
+              addMapping(sch.const, i);
             } else if (sch.enum) {
               for (const tagValue of sch.enum) {
-                addMapping(tagValue, i2);
+                addMapping(tagValue, i);
               }
             } else {
               throw new Error(`discriminator: "properties/${tagName}" must have "const" or "enum"`);
             }
           }
-          function addMapping(tagValue, i2) {
+          function addMapping(tagValue, i) {
             if (typeof tagValue != "string" || tagValue in discriminatorMapping) {
               throw new Error(`discriminator: "${tagName}" values must be unique strings`);
             }
-            discriminatorMapping[tagValue] = i2;
+            discriminatorMapping[tagValue] = i;
           }
         }
       }
@@ -47489,12 +47489,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f2;
     };
-    function addFormats2(ajv2, list, fs4, exportName) {
+    function addFormats2(ajv2, list, fs3, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv2.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f2 of list)
-        ajv2.addFormat(f2, fs4[f2]);
+        ajv2.addFormat(f2, fs3[f2]);
     }
     module2.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -47515,89 +47515,151 @@ var init_rules = __esm({
   }
 });
 
-// node_modules/js-levenshtein/index.js
-var require_js_levenshtein = __commonJS({
-  "node_modules/js-levenshtein/index.js"(exports, module2) {
+// node_modules/fastest-levenshtein/mod.js
+var require_mod = __commonJS({
+  "node_modules/fastest-levenshtein/mod.js"(exports) {
     "use strict";
-    module2.exports = /* @__PURE__ */ (function() {
-      function _min(d0, d1, d2, bx, ay) {
-        return d0 < d1 || d2 < d1 ? d0 > d2 ? d2 + 1 : d0 + 1 : bx === ay ? d1 : d1 + 1;
+    exports.__esModule = true;
+    exports.distance = exports.closest = void 0;
+    var peq = new Uint32Array(65536);
+    var myers_32 = function(a2, b2) {
+      var n = a2.length;
+      var m = b2.length;
+      var lst = 1 << n - 1;
+      var pv = -1;
+      var mv = 0;
+      var sc = n;
+      var i = n;
+      while (i--) {
+        peq[a2.charCodeAt(i)] |= 1 << i;
       }
-      return function(a2, b2) {
-        if (a2 === b2) {
-          return 0;
+      for (i = 0; i < m; i++) {
+        var eq = peq[b2.charCodeAt(i)];
+        var xv = eq | mv;
+        eq |= (eq & pv) + pv ^ pv;
+        mv |= ~(eq | pv);
+        pv &= eq;
+        if (mv & lst) {
+          sc++;
         }
-        if (a2.length > b2.length) {
-          var tmp = a2;
-          a2 = b2;
-          b2 = tmp;
+        if (pv & lst) {
+          sc--;
         }
-        var la = a2.length;
-        var lb = b2.length;
-        while (la > 0 && a2.charCodeAt(la - 1) === b2.charCodeAt(lb - 1)) {
-          la--;
-          lb--;
+        mv = mv << 1 | 1;
+        pv = pv << 1 | ~(xv | mv);
+        mv &= xv;
+      }
+      i = n;
+      while (i--) {
+        peq[a2.charCodeAt(i)] = 0;
+      }
+      return sc;
+    };
+    var myers_x = function(b2, a2) {
+      var n = a2.length;
+      var m = b2.length;
+      var mhc = [];
+      var phc = [];
+      var hsize = Math.ceil(n / 32);
+      var vsize = Math.ceil(m / 32);
+      for (var i = 0; i < hsize; i++) {
+        phc[i] = -1;
+        mhc[i] = 0;
+      }
+      var j2 = 0;
+      for (; j2 < vsize - 1; j2++) {
+        var mv_1 = 0;
+        var pv_1 = -1;
+        var start_1 = j2 * 32;
+        var vlen_1 = Math.min(32, m) + start_1;
+        for (var k2 = start_1; k2 < vlen_1; k2++) {
+          peq[b2.charCodeAt(k2)] |= 1 << k2;
         }
-        var offset = 0;
-        while (offset < la && a2.charCodeAt(offset) === b2.charCodeAt(offset)) {
-          offset++;
-        }
-        la -= offset;
-        lb -= offset;
-        if (la === 0 || lb < 3) {
-          return lb;
-        }
-        var x2 = 0;
-        var y2;
-        var d0;
-        var d1;
-        var d2;
-        var d3;
-        var dd;
-        var dy;
-        var ay;
-        var bx0;
-        var bx1;
-        var bx2;
-        var bx3;
-        var vector = [];
-        for (y2 = 0; y2 < la; y2++) {
-          vector.push(y2 + 1);
-          vector.push(a2.charCodeAt(offset + y2));
-        }
-        var len = vector.length - 1;
-        for (; x2 < lb - 3; ) {
-          bx0 = b2.charCodeAt(offset + (d0 = x2));
-          bx1 = b2.charCodeAt(offset + (d1 = x2 + 1));
-          bx2 = b2.charCodeAt(offset + (d2 = x2 + 2));
-          bx3 = b2.charCodeAt(offset + (d3 = x2 + 3));
-          dd = x2 += 4;
-          for (y2 = 0; y2 < len; y2 += 2) {
-            dy = vector[y2];
-            ay = vector[y2 + 1];
-            d0 = _min(dy, d0, d1, bx0, ay);
-            d1 = _min(d0, d1, d2, bx1, ay);
-            d2 = _min(d1, d2, d3, bx2, ay);
-            dd = _min(d2, d3, dd, bx3, ay);
-            vector[y2] = dd;
-            d3 = d2;
-            d2 = d1;
-            d1 = d0;
-            d0 = dy;
+        for (var i = 0; i < n; i++) {
+          var eq = peq[a2.charCodeAt(i)];
+          var pb = phc[i / 32 | 0] >>> i & 1;
+          var mb = mhc[i / 32 | 0] >>> i & 1;
+          var xv = eq | mv_1;
+          var xh = ((eq | mb) & pv_1) + pv_1 ^ pv_1 | eq | mb;
+          var ph = mv_1 | ~(xh | pv_1);
+          var mh = pv_1 & xh;
+          if (ph >>> 31 ^ pb) {
+            phc[i / 32 | 0] ^= 1 << i;
           }
-        }
-        for (; x2 < lb; ) {
-          bx0 = b2.charCodeAt(offset + (d0 = x2));
-          dd = ++x2;
-          for (y2 = 0; y2 < len; y2 += 2) {
-            dy = vector[y2];
-            vector[y2] = dd = _min(dy, d0, dd, bx0, vector[y2 + 1]);
-            d0 = dy;
+          if (mh >>> 31 ^ mb) {
+            mhc[i / 32 | 0] ^= 1 << i;
           }
+          ph = ph << 1 | pb;
+          mh = mh << 1 | mb;
+          pv_1 = mh | ~(xv | ph);
+          mv_1 = ph & xv;
         }
-        return dd;
-      };
-    })();
+        for (var k2 = start_1; k2 < vlen_1; k2++) {
+          peq[b2.charCodeAt(k2)] = 0;
+        }
+      }
+      var mv = 0;
+      var pv = -1;
+      var start = j2 * 32;
+      var vlen = Math.min(32, m - start) + start;
+      for (var k2 = start; k2 < vlen; k2++) {
+        peq[b2.charCodeAt(k2)] |= 1 << k2;
+      }
+      var score = m;
+      for (var i = 0; i < n; i++) {
+        var eq = peq[a2.charCodeAt(i)];
+        var pb = phc[i / 32 | 0] >>> i & 1;
+        var mb = mhc[i / 32 | 0] >>> i & 1;
+        var xv = eq | mv;
+        var xh = ((eq | mb) & pv) + pv ^ pv | eq | mb;
+        var ph = mv | ~(xh | pv);
+        var mh = pv & xh;
+        score += ph >>> m - 1 & 1;
+        score -= mh >>> m - 1 & 1;
+        if (ph >>> 31 ^ pb) {
+          phc[i / 32 | 0] ^= 1 << i;
+        }
+        if (mh >>> 31 ^ mb) {
+          mhc[i / 32 | 0] ^= 1 << i;
+        }
+        ph = ph << 1 | pb;
+        mh = mh << 1 | mb;
+        pv = mh | ~(xv | ph);
+        mv = ph & xv;
+      }
+      for (var k2 = start; k2 < vlen; k2++) {
+        peq[b2.charCodeAt(k2)] = 0;
+      }
+      return score;
+    };
+    var distance2 = function(a2, b2) {
+      if (a2.length < b2.length) {
+        var tmp = b2;
+        b2 = a2;
+        a2 = tmp;
+      }
+      if (b2.length === 0) {
+        return a2.length;
+      }
+      if (a2.length <= 32) {
+        return myers_32(a2, b2);
+      }
+      return myers_x(a2, b2);
+    };
+    exports.distance = distance2;
+    var closest = function(str, arr) {
+      var min_distance = Infinity;
+      var min_index = 0;
+      for (var i = 0; i < arr.length; i++) {
+        var dist = distance2(str, arr[i]);
+        if (dist < min_distance) {
+          min_distance = dist;
+          min_index = i;
+        }
+      }
+      return arr[min_index];
+    };
+    exports.closest = closest;
   }
 });
 
@@ -47759,8 +47821,8 @@ var require_exception = __commonJS({
       }
       YAMLException3.isInstance = function(instance) {
         if (instance != null && instance.getClassIdentifier && typeof instance.getClassIdentifier == "function") {
-          for (var _i = 0, _a = instance.getClassIdentifier(); _i < _a.length; _i++) {
-            var currentIdentifier = _a[_i];
+          for (var _i2 = 0, _a = instance.getClassIdentifier(); _i2 < _a.length; _i2++) {
+            var currentIdentifier = _a[_i2];
             if (currentIdentifier == YAMLException3.CLASS_IDENTIFIER)
               return true;
           }
@@ -47894,26 +47956,26 @@ var require_type = __commonJS({
       return result;
     }
     var Type = /* @__PURE__ */ (function() {
-      function Type2(tag, options2) {
-        options2 = options2 || {};
-        Object.keys(options2).forEach(function(name) {
+      function Type2(tag, options) {
+        options = options || {};
+        Object.keys(options).forEach(function(name) {
           if (-1 === TYPE_CONSTRUCTOR_OPTIONS.indexOf(name)) {
             throw new YAMLException2('Unknown option "' + name + '" is met in definition of "' + tag + '" YAML type.');
           }
         });
         this.tag = tag;
-        this.kind = options2["kind"] || null;
-        this.resolve = options2["resolve"] || function() {
+        this.kind = options["kind"] || null;
+        this.resolve = options["resolve"] || function() {
           return true;
         };
-        this.construct = options2["construct"] || function(data) {
+        this.construct = options["construct"] || function(data) {
           return data;
         };
-        this.instanceOf = options2["instanceOf"] || null;
-        this.predicate = options2["predicate"] || null;
-        this.represent = options2["represent"] || null;
-        this.defaultStyle = options2["defaultStyle"] || null;
-        this.styleAliases = compileStyleAliases(options2["styleAliases"] || null);
+        this.instanceOf = options["instanceOf"] || null;
+        this.predicate = options["predicate"] || null;
+        this.represent = options["represent"] || null;
+        this.defaultStyle = options["defaultStyle"] || null;
+        this.styleAliases = compileStyleAliases(options["styleAliases"] || null);
         if (-1 === YAML_NODE_KINDS.indexOf(this.kind)) {
           throw new YAMLException2('Unknown kind "' + this.kind + '" is specified for "' + tag + '" YAML type.');
         }
@@ -48273,8 +48335,8 @@ var require_int = __commonJS({
         });
         value = 0;
         base = 1;
-        digits.forEach(function(d) {
-          value += d * base;
+        digits.forEach(function(d2) {
+          value += d2 * base;
           base *= 60;
         });
         return sign * value;
@@ -48349,8 +48411,8 @@ var require_float = __commonJS({
         });
         value = 0;
         base = 1;
-        digits.forEach(function(d) {
-          value += d * base;
+        digits.forEach(function(d2) {
+          value += d2 * base;
           base *= 60;
         });
         return sign * value;
@@ -48961,27 +49023,27 @@ var require_loader = __commonJS({
     var simpleEscapeMap2 = new Array(256);
     var customEscapeCheck = new Array(256);
     var customEscapeMap = new Array(256);
-    for (i2 = 0; i2 < 256; i2++) {
-      customEscapeMap[i2] = simpleEscapeMap2[i2] = simpleEscapeSequence2(i2);
-      simpleEscapeCheck2[i2] = simpleEscapeMap2[i2] ? 1 : 0;
-      customEscapeCheck[i2] = 1;
-      if (!simpleEscapeCheck2[i2]) {
-        customEscapeMap[i2] = "\\" + String.fromCharCode(i2);
+    for (i = 0; i < 256; i++) {
+      customEscapeMap[i] = simpleEscapeMap2[i] = simpleEscapeSequence2(i);
+      simpleEscapeCheck2[i] = simpleEscapeMap2[i] ? 1 : 0;
+      customEscapeCheck[i] = 1;
+      if (!simpleEscapeCheck2[i]) {
+        customEscapeMap[i] = "\\" + String.fromCharCode(i);
       }
     }
-    var i2;
+    var i;
     var State = /* @__PURE__ */ (function() {
-      function State2(input, options2) {
+      function State2(input, options) {
         this.errorMap = {};
         this.errors = [];
         this.lines = [];
         this.input = input;
-        this.filename = options2["filename"] || null;
-        this.schema = options2["schema"] || DEFAULT_FULL_SCHEMA;
-        this.onWarning = options2["onWarning"] || null;
-        this.legacy = options2["legacy"] || false;
-        this.allowAnyEscape = options2["allowAnyEscape"] || false;
-        this.ignoreDuplicateKeys = options2["ignoreDuplicateKeys"] || false;
+        this.filename = options["filename"] || null;
+        this.schema = options["schema"] || DEFAULT_FULL_SCHEMA;
+        this.onWarning = options["onWarning"] || null;
+        this.legacy = options["legacy"] || false;
+        this.allowAnyEscape = options["allowAnyEscape"] || false;
+        this.ignoreDuplicateKeys = options["ignoreDuplicateKeys"] || false;
         this.implicitTypes = this.schema.compiledImplicit;
         this.typeMap = this.schema.compiledTypeMap;
         this.length = input.length;
@@ -49029,7 +49091,7 @@ var require_loader = __commonJS({
       }
       state.errors.push(error3);
       state.errorMap[hash] = 1;
-      var or = state.position;
+      var or2 = state.position;
       while (true) {
         if (state.position >= state.input.length - 1) {
           return;
@@ -49037,14 +49099,14 @@ var require_loader = __commonJS({
         var c2 = state.input.charAt(state.position);
         if (c2 == "\n") {
           state.position--;
-          if (state.position == or) {
+          if (state.position == or2) {
             state.position += 1;
           }
           return;
         }
         if (c2 == "\r") {
           state.position--;
-          if (state.position == or) {
+          if (state.position == or2) {
             state.position += 1;
           }
           return;
@@ -49177,11 +49239,11 @@ var require_loader = __commonJS({
     }
     function positionToLine(state, position) {
       var line;
-      for (var i3 = 0; i3 < state.lines.length; i3++) {
-        if (state.lines[i3].start > position) {
+      for (var i2 = 0; i2 < state.lines.length; i2++) {
+        if (state.lines[i2].start > position) {
           break;
         }
-        line = state.lines[i3];
+        line = state.lines[i2];
       }
       if (!line) {
         return {
@@ -49590,22 +49652,22 @@ var require_loader = __commonJS({
         captureSegment(state, captureStart, state.position, false);
       }
       sc.endPosition = state.position;
-      var i3 = state.position - 1;
+      var i2 = state.position - 1;
       var needMinus = false;
       while (true) {
-        var c2 = state.input[i3];
+        var c2 = state.input[i2];
         if (c2 == "\r" || c2 == "\n") {
           if (needMinus) {
-            i3--;
+            i2--;
           }
           break;
         }
         if (c2 != " " && c2 != "	") {
           break;
         }
-        i3--;
+        i2--;
       }
-      sc.endPosition = i3;
+      sc.endPosition = i2;
       sc.rawValue = state.input.substring(sc.startPosition, sc.endPosition);
       return true;
     }
@@ -50074,9 +50136,9 @@ var require_loader = __commonJS({
         return;
       }
     }
-    function loadDocuments(input, options2) {
+    function loadDocuments(input, options) {
       input = String(input);
-      options2 = options2 || {};
+      options = options || {};
       var inputLength = input.length;
       if (inputLength !== 0) {
         if (10 !== input.charCodeAt(inputLength - 1) && 13 !== input.charCodeAt(inputLength - 1)) {
@@ -50086,7 +50148,7 @@ var require_loader = __commonJS({
           input = input.slice(1);
         }
       }
-      var state = new State(input, options2);
+      var state = new State(input, options);
       state.input += "\0";
       while (32 === state.input.charCodeAt(state.position)) {
         state.lineIndent += 1;
@@ -50109,8 +50171,8 @@ var require_loader = __commonJS({
       if (docsCount > 0) {
         documents[docsCount - 1].endPosition = inputLength;
       }
-      for (var _i = 0, documents_1 = documents; _i < documents_1.length; _i++) {
-        var x2 = documents_1[_i];
+      for (var _i2 = 0, documents_1 = documents; _i2 < documents_1.length; _i2++) {
+        var x2 = documents_1[_i2];
         x2.errors = state.errors;
         if (x2.startPosition > x2.endPosition) {
           x2.startPosition = x2.endPosition;
@@ -50118,21 +50180,21 @@ var require_loader = __commonJS({
       }
       return documents;
     }
-    function loadAll2(input, iterator, options2) {
-      if (options2 === void 0) {
-        options2 = {};
+    function loadAll2(input, iterator, options) {
+      if (options === void 0) {
+        options = {};
       }
-      var documents = loadDocuments(input, options2), index, length;
+      var documents = loadDocuments(input, options), index, length;
       for (index = 0, length = documents.length; index < length; index += 1) {
         iterator(documents[index]);
       }
     }
     exports.loadAll = loadAll2;
-    function load(input, options2) {
-      if (options2 === void 0) {
-        options2 = {};
+    function load(input, options) {
+      if (options === void 0) {
+        options = {};
       }
-      var documents = loadDocuments(input, options2), index, length;
+      var documents = loadDocuments(input, options), index, length;
       if (0 === documents.length) {
         return void 0;
       } else if (1 === documents.length) {
@@ -50145,18 +50207,18 @@ var require_loader = __commonJS({
       return documents[0];
     }
     exports.load = load;
-    function safeLoadAll(input, output, options2) {
-      if (options2 === void 0) {
-        options2 = {};
+    function safeLoadAll(input, output, options) {
+      if (options === void 0) {
+        options = {};
       }
-      loadAll2(input, output, common.extend({ schema: DEFAULT_SAFE_SCHEMA }, options2));
+      loadAll2(input, output, common.extend({ schema: DEFAULT_SAFE_SCHEMA }, options));
     }
     exports.safeLoadAll = safeLoadAll;
-    function safeLoad2(input, options2) {
-      if (options2 === void 0) {
-        options2 = {};
+    function safeLoad2(input, options) {
+      if (options === void 0) {
+        options = {};
       }
-      return load(input, common.extend({ schema: DEFAULT_SAFE_SCHEMA }, options2));
+      return load(input, common.extend({ schema: DEFAULT_SAFE_SCHEMA }, options));
     }
     exports.safeLoad = safeLoad2;
     module2.exports.loadAll = loadAll2;
@@ -50272,12 +50334,12 @@ var require_dumper = __commonJS({
       }
       return "\\" + handle + common.repeat("0", length - string.length) + string;
     }
-    function State(options2) {
-      this.schema = options2["schema"] || DEFAULT_FULL_SCHEMA;
-      this.indent = Math.max(1, options2["indent"] || 2);
-      this.skipInvalid = options2["skipInvalid"] || false;
-      this.flowLevel = common.isNothing(options2["flowLevel"]) ? -1 : options2["flowLevel"];
-      this.styleMap = compileStyleMap(this.schema, options2["styles"] || null);
+    function State(options) {
+      this.schema = options["schema"] || DEFAULT_FULL_SCHEMA;
+      this.indent = Math.max(1, options["indent"] || 2);
+      this.skipInvalid = options["skipInvalid"] || false;
+      this.flowLevel = common.isNothing(options["flowLevel"]) ? -1 : options["flowLevel"];
+      this.styleMap = compileStyleMap(this.schema, options["styles"] || null);
       this.implicitTypes = this.schema.compiledImplicit;
       this.explicitTypes = this.schema.compiledExplicit;
       this.tag = null;
@@ -50322,12 +50384,12 @@ var require_dumper = __commonJS({
       this.checkpoint = 0;
     }
     StringBuilder.prototype.takeUpTo = function(position) {
-      var er;
+      var er2;
       if (position < this.checkpoint) {
-        er = new Error("position should be > checkpoint");
-        er.position = position;
-        er.checkpoint = this.checkpoint;
-        throw er;
+        er2 = new Error("position should be > checkpoint");
+        er2.position = position;
+        er2.checkpoint = this.checkpoint;
+        throw er2;
       }
       this.result += this.source.slice(this.checkpoint, position);
       this.checkpoint = position;
@@ -50750,9 +50812,9 @@ var require_dumper = __commonJS({
         }
       }
     }
-    function dump2(input, options2) {
-      options2 = options2 || {};
-      var state = new State(options2);
+    function dump2(input, options) {
+      options = options || {};
+      var state = new State(options);
       getDuplicateReferences(input, state);
       if (writeNode(state, 0, input, true, true)) {
         return state.dump + "\n";
@@ -50760,8 +50822,8 @@ var require_dumper = __commonJS({
       return "";
     }
     exports.dump = dump2;
-    function safeDump(input, options2) {
-      return dump2(input, common.extend({ schema: DEFAULT_SAFE_SCHEMA }, options2));
+    function safeDump(input, options) {
+      return dump2(input, common.extend({ schema: DEFAULT_SAFE_SCHEMA }, options));
     }
     exports.safeDump = safeDump;
   }
@@ -50857,8 +50919,8 @@ var require_scalarInference = __commonJS({
 var require_src = __commonJS({
   "node_modules/yaml-ast-parser/dist/src/index.js"(exports) {
     "use strict";
-    function __export2(m2) {
-      for (var p2 in m2) if (!exports.hasOwnProperty(p2)) exports[p2] = m2[p2];
+    function __export2(m) {
+      for (var p2 in m) if (!exports.hasOwnProperty(p2)) exports[p2] = m[p2];
     }
     Object.defineProperty(exports, "__esModule", { value: true });
     var loader_1 = require_loader();
@@ -51031,14 +51093,18 @@ function getCommitSha() {
 // src/push.ts
 var core3 = __toESM(require_core(), 1);
 
-// node_modules/@redocly/reunite-integration/lib/utils/constants.js
+// node_modules/@redocly/platform-integration/lib/api/api-client.js
+var import_undici2 = __toESM(require_undici(), 1);
+import { STATUS_CODES } from "node:http";
+
+// node_modules/@redocly/platform-integration/lib/utils/constants.js
 var DEFAULT_FETCH_TIMEOUT = 6e3;
 var DEFAULT_CLI_VERSION = "2.0";
 
-// node_modules/@redocly/reunite-integration/lib/utils/fetch-with-timeout.js
+// node_modules/@redocly/platform-integration/lib/utils/fetch-with-timeout.js
 var import_undici = __toESM(require_undici(), 1);
 
-// node_modules/@redocly/reunite-integration/lib/utils/proxy-env.js
+// node_modules/@redocly/platform-integration/lib/utils/proxy-env.js
 function getProxyUrl() {
   return process.env.HTTPS_PROXY || process.env.HTTP_PROXY || process.env.http_proxy || process.env.https_proxy;
 }
@@ -51068,44 +51134,51 @@ function shouldBypassProxy(url2) {
   });
 }
 
-// node_modules/@redocly/reunite-integration/lib/utils/fetch-with-timeout.js
-var fetch_with_timeout_default = async (url2, { timeout, ...options2 } = {}) => {
+// node_modules/@redocly/platform-integration/lib/utils/fetch-with-timeout.js
+var agent = new import_undici.Agent({ keepAliveTimeout: 3e4, connect: { timeout: DEFAULT_FETCH_TIMEOUT } });
+var fetch_with_timeout_default = async (url2, { timeout, ...options } = {}) => {
   const proxyUrl = getProxyUrl();
-  const useProxy = proxyUrl && !shouldBypassProxy(url2);
-  let dispatcher;
-  const connectOptions = timeout ? { connect: { timeout } } : {};
-  if (useProxy) {
-    dispatcher = new import_undici.ProxyAgent({
-      uri: proxyUrl,
-      ...connectOptions
+  const dispatcher = proxyUrl && !shouldBypassProxy(url2) ? new import_undici.ProxyAgent({ uri: proxyUrl }) : agent;
+  try {
+    const res = await (0, import_undici.fetch)(url2, {
+      signal: timeout ? AbortSignal.timeout(timeout) : void 0,
+      ...options,
+      dispatcher
     });
-  } else if (timeout) {
-    dispatcher = new import_undici.Agent(connectOptions);
+    return res;
+  } catch (error3) {
+    if (dispatcher !== agent) {
+      await dispatcher.destroy();
+    }
+    throw error3;
   }
-  const res = await fetch(url2, {
-    signal: timeout ? AbortSignal.timeout(timeout) : void 0,
-    ...options2,
-    dispatcher
-  });
-  return res;
 };
 
-// node_modules/@redocly/reunite-integration/lib/utils/redocly-environment.js
+// node_modules/@redocly/platform-integration/lib/utils/redocly-environment.js
 var REDOCLY_ENVIRONMENT_PATTERN = /^[\x21-\x7e]+( [\x21-\x7e]+)*$/;
 function getRedoclyEnvironment() {
   const value = process.env.REDOCLY_ENVIRONMENT?.trim();
   return value && REDOCLY_ENVIRONMENT_PATTERN.test(value) ? value : void 0;
 }
 
-// node_modules/@redocly/reunite-integration/lib/api/api-client.js
-var ReuniteApiError = class extends Error {
+// node_modules/@redocly/platform-integration/lib/api/auth-headers.js
+function createAuthHeaders(credentials) {
+  if ("apiKey" in credentials) {
+    return { Authorization: `Bearer ${credentials.apiKey}` };
+  }
+  return { Cookie: `accessToken=${credentials.accessToken}` };
+}
+
+// node_modules/@redocly/platform-integration/lib/api/api-client.js
+var RETRIED_ERROR_CODES = /* @__PURE__ */ new Set(["UND_ERR_SOCKET", "ECONNRESET"]);
+var PlatformApiError = class extends Error {
   status;
   constructor(message, status) {
     super(message);
     this.status = status;
   }
 };
-var ReuniteApiClient = class {
+var PlatformApiClient = class {
   command;
   version;
   sunsetWarnings = [];
@@ -51113,28 +51186,31 @@ var ReuniteApiClient = class {
     this.command = command;
     this.version = version;
   }
-  async request(url2, options2) {
+  async request(url2, options) {
     const environment = getRedoclyEnvironment();
     const headers = {
-      ...options2.headers,
+      ...options.headers,
       "user-agent": `redocly-cli/${this.version} ${this.command}${environment ? ` ${environment}` : ""}`
     };
-    try {
-      const response = await fetch_with_timeout_default(url2, {
-        ...options2,
-        headers
-      });
-      this.collectSunsetWarning(response);
-      return response;
-    } catch (err) {
-      let errorMessage = "Failed to fetch.";
-      if (err.cause) {
-        errorMessage += ` Caused by ${err.cause.message || err.cause.name}.`;
+    const attempts = options.method === "GET" ? 3 : 1;
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const response = await fetch_with_timeout_default(url2, {
+          ...options,
+          headers
+        });
+        this.collectSunsetWarning(response);
+        return response;
+      } catch (err) {
+        const reason = err.cause ?? err;
+        if (attempt < attempts && RETRIED_ERROR_CODES.has(reason.code))
+          continue;
+        let errorMessage = `Failed to fetch. Caused by ${reason.message || reason.name}.`;
+        if (typeof reason.code === "string") {
+          errorMessage += ` Code: ${reason.code}`;
+        }
+        throw new Error(errorMessage);
       }
-      if (err.code || err.cause?.code) {
-        errorMessage += ` Code: ${err.code || err.cause?.code}`;
-      }
-      throw new Error(errorMessage);
     }
   }
   collectSunsetWarning(response) {
@@ -51169,18 +51245,39 @@ var ReuniteApiClient = class {
 var ResourceApi = class {
   client;
   domain;
-  apiKey;
-  constructor(client, domain, apiKey) {
+  authHeaders;
+  constructor(client, domain, authHeaders) {
     this.client = client;
     this.domain = domain;
-    this.apiKey = apiKey;
+    this.authHeaders = authHeaders;
+  }
+  projectUrl(organization, project) {
+    return `${this.domain}/api/orgs/${encodeURIComponent(organization)}/projects/${encodeURIComponent(project)}`;
+  }
+  // Prefixes `failure` to the message of any error.
+  async fetchJson(url2, options, failure) {
+    try {
+      const response = await this.client.request(url2, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...this.authHeaders }
+      });
+      return await this.getParsedResponse(response);
+    } catch (err) {
+      const message = `${failure}. ${err.message}`;
+      if (err instanceof PlatformApiError) {
+        throw new PlatformApiError(message, err.status);
+      }
+      throw new Error(message);
+    }
   }
   async getParsedResponse(response) {
     const responseBody = await response.json();
     if (response.ok) {
       return responseBody;
     }
-    throw new ReuniteApiError(`${responseBody.title || response.statusText || "Unknown error"}.`, response.status);
+    const message = `${responseBody.title || response.statusText || "Unknown error"}.`;
+    const detail = responseBody.detail !== STATUS_CODES[response.status] && responseBody.detail;
+    throw new PlatformApiError(detail ? `${message} ${detail}` : message, response.status);
   }
 };
 var ProjectsApi = class extends ResourceApi {
@@ -51192,7 +51289,7 @@ var ProjectsApi = class extends ResourceApi {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${this.apiKey}`
+          ...this.authHeaders
         }
       });
       if (response.status === 404) {
@@ -51201,8 +51298,8 @@ var ProjectsApi = class extends ResourceApi {
       return await this.getParsedResponse(response);
     } catch (err) {
       const message = `Failed to fetch project. ${err.message}`;
-      if (err instanceof ReuniteApiError) {
-        throw new ReuniteApiError(message, err.status);
+      if (err instanceof PlatformApiError) {
+        throw new PlatformApiError(message, err.status);
       }
       throw new Error(message);
     }
@@ -51211,20 +51308,24 @@ var ProjectsApi = class extends ResourceApi {
 var RemotesApi = class extends ResourceApi {
   async getDefaultBranch(organizationId, projectId) {
     try {
-      const response = await this.client.request(`${this.domain}/api/orgs/${organizationId}/projects/${projectId}/source`, {
+      const response = await this.client.request(`${this.domain}/api/orgs/${organizationId}/projects/${projectId}/sources`, {
         timeout: DEFAULT_FETCH_TIMEOUT,
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${this.apiKey}`
+          ...this.authHeaders
         }
       });
-      const source = await this.getParsedResponse(response);
+      const sources = await this.getParsedResponse(response);
+      const [source] = sources.data;
+      if (!source) {
+        throw new Error("Project source not found.");
+      }
       return source.branchName;
     } catch (err) {
       const message = `Failed to fetch default branch. ${err.message}`;
-      if (err instanceof ReuniteApiError) {
-        throw new ReuniteApiError(message, err.status);
+      if (err instanceof PlatformApiError) {
+        throw new PlatformApiError(message, err.status);
       }
       throw new Error(message);
     }
@@ -51236,7 +51337,7 @@ var RemotesApi = class extends ResourceApi {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${this.apiKey}`
+          ...this.authHeaders
         },
         body: JSON.stringify({
           mountPath: remote.mountPath,
@@ -51248,14 +51349,14 @@ var RemotesApi = class extends ResourceApi {
       return await this.getParsedResponse(response);
     } catch (err) {
       const message = `Failed to upsert remote. ${err.message}`;
-      if (err instanceof ReuniteApiError) {
-        throw new ReuniteApiError(message, err.status);
+      if (err instanceof PlatformApiError) {
+        throw new PlatformApiError(message, err.status);
       }
       throw new Error(message);
     }
   }
   async push(organizationId, projectId, payload, files) {
-    const formData = new globalThis.FormData();
+    const formData = new import_undici2.FormData();
     formData.append("remoteId", payload.remoteId);
     formData.append("commit[message]", payload.commit.message);
     formData.append("commit[author][name]", payload.commit.author.name);
@@ -51290,15 +51391,15 @@ var RemotesApi = class extends ResourceApi {
       const response = await this.client.request(`${this.domain}/api/orgs/${organizationId}/projects/${projectId}/pushes`, {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${this.apiKey}`
+          ...this.authHeaders
         },
         body: formData
       });
       return await this.getParsedResponse(response);
     } catch (err) {
       const message = `Failed to push. ${err.message}`;
-      if (err instanceof ReuniteApiError) {
-        throw new ReuniteApiError(message, err.status);
+      if (err instanceof PlatformApiError) {
+        throw new PlatformApiError(message, err.status);
       }
       throw new Error(message);
     }
@@ -51310,29 +51411,30 @@ var RemotesApi = class extends ResourceApi {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${this.apiKey}`
+          ...this.authHeaders
         }
       });
       return await this.getParsedResponse(response);
     } catch (err) {
       const message = `Failed to get push status. ${err.message}`;
-      if (err instanceof ReuniteApiError) {
-        throw new ReuniteApiError(message, err.status);
+      if (err instanceof PlatformApiError) {
+        throw new PlatformApiError(message, err.status);
       }
       throw new Error(message);
     }
   }
 };
-var ReuniteApi = class {
+var PlatformApi = class {
   apiClient;
   projects;
   remotes;
-  constructor({ domain, apiKey, command, version }) {
-    this.apiClient = new ReuniteApiClient(command, version);
-    this.projects = new ProjectsApi(this.apiClient, domain, apiKey);
-    this.remotes = new RemotesApi(this.apiClient, domain, apiKey);
+  constructor({ domain, command, version, ...credentials }) {
+    this.apiClient = new PlatformApiClient(command, version);
+    const authHeaders = createAuthHeaders(credentials);
+    this.projects = new ProjectsApi(this.apiClient, domain, authHeaders);
+    this.remotes = new RemotesApi(this.apiClient, domain, authHeaders);
   }
-  // The most urgent sunset warning the Reunite API sent through this client so far, if any.
+  // The most urgent sunset warning the Redocly platform API sent through this client so far, if any.
   getSunsetWarning() {
     return getMostUrgentSunsetWarning(this.apiClient.sunsetWarnings);
   }
@@ -51354,7 +51456,7 @@ async function streamToBuffer(stream) {
   return Buffer.concat(chunks);
 }
 
-// node_modules/@redocly/reunite-integration/lib/api/api-keys.js
+// node_modules/@redocly/platform-integration/lib/api/api-keys.js
 function getApiKeys() {
   if (process.env.REDOCLY_AUTHORIZATION) {
     return process.env.REDOCLY_AUTHORIZATION;
@@ -51362,9 +51464,86 @@ function getApiKeys() {
   throw new Error("No api key provided, please use environment variable REDOCLY_AUTHORIZATION.");
 }
 
+// node_modules/@redocly/platform-integration/lib/resolve-project-ref.js
+var ORGANIZATION_IN_URI = /\/orgs\/([^/]+)\/projects\//;
+var DENIED_STATUSES = [401, 403];
+async function resolveProjectRef(client, { organization, project, onSlugDeprecated }) {
+  const found = await lookUp(client, organization, project);
+  if (!found) {
+    return { organizationId: organization, projectId: project };
+  }
+  const resolution = { organizationId: organizationIdOf(found.uri), projectId: found.id };
+  if (resolution.organizationId !== organization || resolution.projectId !== project) {
+    onSlugDeprecated?.(resolution);
+  }
+  return resolution;
+}
+async function lookUp(client, organization, project) {
+  try {
+    const found = await client.projects.find(organization, project);
+    if (!found) {
+      throw new PlatformApiError(`Project "${project}" was not found in organization "${organization}". Use the IDs from the organization and project settings in the Redocly platform.`, 404);
+    }
+    return found;
+  } catch (err) {
+    if (err instanceof PlatformApiError && DENIED_STATUSES.includes(err.status)) {
+      return void 0;
+    }
+    throw err;
+  }
+}
+function organizationIdOf(uri) {
+  const organizationId = uri.match(ORGANIZATION_IN_URI)?.[1];
+  if (!organizationId) {
+    throw new Error(`Could not read the organization ID from the project URI "${uri}".`);
+  }
+  return organizationId;
+}
+
+// node_modules/@redocly/openapi-core/lib/utils/dequal.js
+function dequal(foo, bar) {
+  let ctor, len;
+  if (foo === bar)
+    return true;
+  if (foo && bar && (ctor = foo.constructor) === bar.constructor) {
+    if (ctor === Date)
+      return foo.getTime() === bar.getTime();
+    if (ctor === RegExp)
+      return foo.toString() === bar.toString();
+    if (ctor === Array) {
+      if ((len = foo.length) === bar.length) {
+        while (len-- && dequal(foo[len], bar[len]))
+          ;
+      }
+      return len === -1;
+    }
+    if (!ctor || typeof foo === "object") {
+      len = 0;
+      for (ctor in foo) {
+        if (Object.prototype.hasOwnProperty.call(foo, ctor) && ++len && !Object.prototype.hasOwnProperty.call(bar, ctor))
+          return false;
+        if (!(ctor in bar) || !dequal(foo[ctor], bar[ctor]))
+          return false;
+      }
+      return Object.keys(bar).length === len;
+    }
+  }
+  return foo !== foo && bar !== bar;
+}
+
 // node_modules/@redocly/openapi-core/lib/utils/is-plain-object.js
 function isPlainObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+// node_modules/@redocly/openapi-core/lib/utils/is-empty-object.js
+function isEmptyObject(value) {
+  return isPlainObject(value) && Object.keys(value).length === 0;
+}
+
+// node_modules/@redocly/openapi-core/lib/utils/is-not-empty-object.js
+function isNotEmptyObject(obj) {
+  return isPlainObject(obj) && !isEmptyObject(obj);
 }
 
 // node_modules/@redocly/openapi-core/lib/utils/is-string.js
@@ -51378,12 +51557,15 @@ function isTruthy(value) {
 }
 
 // node_modules/@redocly/openapi-core/lib/utils/pause.js
-async function pause(ms2) {
-  return new Promise((resolve3) => setTimeout(resolve3, ms2));
+async function pause(ms) {
+  return new Promise((resolve3) => setTimeout(resolve3, ms));
 }
 
 // node_modules/@redocly/openapi-core/lib/utils/pluralize.js
 var import_pluralize = __toESM(require_pluralize(), 1);
+
+// node_modules/@redocly/openapi-core/lib/utils/create-ajv.js
+var import_ajv_formats = __toESM(require_dist(), 1);
 
 // node_modules/@redocly/openapi-core/lib/env.js
 var isBrowser = typeof window !== "undefined" || typeof process === "undefined" || process?.platform === "browser";
@@ -51421,7 +51603,7 @@ var SpecExtension = {
   // skip validation of additional properties for unknown extensions
   additionalProperties: { resolvable: true }
 };
-function normalizeTypes(types, options2 = {}) {
+function normalizeTypes(types, options = {}) {
   const normalizedTypes = {};
   for (const typeName of Object.keys(types)) {
     normalizedTypes[typeName] = {
@@ -51445,7 +51627,7 @@ function normalizeTypes(types, options2 = {}) {
       const mappedProps = {};
       for (const [propName, prop] of Object.entries(type.properties)) {
         mappedProps[propName] = resolveType(prop);
-        if (options2.doNotResolveExamples && prop && prop.isExample) {
+        if (options.doNotResolveExamples && prop && prop.isExample) {
           mappedProps[propName] = {
             ...prop,
             resolvable: false
@@ -51477,8 +51659,8 @@ function normalizeTypes(types, options2 = {}) {
     }
   }
 }
-function isNamedType(t2) {
-  return typeof t2?.name === "string";
+function isNamedType(t) {
+  return typeof t?.name === "string";
 }
 
 // node_modules/@redocly/openapi-core/lib/types/oas2.js
@@ -51774,7 +51956,7 @@ var Schema = {
     enum: { type: "array" },
     type: {
       type: "string",
-      enum: ["object", "array", "string", "number", "integer", "boolean", "null"]
+      enum: ["object", "array", "string", "number", "integer", "boolean", "null", "file"]
     },
     items: (value) => {
       if (Array.isArray(value)) {
@@ -51948,6 +52130,9 @@ function joinPointer(base, key) {
 function isRef(node) {
   return isPlainObject(node) && typeof node.$ref === "string";
 }
+function isRefWithSiblings(node) {
+  return isRef(node) && Object.keys(node).length > 1;
+}
 var Location = class _Location {
   source;
   pointer;
@@ -51972,8 +52157,11 @@ function escapePointerFragment(fragment) {
     return fragment;
   return fragment.replaceAll("~", "~0").replaceAll("/", "~1");
 }
+function isFileUrl(ref) {
+  return ref.startsWith("file://");
+}
 function isAbsoluteUrl(ref) {
-  return ref.startsWith("http://") || ref.startsWith("https://") || ref.startsWith("file://") || ref.startsWith("data:");
+  return ref.startsWith("http://") || ref.startsWith("https://") || isFileUrl(ref) || ref.startsWith("data:");
 }
 function isMappingRef(mapping) {
   return typeof mapping === "string" && (mapping.startsWith("#") || isAbsoluteUrl(mapping) || mapping.startsWith("./") || mapping.startsWith("../") || mapping.indexOf("/") > -1 || /\.(ya?ml|json)$/i.test(mapping));
@@ -51993,7 +52181,7 @@ function replaceRef(ref, resolved, ctx) {
 var responseCodeRegexp2 = /^[0-9][0-9Xx]{2}$/;
 var Root2 = {
   properties: {
-    openapi: null,
+    openapi: { type: "string", pattern: /^3\.0\.\d(-.+)?$/ },
     info: "Info",
     servers: "ServerList",
     security: "SecurityRequirementList",
@@ -52411,15 +52599,10 @@ var Header2 = {
       description: "Determines whether this parameter is mandatory. Its default value is false."
     },
     deprecated: { type: "boolean" },
-    allowEmptyValue: {
-      type: "boolean",
-      description: "Specifies that a parameter is deprecated and SHOULD be transitioned out of usage. Default value is false."
-    },
     style: {
       enum: ["form", "simple", "label", "matrix", "spaceDelimited", "pipeDelimited", "deepObject"]
     },
     explode: { type: "boolean" },
-    allowReserved: { type: "boolean" },
     schema: "Schema",
     example: {
       isExample: true,
@@ -52826,7 +53009,7 @@ var Oas3Types = {
 // node_modules/@redocly/openapi-core/lib/types/oas3_1.js
 var Root3 = {
   properties: {
-    openapi: null,
+    openapi: { type: "string", pattern: /^3\.1\.\d+(-.+)?$/ },
     info: "Info",
     servers: "ServerList",
     security: "SecurityRequirementList",
@@ -53114,8 +53297,12 @@ var Root4 = {
   ...Oas3_1Types.Root,
   properties: {
     ...Oas3_1Types.Root.properties,
+    openapi: { type: "string", pattern: /^3\.2\.\d+(-.+)?$/ },
     $self: {
       type: "string",
+      // The official OpenAPI 3.2 JSON Schema does not allow a fragment in this field.
+      pattern: /^[^#]*$/,
+      patternMessage: "The `$self` field must not contain a fragment identifier (the part that starts with `#`).",
       description: "This string MUST be in the form of a URI reference as defined by [RFC3986] Section 4.1. The $self field provides the self-assigned URI of this document, which also serves as its base URI in accordance with [RFC3986] Section 5.1.1. Implementations MUST support identifying the targets of API description URIs using the URI defined by this field when it is present. See Establishing the Base URI for the base URI behavior when $self is absent or relative, and see Appendix F for examples of using $self to resolve references."
     }
   }
@@ -53292,9 +53479,11 @@ var DeviceAuthorization = {
       type: "string",
       description: "The URL to be used for obtaining refresh tokens. This MUST be in the form of a URL. The OAuth2 standard requires the use of TLS."
     },
-    scopes: mapOf("string", {
+    scopes: {
+      type: "object",
+      additionalProperties: { type: "string" },
       description: "REQUIRED. The available scopes for the OAuth2 security scheme. A map between the scope name and a short description for it. The map MAY be empty."
-    })
+    }
   },
   required: ["deviceAuthorizationUrl", "tokenUrl", "scopes"],
   extensionsPrefix: "x-",
@@ -53315,6 +53504,23 @@ var Parameter3 = {
     in: {
       description: 'REQUIRED. The location of the parameter. Possible values are "query", "querystring", "header", "path" or "cookie".',
       enum: ["query", "header", "path", "cookie", "querystring"]
+    },
+    style: {
+      enum: [
+        "form",
+        "simple",
+        "label",
+        "matrix",
+        "spaceDelimited",
+        "pipeDelimited",
+        "deepObject",
+        "cookie"
+      ],
+      description: 'Describes how the parameter value will be serialized depending on the type of the parameter value. The default depends on the value of in: "form" for "query" and "cookie", and "simple" for "path" and "header". "cookie" parameters SHOULD use the "cookie" style; the "form" default is kept for compatibility.'
+    },
+    explode: {
+      type: "boolean",
+      description: 'When this is true, parameter values of type array or object generate separate parameters for each value of the array or key-value pair of the map. For other types of parameters, or when style is "deepObject", this field has no effect. When style is "form" or "cookie", the default value is true. For all other styles, the default value is false.'
     }
   }
 };
@@ -53334,7 +53540,18 @@ var MediaType2 = {
     ...Oas3_1Types.MediaType.properties,
     itemSchema: "Schema",
     prefixEncoding: listOf("Encoding", {
-      description: "A map between a property name and its encoding information, as defined under Encoding By Name. The encoding field SHALL only apply when the media type is multipart or application/x-www-form-urlencoded. If no Encoding Object is provided for a property, the behavior is determined by the default values documented for the Encoding Object. This field MUST NOT be present if prefixEncoding or itemEncoding are present."
+      description: "An array of positional encoding information, as defined under Encoding By Position. The prefixEncoding field SHALL only apply when the media type is multipart. If no Encoding Object is provided for a property, the behavior is determined by the default values documented for the Encoding Object. This field MUST NOT be present if encoding is present."
+    }),
+    itemEncoding: "Encoding"
+  }
+};
+var Encoding2 = {
+  ...Oas3Types.Encoding,
+  properties: {
+    ...Oas3Types.Encoding.properties,
+    encoding: "EncodingMap",
+    prefixEncoding: listOf("Encoding", {
+      description: "Applies nested Encoding Objects in the same manner as the Media Type Object's prefixEncoding field."
     }),
     itemEncoding: "Encoding"
   }
@@ -53425,12 +53642,13 @@ var Oas3_2Types = {
   Parameter: Parameter3,
   Response: Response3,
   MediaType: MediaType2,
+  Encoding: Encoding2,
   Discriminator: Discriminator2,
   Example: Example3,
   Xml: Xml3,
   Schema: Schema4,
   Components: Components3,
-  NamedMediaTypes: mapOf("MediaTypesMap")
+  NamedMediaTypes: mapOf("MediaType")
 };
 
 // node_modules/@redocly/openapi-core/lib/types/asyncapi-bindings.js
@@ -55656,6 +55874,7 @@ var Root7 = {
   properties: {
     arazzo: {
       type: "string",
+      pattern: /^1\.0\.\d+(-.+)?$/,
       description: "REQUIRED. This string MUST be the version number of the Arazzo Specification that the Arazzo Description uses. The arazzo field MUST be used by tooling to interpret the Arazzo Description."
     },
     info: "Info",
@@ -55834,8 +56053,8 @@ var Workflow = {
   extensionsPrefix: "x-",
   description: "Describes the steps to be taken across one or more APIs to achieve an objective. The workflow object MAY define inputs needed in order to execute workflow steps, where the defined steps represent a call to an API operation or another workflow, and a set of outputs."
 };
-var Workflows = listOf("Workflow");
-var Steps = listOf("Step");
+var Workflows = listOf("Workflow", { minItems: 1 });
+var Steps = listOf("Step", { minItems: 1 });
 var Step = {
   properties: {
     stepId: {
@@ -55860,7 +56079,8 @@ var Step = {
     },
     parameters: "Parameters",
     successCriteria: listOf("CriterionObject", {
-      description: "A list of assertions to determine the success of the step. Each assertion is described using a Criterion Object. All assertions MUST be satisfied for the step to be deemed successful."
+      description: "A list of assertions to determine the success of the step. Each assertion is described using a Criterion Object. All assertions MUST be satisfied for the step to be deemed successful.",
+      minItems: 1
     }),
     onSuccess: "OnSuccessActionList",
     onFailure: "OnFailureActionList",
@@ -55892,7 +56112,6 @@ var RequestBody2 = {
       description: "A list of locations and values to set within a payload."
     })
   },
-  required: ["payload"],
   extensionsPrefix: "x-",
   description: "A single request body describing the Content-Type and request body content to be passed by a step to an operation."
 };
@@ -55981,7 +56200,9 @@ var CriterionObject = {
       }
     }
   },
-  required: ["condition"],
+  required(value) {
+    return value?.type === void 0 ? ["condition"] : ["condition", "context"];
+  },
   description: "An object used to specify the context, conditions, and condition types that can be used to prove or satisfy assertions specified in Step Object successCriteria, Success Action Object criteria, and Failure Action Object criteria."
 };
 var JSONPathCriterion = {
@@ -56016,7 +56237,8 @@ var SuccessActionObject = {
       description: 'The workflowId referencing an existing workflow within the Arazzo Description to transfer to upon success of the step. This field is only relevant when the type field value is "goto". If the referenced workflow is contained within an arazzo type sourceDescription, then the workflowId MUST be specified using a Runtime Expression (e.g., $sourceDescriptions.<name>.<workflowId>) to avoid ambiguity or potential clashes. This field is mutually exclusive to stepId.'
     },
     criteria: listOf("CriterionObject", {
-      description: "A list of assertions to determine if this action SHALL be executed. Each assertion is described using a Criterion Object. All criteria assertions MUST be satisfied for the action to be executed."
+      description: "A list of assertions to determine if this action SHALL be executed. Each assertion is described using a Criterion Object. All criteria assertions MUST be satisfied for the action to be executed.",
+      minItems: 1
     })
   },
   required: ["type", "name"],
@@ -56128,13 +56350,28 @@ var Arazzo1Types = {
 };
 
 // node_modules/@redocly/openapi-core/lib/types/arazzo1_1.js
+var SELECTOR_TYPES = ["jsonpath", "xpath", "jsonpointer"];
+function isSelectorObject(value) {
+  if (!isPlainObject(value) || typeof value.context !== "string" || typeof value.selector !== "string") {
+    return false;
+  }
+  const type = isPlainObject(value.type) ? value.type.type : value.type;
+  return typeof type === "string" && SELECTOR_TYPES.includes(type);
+}
 var Root8 = {
   ...Arazzo1Types.Root,
   properties: {
     ...Arazzo1Types.Root.properties,
+    arazzo: {
+      type: "string",
+      pattern: /^1\.1\.\d+(-.+)?$/,
+      description: "REQUIRED. This string MUST be the version number of the Arazzo Specification that the Arazzo Description uses. The arazzo field MUST be used by tooling to interpret the Arazzo Description."
+    },
     $self: {
       type: "string",
-      description: "This string MUST be in the form of a URI-reference as defined by [RFC3986] Section 4.1. The $self field provides the self-assigned URI of this document, which also serves as its base URI in accordance with [RFC3986] Section 5.1.1."
+      pattern: /^[^#]*$/,
+      patternMessage: "The `$self` field must not contain a fragment identifier (the part that starts with `#`).",
+      description: "This string MUST be in the form of a URI-reference as defined by [RFC3986] Section 4.1. The $self field provides the self-assigned URI of this document, which also serves as its base URI in accordance with [RFC3986] Section 5.1.1. The $self URI MUST NOT contain a fragment identifier."
     }
   }
 };
@@ -56170,14 +56407,34 @@ var AsyncAPISourceDescription = {
   extensionsPrefix: "x-",
   description: "Describes a source description (such as an AsyncAPI description) that will be referenced by one or more workflows described within an Arazzo Description."
 };
+var parameterValue = (value) => isPlainObject(value) && "context" in value && "selector" in value && "type" in value ? "SelectorObject" : {};
 var Parameter7 = {
   ...Arazzo1Types.Parameter,
   properties: {
     ...Arazzo1Types.Parameter.properties,
+    value: parameterValue,
     in: {
       type: "string",
       enum: ["header", "query", "path", "cookie", "querystring"],
-      description: 'The location of the parameter. Possible values are "path", "query", "querystring", "header", or "cookie". When the step in context specifies a workflowId, then all parameters map to workflow inputs. In all other scenarios (e.g., a step specifies an operationId), the in field MUST be specified.'
+      description: 'The location of the parameter. Possible values are "path", "query", "querystring", "header", or "cookie". When the step, success action, or failure action in context specifies a workflowId, then all parameters map to workflow inputs. In all other scenarios (e.g., a step specifies an operationId), the in field MUST be specified.'
+    }
+  }
+};
+var ActionParameter = {
+  ...Arazzo1Types.Parameter,
+  properties: {
+    name: Arazzo1Types.Parameter.properties.name,
+    value: parameterValue
+  },
+  description: "Describes a single parameter of a success or failure action. The parameter is passed to the workflow that the action references with workflowId as an input."
+};
+var ActionParameters = {
+  properties: {},
+  items: (value) => {
+    if (value?.reference) {
+      return "ReusableObject";
+    } else {
+      return "ActionParameter";
     }
   }
 };
@@ -56206,8 +56463,13 @@ var Step2 = {
     dependsOn: {
       type: "array",
       items: { type: "string" },
+      minItems: 1,
       description: "A list of steps that MUST be completed before this step can be executed. Each value provided MUST be a stepId."
     }
+  },
+  // a channel has no direction, so a step that references one must say whether it sends or receives
+  required(value) {
+    return value?.channelPath === void 0 ? ["stepId"] : ["stepId", "action"];
   },
   requiredOneOf: ["x-operation", "operationId", "operationPath", "channelPath", "workflowId"]
 };
@@ -56300,6 +56562,15 @@ var Outputs2 = {
   },
   description: "A map between a friendly name and a dynamic output value defined using a Runtime Expression or a Selector Object. The name MUST use keys that match the regular expression: ^[a-zA-Z0-9_.-]+$."
 };
+var RequestBody3 = {
+  ...Arazzo1Types.RequestBody,
+  properties: {
+    ...Arazzo1Types.RequestBody.properties,
+    // A request body can be any literal value, so only an object that Respect evaluates as a
+    // Selector Object is read as one.
+    payload: (value) => isSelectorObject(value) ? "SelectorObject" : {}
+  }
+};
 var Replacement2 = {
   ...Arazzo1Types.Replacement,
   properties: {
@@ -56311,19 +56582,22 @@ var Replacement2 = {
     targetSelectorType: expressionTypeOrEnumResolver(["jsonpath", "xpath", "jsonpointer"], "The type of selector used in the target field.")
   }
 };
+var requiredActionFields = (value) => value?.parameters === void 0 ? ["type", "name"] : ["type", "name", "workflowId"];
 var SuccessActionObject2 = {
   ...Arazzo1Types.SuccessActionObject,
   properties: {
     ...Arazzo1Types.SuccessActionObject.properties,
-    parameters: "Parameters"
-  }
+    parameters: "ActionParameters"
+  },
+  required: requiredActionFields
 };
 var FailureActionObject2 = {
   ...Arazzo1Types.FailureActionObject,
   properties: {
     ...Arazzo1Types.FailureActionObject.properties,
-    parameters: "Parameters"
-  }
+    parameters: "ActionParameters"
+  },
+  required: requiredActionFields
 };
 var Arazzo1_1Types = {
   ...Arazzo1Types,
@@ -56331,6 +56605,8 @@ var Arazzo1_1Types = {
   SourceDescriptions: SourceDescriptions2,
   AsyncAPISourceDescription,
   Parameter: Parameter7,
+  ActionParameter,
+  ActionParameters,
   Step: Step2,
   CriterionObject: CriterionObject2,
   JSONPathExpression,
@@ -56339,6 +56615,7 @@ var Arazzo1_1Types = {
   ExpressionType,
   SelectorObject,
   Outputs: Outputs2,
+  RequestBody: RequestBody3,
   Replacement: Replacement2,
   SuccessActionObject: SuccessActionObject2,
   FailureActionObject: FailureActionObject2
@@ -56821,247 +57098,1231 @@ var OpenRpcTypes = {
 };
 
 // node_modules/@redocly/config/lib-esm/index.js
-var be = { hide: { type: "boolean" }, component: { type: "string", enum: ["radio", "checkbox"] }, label: { type: "string" }, items: { type: "array", items: { type: "string" } } };
-var N = { type: "object", properties: be, additionalProperties: false };
-var Xe = { type: "object", properties: { hide: { type: "boolean" }, label: { type: "string" }, placeholder: { type: "string" } }, additionalProperties: false };
-var c = { type: "object", properties: { hide: { type: "boolean" }, type: { type: "string", enum: ["rating", "sentiment", "comment", "reasons", "mood", "scale"] }, settings: { type: "object", properties: { label: { type: "string" }, submitText: { type: "string" }, buttonText: { type: "string" }, component: { type: "string", enum: ["radio", "checkbox"] }, items: { type: "array", items: { type: "string" }, minItems: 1 }, leftScaleLabel: { type: "string" }, rightScaleLabel: { type: "string" }, reasons: { type: "object", properties: { ...be, like: N, dislike: N, satisfied: N, neutral: N, dissatisfied: N }, additionalProperties: false }, comment: { type: "object", properties: { hide: { type: "boolean" }, label: { type: "string" }, likeLabel: { type: "string" }, dislikeLabel: { type: "string" }, satisfiedLabel: { type: "string" }, neutralLabel: { type: "string" }, dissatisfiedLabel: { type: "string" } }, additionalProperties: false }, optionalEmail: Xe }, additionalProperties: false } }, additionalProperties: false };
-var Qe = { type: "object", properties: { languages: { type: "array", items: { type: "object", properties: { lang: { type: "string" }, label: { type: "string" }, options: { type: "object", properties: { indent: { type: "string" }, withImports: { type: "boolean" }, withComments: { type: "boolean" }, binary: { type: "boolean" }, credentials: { type: "string", enum: ["omit", "same-origin", "include"] } }, additionalProperties: false } }, required: ["lang"], additionalProperties: false } }, skipOptionalParameters: { type: "boolean" }, withOAuth2Call: { type: "boolean" } }, additionalProperties: false };
-var j = { type: "array", items: { type: "object", properties: { title: { type: "string" }, url: { type: "string" } }, required: ["url"], additionalProperties: false } };
-var S = { type: "object", properties: { licenseKey: { type: "string" }, hideLoading: { type: "boolean" }, feedback: c, hideReplay: { type: "boolean" }, oAuth2RedirectURI: { type: "string" }, corsProxyUrl: { type: "string" }, sortRequiredPropsFirst: { type: "boolean" }, sanitize: { type: "boolean" }, hideDownloadButtons: { type: "boolean" }, downloadUrls: j, onlyRequiredInSamples: { type: "boolean" }, generatedSamplesMaxDepth: { oneOf: [{ type: "number" }, { type: "string" }] }, showExtensions: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "array", items: { type: "string" } }] }, hideSchemaTitles: { type: "boolean" }, jsonSamplesExpandLevel: { oneOf: [{ type: "number" }, { type: "string" }] }, schemasExpansionLevel: { oneOf: [{ type: "number" }, { type: "string" }] }, mockServer: { type: "object", properties: { url: { type: "string" }, position: { type: "string", enum: ["first", "last", "replace", "off"] }, description: { type: "string" } } }, maxDisplayedEnumValues: { type: "number" }, schemaDefinitionsTagName: { type: "string" }, layout: { type: "string", enum: ["stacked", "three-panel"] }, hideInfoMetadata: { type: "boolean" }, events: { type: "object" }, skipBundle: { type: "boolean" }, routingBasePath: { type: "string" }, codeSamples: Qe, ignoreNamedSchemas: { oneOf: [{ type: "array", items: { type: "string" } }, { type: "string" }] }, hidePropertiesPrefix: { type: "boolean" }, excludeFromSearch: { type: "boolean" }, showSchemaCatalogLinks: { type: "boolean" } }, additionalProperties: false };
-var h = { type: "object", properties: { includeByName: { type: "array", items: { type: "string" } }, excludeByName: { type: "array", items: { type: "string" } } }, additionalProperties: false };
-var Ze = { type: "object", properties: { name: { type: "string" }, items: h, queries: h, mutations: h, subscriptions: h, types: h, directives: h }, required: ["name"], additionalProperties: false };
-var et = { type: "object", properties: { requireExactGroups: { type: "boolean" }, groups: { type: "array", items: Ze }, otherItemsGroupName: { type: "string" } }, required: ["requireExactGroups", "groups", "otherItemsGroupName"], additionalProperties: false };
-var tt = { type: "object", properties: { name: { type: "string" }, url: { type: "string", format: "uri" }, email: { type: "string", format: "email" } }, additionalProperties: false };
-var ot = { type: "object", properties: { name: { type: "string" }, url: { type: "string", format: "uri" }, identifier: { type: "string" } }, additionalProperties: false };
-var st = { type: "object", properties: { title: { type: "string" }, version: { type: "string" }, description: { type: "string" }, termsOfService: { type: "string", format: "uri" }, contact: tt, license: ot }, additionalProperties: false };
-var u = { type: "object", properties: { menu: { type: "object", properties: { ...et.properties }, additionalProperties: false }, downloadUrls: j, apiLogo: { type: "object", properties: { imageUrl: { type: "string" }, href: { type: "string" }, altText: { type: "string" }, backgroundColor: { type: "string" } } }, jsonSamplesDepth: { type: "number" }, samplesMaxInlineArgs: { type: "number" }, licenseKey: { type: "string" }, fieldExpandLevel: { type: "number" }, baseUrlPath: { type: "string" }, metadata: { type: "object", properties: { apiId: { type: "string" } }, additionalProperties: true }, feedback: c, layout: { type: "string", enum: ["stacked", "three-panel"] }, showBuiltInScalars: { type: "boolean" }, showBuiltInDirectives: { type: "boolean" }, excludeFromSearch: { type: "boolean" }, info: st }, additionalProperties: false };
-var Ce = { type: "object", properties: { downloadUrls: j, apiLogo: { type: "object", properties: { imageUrl: { type: "string" }, href: { type: "string" }, altText: { type: "string" }, backgroundColor: { type: "string" } } }, jsonSamplesDepth: { type: "number" }, excludeFromSearch: { type: "boolean" }, samplesMaxInlineArgs: { type: "number" }, fieldExpandLevel: { type: "number" }, baseUrlPath: { type: "string" }, feedback: c, layout: { type: "string", enum: ["stacked", "three-panel"] } }, additionalProperties: false };
-var it = { type: "object", properties: { label: { type: "string" }, lang: { type: "string", enum: ["curl", "C#", "Go", "Java", "Java8+Apache", "JavaScript", "Node.js", "PHP", "Python", "R", "Ruby"] } }, required: ["lang"] };
-var rt = { type: "object", properties: { enum: { type: "string" }, enumSingleValue: { type: "string" }, enumArray: { type: "string" }, default: { type: "string" }, deprecated: { type: "string" }, example: { type: "string" }, examples: { type: "string" }, nullable: { type: "string" }, recursive: { type: "string" }, arrayOf: { type: "string" }, webhook: { type: "string" }, authorizations: { type: "string" }, tryItAuthBasicUsername: { type: "string" }, tryItAuthBasicPassword: { type: "string" } } };
-var Re = { type: "object", properties: { label: { type: "string" }, link: { type: "string" }, target: { type: "string" } }, required: ["label", "link"] };
-var at = { type: "object", properties: { beforeInfo: { type: "array", items: Re }, end: { type: "array", items: Re } } };
-var g = { type: "object", properties: { main: { type: "string" }, light: { type: "string" }, dark: { type: "string" }, contrastText: { type: "string" } } };
-var T = { type: "object", properties: { backgroundColor: { type: "string" }, borderColor: { type: "string" }, color: { type: "string" }, tabTextColor: { type: "string" } } };
-var nt = { type: "object", properties: I(g.properties, ["light", "dark"]) };
-var pt = { type: "object", properties: { basic: { type: "string" }, delete: { type: "string" }, get: { type: "string" }, head: { type: "string" }, link: { type: "string" }, options: { type: "string" }, patch: { type: "string" }, post: { type: "string" }, put: { type: "string" } } };
-var ct = { type: "object", properties: { error: T, info: T, redirect: T, success: T } };
-var yt = { type: "object", properties: b(g.properties, ["dark"]) };
-var lt = { type: "object", properties: { primary: { type: "string" }, secondary: { type: "string" }, light: { type: "string" } } };
-var dt = { type: "object", properties: { accent: g, border: nt, error: g, http: pt, primary: g, responses: ct, secondary: yt, success: g, text: lt, tonalOffset: { type: "number" }, warning: g } };
-var J = { type: "object", properties: { fontSize: { type: "string" }, padding: { type: "string" }, minWidth: { type: "string" } } };
-var mt = { type: "object", properties: { small: J, medium: J, large: J, xlarge: J } };
-var y = { type: "object", properties: { fontFamily: { type: "string" }, fontSize: { type: "string" }, fontWeight: { type: "string" }, lineHeight: { type: "string" } } };
-var gt = { type: "object", properties: { ...b(y.properties, ["fontSize", "lineHeight"]), borderRadius: { type: "string" }, hoverStyle: { type: "string" }, boxShadow: { type: "string" }, hoverBoxShadow: { type: "string" }, sizes: mt } };
-var Oe = { type: "object", properties: I(y.properties, ["fontSize", "lineHeight"]) };
-var ft = { type: "object", properties: { medium: Oe, small: Oe } };
-var St = { type: "object", properties: { ...b(y.properties, ["fontSize", "lineHeight"]), borderRadius: { type: "string" }, color: { type: "string" }, sizes: ft } };
-var ht = { type: "object", properties: { top: { type: "string" }, width: { type: "string" }, height: { type: "string" } } };
-var ut = { type: "object", properties: { borderRadius: { type: "string" }, backgroundColor: { type: "string" } } };
-var Pe = { type: "object", properties: { fullWidth: { type: "boolean" } } };
-var bt = { type: "object", properties: { buttons: gt, httpBadges: St, layoutControls: ht, panels: ut, tryItButton: Pe, tryItSendButton: Pe } };
-var v = { type: "object", properties: { small: { type: "string" }, medium: { type: "string" }, large: { type: "string" } } };
-var Ct = { type: "object", properties: { maxWidth: v } };
-var Rt = { type: "object", properties: { maxWidth: v, middlePanelMaxWidth: v } };
-var Ot = { type: "object", properties: { showDarkRightPanel: { type: "boolean" }, stacked: Ct, "three-panel": Rt } };
-var Ne = { type: "object", properties: { backgroundColor: { type: "string" }, border: { type: "string" } } };
-var Pt = { type: "object", properties: { breakFieldNames: { type: "boolean" }, caretColor: { type: "string" }, caretSize: { type: "string" }, constraints: Ne, defaultDetailsWidth: { type: "string" }, examples: Ne, labelsTextSize: { type: "string" }, linesColor: { type: "string" }, nestedBackground: { type: "string" }, nestingSpacing: { type: "string" }, requireLabelColor: { type: "string" }, typeNameColor: { type: "string" }, typeTitleColor: { type: "string" } } };
-var xe = { type: "object", properties: { subItemsColor: { type: "string" }, textTransform: { type: "string" }, fontWeight: { type: "string" } } };
-var Nt = { type: "object", properties: I(xe.properties, ["textTransform"]) };
-var jt = { type: "object", properties: { unit: { type: "number" }, paddingHorizontal: { type: "string" }, paddingVertical: { type: "string" }, offsetTop: { type: "string" }, offsetLeft: { type: "string" }, offsetNesting: { type: "string" } } };
-var xt = { type: "object", properties: { ...b(y.properties, ["fontWeight", "lineHeight"]), activeBgColor: { type: "string" }, activeTextColor: { type: "string" }, backgroundColor: { type: "string" }, borderRadius: { type: "string" }, breakPath: { type: "boolean" }, caretColor: { type: "string" }, caretSize: { type: "string" }, groupItems: xe, level1items: Nt, rightLineColor: { type: "string" }, separatorLabelColor: { type: "string" }, showAtBreakpoint: { type: "string" }, spacing: jt, textColor: { type: "string" }, width: { type: "string" } } };
-var k = { type: "object", properties: { ...y.properties, color: { type: "string" }, transform: { type: "string" } } };
-var Et = { type: "object", properties: { ...y.properties, backgroundColor: { type: "string" }, color: { type: "string" }, wordBreak: { type: "string", enum: ["break-all", "break-word", "keep-all", "normal", "revert", "unset", "inherit", "initial"] }, wrap: { type: "boolean" } } };
-var Tt = { type: "object", properties: b(y.properties, ["fontSize"]) };
-var Jt = { type: "object", properties: { color: { type: "string" }, hover: { type: "string" }, textDecoration: { type: "string" }, hoverTextDecoration: { type: "string" }, visited: { type: "string" } } };
-var kt = { type: "object", properties: { code: Et, fieldName: y, ...I(y.properties, ["fontSize", "fontFamily"]), fontWeightBold: { type: "string" }, fontWeightLight: { type: "string" }, fontWeightRegular: { type: "string" }, heading1: k, heading2: k, heading3: k, headings: Tt, lineHeight: { type: "string" }, links: Jt, optimizeSpeed: { type: "boolean" }, rightPanelHeading: k, smoothing: { type: "string", enum: ["auto", "none", "antialiased", "subpixel-antialiased", "grayscale"] } } };
-var vt = { type: "object", properties: { color: { type: "string" }, ...b(y.properties, ["fontWeight"]) } };
-var It = { type: "object", properties: { backgroundColor: { type: "string" }, borderRadius: { type: "string" }, tokens: vt } };
-var Lt = { type: "object", properties: { gutter: { type: "string" }, maxHeight: { type: "string" }, maxWidth: { type: "string" } } };
-var Dt = { type: "object", properties: { backgroundColor: { type: "string" }, color: { type: "string" } } };
-var je = { type: "object", properties: { custom: { type: "string" } } };
-var At = { type: "object", properties: { DownloadButton: je, NextSectionButton: je } };
-var _t = { type: "object", properties: { backgroundColor: { type: "string" }, panelBackgroundColor: { type: "string" }, panelControlsBackgroundColor: { type: "string" }, showAtBreakpoint: { type: "string" }, textColor: { type: "string" }, width: { type: "string" } } };
-var qt = { type: "object", properties: { borderRadius: { type: "string" } } };
-var Mt = { type: "object", properties: { sectionHorizontal: { type: "number" }, sectionVertical: { type: "number" }, unit: { type: "number" } } };
-var wt = { type: "object", properties: { breakpoints: v, codeBlock: It, colors: dt, components: bt, layout: Ot, logo: Lt, fab: Dt, overrides: At, rightPanel: _t, schema: Pt, shape: qt, sidebar: xt, spacing: Mt, typography: kt, links: { type: "object", properties: { color: { type: "string" } } }, codeSample: { type: "object", properties: { backgroundColor: { type: "string" } } } } };
-var Ut = { type: "object", properties: { skipOptionalParameters: { type: "boolean" }, languages: { type: "array", items: it } }, required: ["languages"] };
-var ie = { type: "object", properties: { theme: wt, ctrlFHijack: { type: "boolean" }, defaultSampleLanguage: { type: "string" }, disableDeepLinks: { type: "boolean" }, disableSearch: { type: "boolean" }, disableSidebar: { type: "boolean" }, downloadDefinitionUrl: { type: "string" }, expandDefaultServerVariables: { type: "boolean" }, enumSkipQuotes: { type: "boolean" }, expandDefaultRequest: { type: "boolean" }, expandDefaultResponse: { type: "boolean" }, expandResponses: { type: "string" }, expandSingleSchemaField: { type: "boolean" }, generateCodeSamples: Ut, generatedPayloadSamplesMaxDepth: { type: "number" }, hideDownloadButton: { type: "boolean" }, hideHostname: { type: "boolean" }, hideInfoSection: { type: "boolean" }, hideLogo: { type: "boolean" }, hideRequestPayloadSample: { type: "boolean" }, hideRightPanel: { type: "boolean" }, hideSchemaPattern: { type: "boolean" }, hideSingleRequestSampleTab: { type: "boolean" }, hideSecuritySection: { type: "boolean" }, hideTryItPanel: { type: "boolean" }, hideFab: { type: "boolean" }, hideOneOfDescription: { type: "boolean" }, htmlTemplate: { type: "string" }, jsonSampleExpandLevel: { oneOf: [{ type: "number", minimum: 1 }, { type: "string" }] }, labels: rt, menuToggle: { type: "boolean" }, nativeScrollbars: { type: "boolean" }, noAutoAuth: { type: "boolean" }, onDeepLinkClick: { type: "object" }, pagination: { type: "string", enum: ["none", "section", "item"] }, pathInMiddlePanel: { type: "boolean" }, payloadSampleIdx: { type: "number", minimum: 0 }, requiredPropsFirst: { type: "boolean" }, routingStrategy: { type: "string" }, samplesTabsMaxCount: { type: "number" }, schemaExpansionLevel: { oneOf: [{ type: "number", minimum: 0 }, { type: "string" }] }, minCharacterLengthToInitSearch: { type: "number", minimum: 1 }, maxResponseHeadersToShowInTryIt: { type: "number", minimum: 0 }, scrollYOffset: { oneOf: [{ type: "number" }, { type: "string" }] }, searchAutoExpand: { type: "boolean" }, searchFieldLevelBoost: { type: "number", minimum: 0 }, searchMaxDepth: { type: "number", minimum: 1 }, searchMode: { type: "string", enum: ["default", "path-only"] }, searchOperationTitleBoost: { type: "number" }, searchTagTitleBoost: { type: "number" }, sendXUserAgentInTryIt: { type: "boolean" }, showChangeLayoutButton: { type: "boolean" }, showConsole: { type: "boolean" }, showNextButton: { type: "boolean" }, showRightPanelToggle: { type: "boolean" }, showSecuritySchemeType: { type: "boolean" }, showWebhookVerb: { type: "boolean" }, showObjectSchemaExamples: { type: "boolean" }, disableTryItRequestUrlEncoding: { type: "boolean" }, sidebarLinks: at, sideNavStyle: { type: "string", enum: ["summary-only", "path-first", "id-only", "path-only"] }, simpleOneOfTypeLabel: { type: "boolean" }, sortEnumValuesAlphabetically: { type: "boolean" }, sortOperationsAlphabetically: { type: "boolean" }, sortPropsAlphabetically: { type: "boolean" }, sortTagsAlphabetically: { type: "boolean" }, suppressWarnings: { type: "boolean" }, unstable_externalDescription: { type: "boolean" }, unstable_ignoreMimeParameters: { type: "boolean" }, untrustedDefinition: { type: "boolean" }, showAccessMode: { type: "boolean" }, preserveOriginalExtensionsName: { type: "boolean" }, markdownHeadingsAnchorLevel: { type: "number" } }, additionalProperties: false };
-function I(d, se) {
-  return Object.fromEntries(se.filter((s) => s in d).map((s) => [s, d[s]]));
+var o = { type: "string", uiHint: "color" };
+var g = { nodeTypeName: void 0, type: "object", additionalProperties: { oneOf: [{ type: "string" }, { type: "object" }] }, description: "The rules configuration blocks set up linting rules and their severity. You can configure built-in rules, add configurable rules, and rules from plugins.", documentationLink: "https://redocly.com/docs/cli/configuration/reference/rules#rules" };
+var wt = { rules: g, oas2Rules: g, oas3_0Rules: g, oas3_1Rules: g, oas3_2Rules: g, async2Rules: g, async3Rules: g, arazzo1Rules: g, arazzo1_1Rules: g, overlay1Rules: g, openrpc1Rules: g, graphqlRules: g };
+var f = { nodeTypeName: void 0, type: "object", additionalProperties: true };
+var K = { preprocessors: f, oas2Preprocessors: f, oas3_0Preprocessors: f, oas3_1Preprocessors: f, oas3_2Preprocessors: f, async2Preprocessors: f, async3Preprocessors: f, arazzo1Preprocessors: f, arazzo1_1Preprocessors: f, overlay1Preprocessors: f, openrpc1Preprocessors: f };
+var u = { nodeTypeName: void 0, type: "object", additionalProperties: true };
+var Y = { decorators: u, oas2Decorators: u, oas3_0Decorators: u, oas3_1Decorators: u, oas3_2Decorators: u, async2Decorators: u, async3Decorators: u, arazzo1Decorators: u, arazzo1_1Decorators: u, overlay1Decorators: u, openrpc1Decorators: u };
+var Mt = { nodeTypeName: void 0, type: "array", items: { type: "string" }, description: "Use extends to inherit rules and their configurations from other rulesets.", documentationLink: "https://redocly.com/docs/cli/configuration/reference/extends" };
+var N = { ...wt, ...Y, ...K, extends: Mt };
+var L = { nodeTypeName: void 0, type: "object", additionalProperties: { type: "string", enum: ["off", "patch", "minor", "major"] }, description: "The diff configuration blocks set the semver impact of each diff rule: `off`, `patch`, `minor`, or `major`.", documentationLink: "https://redocly.com/docs/cli/configuration/reference/diff" };
+var Oe = { diff: L, oas3_0Diff: L, oas3_1Diff: L, oas3_2Diff: L, async3Diff: L };
+var I = (t) => t;
+var e = I({ ApiNavigation: "ApiNavigation", AsyncApi: "AsyncApi", AsyncApiLogo: "AsyncApiLogo", CodeSampleLanguageList: "CodeSampleLanguageList", CodeSampleLanguage: "CodeSampleLanguage", CodeSampleLanguageOptions: "CodeSampleLanguageOptions", DownloadUrlList: "DownloadUrlList", DownloadUrl: "DownloadUrl", Feedback: "Feedback", FeedbackComment: "FeedbackComment", FeedbackOptionalEmail: "FeedbackOptionalEmail", FeedbackReasons: "FeedbackReasons", FeedbackReason: "FeedbackReason", FeedbackSettings: "FeedbackSettings", GraphQL: "GraphQL", GraphQLContact: "GraphQLContact", GraphQLInfo: "GraphQLInfo", GraphQLLicense: "GraphQLLicense", GraphQLLogo: "GraphQLLogo", GraphQLMenu: "GraphQLMenu", GraphQLMenuGroupList: "GraphQLMenuGroupList", GraphQLMenuGroup: "GraphQLMenuGroup", GraphQLMenuTypeGroup: "GraphQLMenuTypeGroup", GraphQLMetadata: "GraphQLMetadata", GraphQLMockServer: "GraphQLMockServer", GraphQLServerList: "GraphQLServerList", GraphQLServer: "GraphQLServer", GraviteeAuthIdp: "GraviteeAuthIdp", GraviteeAuthStatic: "GraviteeAuthStatic", Grpc: "Grpc", GrpcCodeSamples: "GrpcCodeSamples", GrpcServerList: "GrpcServerList", GrpcServer: "GrpcServer", MockServer: "MockServer", NavigationActions: "NavigationActions", OidcAuthorizationRequestCustomParams: "OidcAuthorizationRequestCustomParams", OidcIssuerMetadata: "OidcIssuerMetadata", OidcTeamsClaimMap: "OidcTeamsClaimMap", OidcTokenRequestCustomParams: "OidcTokenRequestCustomParams", OpenApi: "OpenApi", OpenApiCodeSamples: "OpenApiCodeSamples", OpenApiGenerateCodeSamples: "OpenApiGenerateCodeSamples", OpenApiGenerateCodeSampleLanguageList: "OpenApiGenerateCodeSampleLanguageList", OpenApiGenerateCodeSampleLanguage: "OpenApiGenerateCodeSampleLanguage", OpenApiLabels: "OpenApiLabels", OpenApiMockServer: "OpenApiMockServer", OpenApiSidebarLinks: "OpenApiSidebarLinks", OpenApiSidebarLinkList: "OpenApiSidebarLinkList", OpenApiSidebarLink: "OpenApiSidebarLink", OpenApiTheme: "OpenApiTheme", OpenApiThemeBorderColors: "OpenApiThemeBorderColors", OpenApiThemeBreakpoints: "OpenApiThemeBreakpoints", OpenApiThemeButtonOverride: "OpenApiThemeButtonOverride", OpenApiThemeButtons: "OpenApiThemeButtons", OpenApiThemeButtonSizes: "OpenApiThemeButtonSizes", OpenApiThemeButtonSize: "OpenApiThemeButtonSize", OpenApiThemeCodeBlock: "OpenApiThemeCodeBlock", OpenApiThemeCodeBlockTokens: "OpenApiThemeCodeBlockTokens", OpenApiThemeCodeSample: "OpenApiThemeCodeSample", OpenApiThemeColors: "OpenApiThemeColors", OpenApiThemeColor: "OpenApiThemeColor", OpenApiThemeComponents: "OpenApiThemeComponents", OpenApiThemeFab: "OpenApiThemeFab", OpenApiThemeFont: "OpenApiThemeFont", OpenApiThemeHeadings: "OpenApiThemeHeadings", OpenApiThemeHeading: "OpenApiThemeHeading", OpenApiThemeHttpBadges: "OpenApiThemeHttpBadges", OpenApiThemeHttpBadgeSizes: "OpenApiThemeHttpBadgeSizes", OpenApiThemeHttpBadgeSize: "OpenApiThemeHttpBadgeSize", OpenApiThemeHttpColors: "OpenApiThemeHttpColors", OpenApiThemeLayout: "OpenApiThemeLayout", OpenApiThemeLayoutControls: "OpenApiThemeLayoutControls", OpenApiThemeLinks: "OpenApiThemeLinks", OpenApiThemeLogo: "OpenApiThemeLogo", OpenApiThemeOverrides: "OpenApiThemeOverrides", OpenApiThemePanels: "OpenApiThemePanels", OpenApiThemeResponseColors: "OpenApiThemeResponseColors", OpenApiThemeResponseColor: "OpenApiThemeResponseColor", OpenApiThemeRightPanel: "OpenApiThemeRightPanel", OpenApiThemeSchema: "OpenApiThemeSchema", OpenApiThemeSchemaColors: "OpenApiThemeSchemaColors", OpenApiThemeSecondaryColors: "OpenApiThemeSecondaryColors", OpenApiThemeShape: "OpenApiThemeShape", OpenApiThemeSidebar: "OpenApiThemeSidebar", OpenApiThemeSidebarGroupItems: "OpenApiThemeSidebarGroupItems", OpenApiThemeSidebarLevel1Items: "OpenApiThemeSidebarLevel1Items", OpenApiThemeSidebarSpacing: "OpenApiThemeSidebarSpacing", OpenApiThemeSpacing: "OpenApiThemeSpacing", OpenApiThemeStackedLayout: "OpenApiThemeStackedLayout", OpenApiThemeTextColors: "OpenApiThemeTextColors", OpenApiThemeThreePanelLayout: "OpenApiThemeThreePanelLayout", OpenApiThemeTryItButton: "OpenApiThemeTryItButton", OpenApiThemeTypography: "OpenApiThemeTypography", OpenApiThemeTypographyCode: "OpenApiThemeTypographyCode", OpenApiThemeTypographyLinks: "OpenApiThemeTypographyLinks", Platform: "Platform", PlatformAgent: "PlatformAgent", PlatformAgentContentChangeTrigger: "PlatformAgentContentChangeTrigger", PlatformAgentConversationResolvedTrigger: "PlatformAgentConversationResolvedTrigger", PlatformAgentCustomDutyList: "PlatformAgentCustomDutyList", PlatformAgentCustomDuty: "PlatformAgentCustomDuty", PlatformAgentDiscoveryDuty: "PlatformAgentDiscoveryDuty", PlatformAgentDutyList: "PlatformAgentDutyList", PlatformAgentDutyPullRequests: "PlatformAgentDutyPullRequests", PlatformAgentFeedbackDuty: "PlatformAgentFeedbackDuty", PlatformAgentFeedbackTrigger: "PlatformAgentFeedbackTrigger", PlatformAgentMcpServers: "PlatformAgentMcpServers", PlatformAgentMcpServer: "PlatformAgentMcpServer", PlatformAgentMcpServerHeaders: "PlatformAgentMcpServerHeaders", PlatformAgentReviewDuty: "PlatformAgentReviewDuty", PlatformAgentReviewSpecialistList: "PlatformAgentReviewSpecialistList", PlatformAgentReviewSpecialist: "PlatformAgentReviewSpecialist", PlatformAgentRules: "PlatformAgentRules", PlatformAgentScheduleTrigger: "PlatformAgentScheduleTrigger", PlatformAgentSeoDuty: "PlatformAgentSeoDuty", PlatformAgentChangelogDuty: "PlatformAgentChangelogDuty", PlatformAgentSourceRepositoryList: "PlatformAgentSourceRepositoryList", PlatformAgentSourceRepository: "PlatformAgentSourceRepository", PlatformAgentTranslationDuty: "PlatformAgentTranslationDuty", PlatformAgentSupportConversationsDuty: "PlatformAgentSupportConversationsDuty", PlatformAgentSupportDesks: "PlatformAgentSupportDesks", PlatformAgentFrontSupportDesk: "PlatformAgentFrontSupportDesk", PlatformAgentClearFeedSupportDesk: "PlatformAgentClearFeedSupportDesk", PlatformAgentIntercomSupportDesk: "PlatformAgentIntercomSupportDesk", PlatformAgentWriterDuty: "PlatformAgentWriterDuty", PlatformAiReadiness: "PlatformAiReadiness", PlatformIgnoreLint: "PlatformIgnoreLint", PlatformJobList: "PlatformJobList", PlatformJob: "PlatformJob", PlatformJobBuildTrigger: "PlatformJobBuildTrigger", PlatformJobInputs: "PlatformJobInputs", PlatformJobScheduleTrigger: "PlatformJobScheduleTrigger", PlatformJobSeverity: "PlatformJobSeverity", PlatformJobSlo: "PlatformJobSlo", Rbac: "Rbac", RbacContent: "RbacContent", RbacEntitiesCatalog: "RbacEntitiesCatalog", RbacEntitiesCatalogCatalogs: "RbacEntitiesCatalogCatalogs", RbacEntitiesCatalogEntities: "RbacEntitiesCatalogEntities", RbacEntitiesCatalogEntitiesGroupList: "RbacEntitiesCatalogEntitiesGroupList", RbacEntitiesCatalogEntitiesGroup: "RbacEntitiesCatalogEntitiesGroup", RbacEntitiesCatalogEntitiesTypes: "RbacEntitiesCatalogEntitiesTypes", RbacFeatures: "RbacFeatures", RbacScopeItems: "RbacScopeItems", RedirectSource: "RedirectSource", Redirects: "Redirects", Saml2TeamsAttributeMap: "Saml2TeamsAttributeMap", ScorecardClassic: "ScorecardClassic", ScorecardClassicLevelList: "ScorecardClassicLevelList", ScorecardClassicLevel: "ScorecardClassicLevel", ScorecardClassicTargetList: "ScorecardClassicTargetList", ScorecardClassicTarget: "ScorecardClassicTarget", ScorecardClassicTargetWhere: "ScorecardClassicTargetWhere", ScorecardClassicTargetWhereMetadata: "ScorecardClassicTargetWhereMetadata", ScorecardClassicTeamMetadataProperty: "ScorecardClassicTeamMetadataProperty" });
+var V = { type: "object", nodeTypeName: e.NavigationActions, properties: { hide: { type: "boolean" }, items: { type: "array", items: { type: "string", enum: ["copy", "view", "chatgpt", "claude", "grok", "docs-mcp-claude", "docs-mcp-vscode", "docs-mcp-cursor", "copy-mcp-url"] } } }, additionalProperties: false };
+var T = { type: "object", nodeTypeName: e.ApiNavigation, properties: { actions: V }, additionalProperties: false };
+var Re = { hide: { type: "boolean" }, component: { type: "string", enum: ["radio", "checkbox"] }, label: { type: "string" }, items: { type: "array", items: { type: "string" } } };
+var J = { type: "object", nodeTypeName: e.FeedbackReason, properties: Re, additionalProperties: false };
+var Gt = { type: "object", nodeTypeName: e.FeedbackOptionalEmail, properties: { hide: { type: "boolean" }, label: { type: "string" }, placeholder: { type: "string" } }, additionalProperties: false };
+var h = { type: "object", nodeTypeName: e.Feedback, properties: { hide: { type: "boolean" }, type: { type: "string", enum: ["rating", "sentiment", "comment", "mood", "scale"] }, settings: { type: "object", nodeTypeName: e.FeedbackSettings, properties: { label: { type: "string" }, submitText: { type: "string" }, buttonText: { type: "string" }, component: { type: "string", enum: ["radio", "checkbox"] }, items: { type: "array", items: { type: "string" }, minItems: 1 }, leftScaleLabel: { type: "string" }, rightScaleLabel: { type: "string" }, reasons: { type: "object", nodeTypeName: e.FeedbackReasons, properties: { ...Re, like: J, dislike: J, satisfied: J, neutral: J, dissatisfied: J }, additionalProperties: false }, comment: { type: "object", nodeTypeName: e.FeedbackComment, properties: { hide: { type: "boolean" }, label: { type: "string" }, likeLabel: { type: "string" }, dislikeLabel: { type: "string" }, satisfiedLabel: { type: "string" }, neutralLabel: { type: "string" }, dissatisfiedLabel: { type: "string" } }, additionalProperties: false }, optionalEmail: Gt }, additionalProperties: false } }, additionalProperties: false };
+var Ft = { type: "object", nodeTypeName: e.OpenApiCodeSamples, properties: { languages: { type: "array", nodeTypeName: e.CodeSampleLanguageList, items: { type: "object", nodeTypeName: e.CodeSampleLanguage, properties: { lang: { type: "string" }, label: { type: "string" }, options: { type: "object", nodeTypeName: e.CodeSampleLanguageOptions, properties: { indent: { type: "string" }, withImports: { type: "boolean" }, withComments: { type: "boolean" }, binary: { type: "boolean" }, credentials: { type: "string", enum: ["omit", "same-origin", "include"] } }, additionalProperties: false } }, required: ["lang"], additionalProperties: false } }, skipOptionalParameters: { type: "boolean" }, withOAuth2Call: { type: "boolean" } }, additionalProperties: false };
+var P = { type: "array", nodeTypeName: e.DownloadUrlList, items: { type: "object", nodeTypeName: e.DownloadUrl, properties: { title: { type: "string" }, url: { type: "string" } }, required: ["url"], additionalProperties: false } };
+var d = { type: "object", properties: { licenseKey: { type: "string" }, hideLoading: { type: "boolean" }, feedback: h, hideReplay: { type: "boolean" }, navigation: T, oAuth2RedirectURI: { type: "string" }, corsProxyUrl: { type: "string" }, sortRequiredPropsFirst: { type: "boolean" }, sanitize: { type: "boolean" }, hideDownloadButtons: { type: "boolean" }, downloadUrls: P, onlyRequiredInSamples: { type: "boolean" }, generatedSamplesMaxDepth: { oneOf: [{ type: "number" }, { type: "string" }] }, showExtensions: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "array", items: { type: "string" } }] }, hideSchemaTitles: { type: "boolean" }, jsonSamplesExpandLevel: { oneOf: [{ type: "number" }, { type: "string" }] }, schemasExpansionLevel: { oneOf: [{ type: "number" }, { type: "string" }] }, mockServer: { type: "object", nodeTypeName: e.OpenApiMockServer, properties: { url: { type: "string" }, position: { type: "string", enum: ["first", "last", "replace", "off"] }, description: { type: "string" } } }, maxDisplayedEnumValues: { type: "number" }, schemaDefinitionsTagName: { type: "string" }, layout: { type: "string", enum: ["stacked", "three-panel"] }, hideInfoMetadata: { type: "boolean" }, events: { type: "object" }, skipBundle: { type: "boolean" }, routingBasePath: { type: "string" }, codeSamples: Ft, ignoreNamedSchemas: { oneOf: [{ type: "array", items: { type: "string" } }, { type: "string" }] }, hidePropertiesPrefix: { type: "boolean" }, excludeFromSearch: { type: "boolean" }, showSchemaCatalogLinks: { type: "boolean" } }, additionalProperties: false };
+var Bt = { type: "object", nodeTypeName: e.OpenApiGenerateCodeSampleLanguage, properties: { label: { type: "string" }, lang: { type: "string", enum: ["curl", "C#", "Go", "Java", "Java8+Apache", "JavaScript", "Node.js", "PHP", "Python", "R", "Ruby"] } }, required: ["lang"] };
+var Ut = { type: "object", nodeTypeName: e.OpenApiLabels, properties: { enum: { type: "string" }, enumSingleValue: { type: "string" }, enumArray: { type: "string" }, default: { type: "string" }, deprecated: { type: "string" }, example: { type: "string" }, examples: { type: "string" }, nullable: { type: "string" }, recursive: { type: "string" }, arrayOf: { type: "string" }, webhook: { type: "string" }, authorizations: { type: "string" }, tryItAuthBasicUsername: { type: "string" }, tryItAuthBasicPassword: { type: "string" } } };
+var Ht = { type: "object", nodeTypeName: e.OpenApiSidebarLink, properties: { label: { type: "string" }, link: { type: "string" }, target: { type: "string" } }, required: ["label", "link"] };
+var Ne = { type: "array", nodeTypeName: e.OpenApiSidebarLinkList, items: Ht };
+var zt = { type: "object", nodeTypeName: e.OpenApiSidebarLinks, properties: { beforeInfo: Ne, end: Ne } };
+var A = { type: "object", nodeTypeName: e.OpenApiThemeColor, properties: { main: { type: "string" }, light: { type: "string" }, dark: { type: "string" }, contrastText: { type: "string" } } };
+var q = { type: "object", nodeTypeName: e.OpenApiThemeResponseColor, properties: { backgroundColor: o, borderColor: o, color: o, tabTextColor: o } };
+var Kt = { type: "object", nodeTypeName: e.OpenApiThemeBorderColors, properties: G(A.properties, ["light", "dark"]) };
+var Yt = { type: "object", nodeTypeName: e.OpenApiThemeHttpColors, properties: { basic: { type: "string" }, delete: { type: "string" }, get: { type: "string" }, head: { type: "string" }, link: { type: "string" }, options: { type: "string" }, patch: { type: "string" }, post: { type: "string" }, put: { type: "string" } } };
+var Vt = { type: "object", nodeTypeName: e.OpenApiThemeResponseColors, properties: { error: q, info: q, redirect: q, success: q } };
+var Qt = { type: "object", nodeTypeName: e.OpenApiThemeSecondaryColors, properties: j(A.properties, ["dark"]) };
+var Wt = { type: "object", nodeTypeName: e.OpenApiThemeTextColors, properties: { primary: { type: "string" }, secondary: { type: "string" }, light: { type: "string" } } };
+var $t = { type: "object", nodeTypeName: e.OpenApiThemeColors, properties: { accent: A, border: Kt, error: A, http: Yt, primary: A, responses: Vt, secondary: Qt, success: A, text: Wt, tonalOffset: { type: "number" }, warning: A } };
+var _ = { type: "object", nodeTypeName: e.OpenApiThemeButtonSize, properties: { fontSize: { type: "string" }, padding: { type: "string" }, minWidth: { type: "string" } } };
+var Xt = { type: "object", nodeTypeName: e.OpenApiThemeButtonSizes, properties: { small: _, medium: _, large: _, xlarge: _ } };
+var S = { type: "object", nodeTypeName: e.OpenApiThemeFont, properties: { fontFamily: { type: "string" }, fontSize: { type: "string" }, fontWeight: { type: "string" }, lineHeight: { type: "string" } } };
+var Zt = { type: "object", nodeTypeName: e.OpenApiThemeButtons, properties: { ...j(S.properties, ["fontSize", "lineHeight"]), borderRadius: { type: "string" }, hoverStyle: { type: "string" }, boxShadow: { type: "string" }, hoverBoxShadow: { type: "string" }, sizes: Xt } };
+var Pe = { type: "object", nodeTypeName: e.OpenApiThemeHttpBadgeSize, properties: G(S.properties, ["fontSize", "lineHeight"]) };
+var eo = { type: "object", nodeTypeName: e.OpenApiThemeHttpBadgeSizes, properties: { medium: Pe, small: Pe } };
+var to = { type: "object", nodeTypeName: e.OpenApiThemeHttpBadges, properties: { ...j(S.properties, ["fontSize", "lineHeight"]), borderRadius: { type: "string" }, color: o, sizes: eo } };
+var oo = { type: "object", nodeTypeName: e.OpenApiThemeLayoutControls, properties: { top: { type: "string" }, width: { type: "string" }, height: { type: "string" } } };
+var io = { type: "object", nodeTypeName: e.OpenApiThemePanels, properties: { borderRadius: { type: "string" }, backgroundColor: o } };
+var Ae = { type: "object", nodeTypeName: e.OpenApiThemeTryItButton, properties: { fullWidth: { type: "boolean" } } };
+var ro = { type: "object", nodeTypeName: e.OpenApiThemeComponents, properties: { buttons: Zt, httpBadges: to, layoutControls: oo, panels: io, tryItButton: Ae, tryItSendButton: Ae } };
+var M = { type: "object", nodeTypeName: e.OpenApiThemeBreakpoints, properties: { small: { type: "string" }, medium: { type: "string" }, large: { type: "string" } } };
+var so = { type: "object", nodeTypeName: e.OpenApiThemeStackedLayout, properties: { maxWidth: M } };
+var no = { type: "object", nodeTypeName: e.OpenApiThemeThreePanelLayout, properties: { maxWidth: M, middlePanelMaxWidth: M } };
+var ao = { type: "object", nodeTypeName: e.OpenApiThemeLayout, properties: { showDarkRightPanel: { type: "boolean" }, stacked: so, "three-panel": no } };
+var Ee = { type: "object", nodeTypeName: e.OpenApiThemeSchemaColors, properties: { backgroundColor: o, border: { type: "string" } } };
+var po = { type: "object", nodeTypeName: e.OpenApiThemeSchema, properties: { breakFieldNames: { type: "boolean" }, caretColor: o, caretSize: { type: "string" }, constraints: Ee, defaultDetailsWidth: { type: "string" }, examples: Ee, labelsTextSize: { type: "string" }, linesColor: o, nestedBackground: { type: "string" }, nestingSpacing: { type: "string" }, requireLabelColor: o, typeNameColor: o, typeTitleColor: o } };
+var ke = { type: "object", nodeTypeName: e.OpenApiThemeSidebarGroupItems, properties: { subItemsColor: o, textTransform: { type: "string" }, fontWeight: { type: "string" } } };
+var co = { type: "object", nodeTypeName: e.OpenApiThemeSidebarLevel1Items, properties: G(ke.properties, ["textTransform"]) };
+var yo = { type: "object", nodeTypeName: e.OpenApiThemeSidebarSpacing, properties: { unit: { type: "number" }, paddingHorizontal: { type: "string" }, paddingVertical: { type: "string" }, offsetTop: { type: "string" }, offsetLeft: { type: "string" }, offsetNesting: { type: "string" } } };
+var lo = { type: "object", nodeTypeName: e.OpenApiThemeSidebar, properties: { ...j(S.properties, ["fontWeight", "lineHeight"]), activeBgColor: o, activeTextColor: o, backgroundColor: o, borderRadius: { type: "string" }, breakPath: { type: "boolean" }, caretColor: o, caretSize: { type: "string" }, groupItems: ke, level1items: co, rightLineColor: o, separatorLabelColor: o, showAtBreakpoint: { type: "string" }, spacing: yo, textColor: o, width: { type: "string" } } };
+var w = { type: "object", nodeTypeName: e.OpenApiThemeHeading, properties: { ...S.properties, color: o, transform: { type: "string" } } };
+var mo = { type: "object", nodeTypeName: e.OpenApiThemeTypographyCode, properties: { ...S.properties, backgroundColor: o, color: o, wordBreak: { type: "string", enum: ["break-all", "break-word", "keep-all", "normal", "revert", "unset", "inherit", "initial"] }, wrap: { type: "boolean" } } };
+var go = { type: "object", nodeTypeName: e.OpenApiThemeHeadings, properties: j(S.properties, ["fontSize"]) };
+var fo = { type: "object", nodeTypeName: e.OpenApiThemeTypographyLinks, properties: { color: o, hover: { type: "string" }, textDecoration: { type: "string" }, hoverTextDecoration: { type: "string" }, visited: { type: "string" } } };
+var uo = { type: "object", nodeTypeName: e.OpenApiThemeTypography, properties: { code: mo, fieldName: S, ...G(S.properties, ["fontSize", "fontFamily"]), fontWeightBold: { type: "string" }, fontWeightLight: { type: "string" }, fontWeightRegular: { type: "string" }, heading1: w, heading2: w, heading3: w, headings: go, lineHeight: { type: "string" }, links: fo, optimizeSpeed: { type: "boolean" }, rightPanelHeading: w, smoothing: { type: "string", enum: ["auto", "none", "antialiased", "subpixel-antialiased", "grayscale"] } } };
+var ho = { type: "object", nodeTypeName: e.OpenApiThemeCodeBlockTokens, properties: { color: o, ...j(S.properties, ["fontWeight"]) } };
+var So = { type: "object", nodeTypeName: e.OpenApiThemeCodeBlock, properties: { backgroundColor: o, borderRadius: { type: "string" }, tokens: ho } };
+var bo = { type: "object", nodeTypeName: e.OpenApiThemeLogo, properties: { gutter: { type: "string" }, maxHeight: { type: "string" }, maxWidth: { type: "string" } } };
+var Co = { type: "object", nodeTypeName: e.OpenApiThemeFab, properties: { backgroundColor: o, color: o } };
+var je = { type: "object", nodeTypeName: e.OpenApiThemeButtonOverride, properties: { custom: { type: "string" } } };
+var To = { type: "object", nodeTypeName: e.OpenApiThemeOverrides, properties: { DownloadButton: je, NextSectionButton: je } };
+var Oo = { type: "object", nodeTypeName: e.OpenApiThemeRightPanel, properties: { backgroundColor: o, panelBackgroundColor: o, panelControlsBackgroundColor: o, showAtBreakpoint: { type: "string" }, textColor: o, width: { type: "string" } } };
+var Ro = { type: "object", nodeTypeName: e.OpenApiThemeShape, properties: { borderRadius: { type: "string" } } };
+var No = { type: "object", nodeTypeName: e.OpenApiThemeSpacing, properties: { sectionHorizontal: { type: "number" }, sectionVertical: { type: "number" }, unit: { type: "number" } } };
+var Po = { type: "object", nodeTypeName: e.OpenApiTheme, properties: { breakpoints: M, codeBlock: So, colors: $t, components: ro, layout: ao, logo: bo, fab: Co, overrides: To, rightPanel: Oo, schema: po, shape: Ro, sidebar: lo, spacing: No, typography: uo, links: { type: "object", nodeTypeName: e.OpenApiThemeLinks, properties: { color: o } }, codeSample: { type: "object", nodeTypeName: e.OpenApiThemeCodeSample, properties: { backgroundColor: o } } } };
+var Ao = { type: "object", nodeTypeName: e.OpenApiGenerateCodeSamples, properties: { skipOptionalParameters: { type: "boolean" }, languages: { type: "array", nodeTypeName: e.OpenApiGenerateCodeSampleLanguageList, items: Bt } }, required: ["languages"] };
+var ve = { type: "object", properties: { theme: Po, ctrlFHijack: { type: "boolean" }, defaultSampleLanguage: { type: "string" }, disableDeepLinks: { type: "boolean" }, disableSearch: { type: "boolean" }, disableSidebar: { type: "boolean" }, downloadDefinitionUrl: { type: "string" }, expandDefaultServerVariables: { type: "boolean" }, enumSkipQuotes: { type: "boolean" }, expandDefaultRequest: { type: "boolean" }, expandDefaultResponse: { type: "boolean" }, expandResponses: { type: "string" }, expandSingleSchemaField: { type: "boolean" }, generateCodeSamples: Ao, generatedPayloadSamplesMaxDepth: { type: "number" }, hideDownloadButton: { type: "boolean" }, hideHostname: { type: "boolean" }, hideInfoSection: { type: "boolean" }, hideLogo: { type: "boolean" }, hideRequestPayloadSample: { type: "boolean" }, hideRightPanel: { type: "boolean" }, hideSchemaPattern: { type: "boolean" }, hideSingleRequestSampleTab: { type: "boolean" }, hideSecuritySection: { type: "boolean" }, hideTryItPanel: { type: "boolean" }, hideFab: { type: "boolean" }, hideOneOfDescription: { type: "boolean" }, htmlTemplate: { type: "string" }, jsonSampleExpandLevel: { oneOf: [{ type: "number", minimum: 1 }, { type: "string" }] }, labels: Ut, menuToggle: { type: "boolean" }, nativeScrollbars: { type: "boolean" }, noAutoAuth: { type: "boolean" }, onDeepLinkClick: { type: "object" }, pagination: { type: "string", enum: ["none", "section", "item"] }, pathInMiddlePanel: { type: "boolean" }, payloadSampleIdx: { type: "number", minimum: 0 }, requiredPropsFirst: { type: "boolean" }, routingStrategy: { type: "string" }, samplesTabsMaxCount: { type: "number" }, schemaExpansionLevel: { oneOf: [{ type: "number", minimum: 0 }, { type: "string" }] }, minCharacterLengthToInitSearch: { type: "number", minimum: 1 }, maxResponseHeadersToShowInTryIt: { type: "number", minimum: 0 }, scrollYOffset: { oneOf: [{ type: "number" }, { type: "string" }] }, searchAutoExpand: { type: "boolean" }, searchFieldLevelBoost: { type: "number", minimum: 0 }, searchMaxDepth: { type: "number", minimum: 1 }, searchMode: { type: "string", enum: ["default", "path-only"] }, searchOperationTitleBoost: { type: "number" }, searchTagTitleBoost: { type: "number" }, sendXUserAgentInTryIt: { type: "boolean" }, showChangeLayoutButton: { type: "boolean" }, showConsole: { type: "boolean" }, showNextButton: { type: "boolean" }, showRightPanelToggle: { type: "boolean" }, showSecuritySchemeType: { type: "boolean" }, showWebhookVerb: { type: "boolean" }, showObjectSchemaExamples: { type: "boolean" }, disableTryItRequestUrlEncoding: { type: "boolean" }, sidebarLinks: zt, sideNavStyle: { type: "string", enum: ["summary-only", "path-first", "id-only", "path-only"] }, simpleOneOfTypeLabel: { type: "boolean" }, sortEnumValuesAlphabetically: { type: "boolean" }, sortOperationsAlphabetically: { type: "boolean" }, sortPropsAlphabetically: { type: "boolean" }, sortTagsAlphabetically: { type: "boolean" }, suppressWarnings: { type: "boolean" }, unstable_externalDescription: { type: "boolean" }, unstable_ignoreMimeParameters: { type: "boolean" }, untrustedDefinition: { type: "boolean" }, showAccessMode: { type: "boolean" }, preserveOriginalExtensionsName: { type: "boolean" }, markdownHeadingsAnchorLevel: { type: "number" } }, additionalProperties: false };
+function G(t, r) {
+  return Object.fromEntries(r.filter((i) => i in t).map((i) => [i, t[i]]));
 }
-function b(d, se) {
-  return Object.fromEntries(Object.entries(d).filter(([s]) => !se.includes(s)));
+function j(t, r) {
+  return Object.fromEntries(Object.entries(t).filter(([i]) => !r.includes(i)));
 }
-var r = { nodeTypeName: void 0, type: "object", additionalProperties: { oneOf: [{ type: "string" }, { type: "object" }] }, description: "The rules configuration blocks set up linting rules and their severity. You can configure built-in rules, add configurable rules, and rules from plugins.", documentationLink: "https://redocly.com/docs/cli/configuration/reference/rules#rules" };
-var zt = { rules: r, oas2Rules: r, oas3_0Rules: r, oas3_1Rules: r, oas3_2Rules: r, async2Rules: r, async3Rules: r, arazzo1Rules: r, arazzo1_1Rules: r, overlay1Rules: r, openrpc1Rules: r, graphqlRules: r };
-var n = { nodeTypeName: void 0, type: "object", additionalProperties: true };
-var Bt = { preprocessors: n, oas2Preprocessors: n, oas3_0Preprocessors: n, oas3_1Preprocessors: n, oas3_2Preprocessors: n, async2Preprocessors: n, async3Preprocessors: n, arazzo1Preprocessors: n, arazzo1_1Preprocessors: n, overlay1Preprocessors: n, openrpc1Preprocessors: n };
-var p = { nodeTypeName: void 0, type: "object", additionalProperties: true };
-var Gt = { decorators: p, oas2Decorators: p, oas3_0Decorators: p, oas3_1Decorators: p, oas3_2Decorators: p, async2Decorators: p, async3Decorators: p, arazzo1Decorators: p, arazzo1_1Decorators: p, overlay1Decorators: p, openrpc1Decorators: p };
-var Ft = { nodeTypeName: void 0, type: "array", items: { type: "string" }, description: "Use extends to inherit rules and their configurations from other rulesets.", documentationLink: "https://redocly.com/docs/cli/configuration/reference/extends" };
-var f = { ...zt, ...Gt, ...Bt, extends: Ft };
-var L = (d) => d;
-var i = L({ RedirectSource: "RedirectSource", Redirects: "Redirects", ScorecardClassic: "ScorecardClassic", ScorecardClassicLevelList: "ScorecardClassicLevelList", ScorecardClassicLevel: "ScorecardClassicLevel", ScorecardClassicTargetList: "ScorecardClassicTargetList", ScorecardClassicTarget: "ScorecardClassicTarget", ScorecardClassicTargetWhere: "ScorecardClassicTargetWhere", ScorecardClassicTargetWhereMetadata: "ScorecardClassicTargetWhereMetadata", ScorecardClassicTeamMetadataProperty: "ScorecardClassicTeamMetadataProperty" });
-var o = { type: "object", properties: { hide: { type: "boolean" } }, additionalProperties: false };
-var Ee = { type: "object", properties: { src: { type: "string" }, async: { type: "boolean" }, crossorigin: { type: "string" }, defer: { type: "boolean" }, fetchpriority: { type: "string" }, integrity: { type: "string" }, module: { type: "boolean" }, nomodule: { type: "boolean" }, nonce: { type: "string" }, referrerpolicy: { type: "string" }, type: { type: "string" }, consent: { type: "string", enum: ["analytics", "marketing"] } }, required: ["src"], additionalProperties: true };
-var re = { type: "object", properties: { page: { type: "string", uiHint: "file" }, directory: { type: "string", uiHint: "file" }, disconnect: { type: "boolean" }, group: { type: "string" }, label: { type: "string" }, href: { type: "string" }, external: { type: "boolean" }, labelTranslationKey: { type: "string" }, groupTranslationKey: { type: "string" }, icon: { oneOf: [{ type: "string" }, { type: "object", properties: { srcSet: { type: "string" } }, required: ["srcSet"] }] }, separator: { type: "string" }, separatorLine: { type: "boolean" }, linePosition: { type: "string", enum: ["top", "bottom"] }, version: { type: "string" }, menuStyle: { type: "string", enum: ["drilldown"] }, expanded: { type: "string", const: "always" }, selectFirstItemOnExpand: { type: "boolean" }, flatten: { type: "boolean" }, linkedSidebars: { type: "array", items: { type: "string" } }, items: { type: "array", items: { type: "object", additionalProperties: true } }, rbac: { type: "object", additionalProperties: { type: "string" } }, additionalProps: { type: "object", additionalProperties: true } } };
-var ae = { type: "array", items: { ...re, properties: { ...re.properties, items: { type: "array", items: re } } } };
-var Yt = { type: "object", properties: { name: { type: "string" }, icon: { type: "string" }, folder: { type: "string" } }, additionalProperties: false, required: ["name", "folder"] };
-var Ht = { type: "object", properties: { hide: { type: "boolean" }, suggestions: { type: "array", items: { type: "string" } }, prompt: { type: "string" } }, additionalProperties: false };
-var Vt = { type: "array", items: { type: "object", required: ["name", "field", "type"], properties: { name: { type: "string" }, field: { type: "string" }, type: { type: "string", enum: ["multi-select", "select", "tags"] } }, additionalProperties: false } };
-var Wt = { type: "object", properties: { facets: Vt, ...o.properties }, additionalProperties: false };
-var Kt = { type: "object", properties: { page: { type: "string", uiHint: "file" }, label: { type: "string" }, labelTranslationKey: { type: "string" } }, required: ["page"] };
-var D = { type: "object", properties: { image: { type: "string", uiHint: "file" }, srcSet: { type: "string" }, altText: { type: "string" }, link: { type: "string" }, favicon: { type: "string", uiHint: "file" } }, additionalProperties: false };
-var A = { type: "object", properties: { items: ae, ...o.properties }, additionalProperties: false };
-var _ = { type: "object", additionalProperties: Yt };
-var q = { type: "object", properties: { items: ae, copyrightText: { type: "string" }, logo: o, ...o.properties }, additionalProperties: false };
-var M = { type: "object", properties: { separatorLine: { type: "boolean" }, linePosition: { type: "string", enum: ["top", "bottom"] }, ...o.properties }, additionalProperties: false };
-var w = { type: "object", properties: { head: { type: "array", items: Ee }, body: { type: "array", items: Ee } }, additionalProperties: false };
-var U = { type: "array", items: { type: "object", properties: { href: { type: "string" }, as: { type: "string" }, crossorigin: { type: "string" }, fetchpriority: { type: "string" }, hreflang: { type: "string" }, imagesizes: { type: "string" }, imagesrcset: { type: "string" }, integrity: { type: "string" }, media: { type: "string" }, prefetch: { type: "string" }, referrerpolicy: { type: "string" }, rel: { type: "string" }, sizes: { type: "string" }, title: { type: "string" }, type: { type: "string" } }, required: ["href"], additionalProperties: true } };
-var z = { type: "object", properties: { engine: { type: "string", enum: ["flexsearch", "typesense"] }, ai: Ht, filters: Wt, placement: { type: "string" }, shortcuts: { type: "array", items: { type: "string" } }, suggestedPages: { type: "array", items: Kt }, ...o.properties }, additionalProperties: false };
-var B = { type: "object", properties: { hide: { type: "boolean" }, suggestions: { type: "array", items: { type: "string" } }, prompt: { type: "string" }, trigger: { type: "object", properties: { hide: { type: "boolean" }, inputType: { type: "string", enum: ["button", "icon"] }, inputIcon: { type: "string", enum: ["chat", "sparkles", "redocly"] } }, additionalProperties: false } }, additionalProperties: false };
-var G = { type: "object", properties: { ignoreDetection: { type: "boolean" }, modes: { type: "array", items: { type: "string" } }, ...o.properties }, additionalProperties: false };
-var C = { type: "string", enum: ["slate", "pink", "coral", "amber", "jade", "cyan", "ocean", "indigo", "iris"] };
-var $t = { type: "object", properties: { ...o.properties, items: { type: "array", items: { type: "string", enum: ["copy", "view", "chatgpt", "claude", "docs-mcp-cursor", "docs-mcp-vscode"] } } }, additionalProperties: false };
-var F = { type: "object", properties: { nextButton: { type: "object", properties: { text: { type: "string" }, ...o.properties }, additionalProperties: false }, previousButton: { type: "object", properties: { text: { type: "string" }, ...o.properties }, additionalProperties: false }, actions: $t }, additionalProperties: false };
-var Y = { type: "object", properties: { elementFormat: { type: "string" }, copy: { type: "object", properties: { ...o.properties }, additionalProperties: false }, report: { type: "object", properties: { tooltipText: { type: "string" }, buttonText: { type: "string" }, label: { type: "string" }, ...o.properties }, additionalProperties: false }, expand: { type: "object", properties: { ...o.properties }, additionalProperties: false }, collapse: { type: "object", properties: { ...o.properties }, additionalProperties: false } }, additionalProperties: false };
-var H = { type: "object", properties: { frontMatterKeysToResolve: { type: "array", items: { type: "string" } }, partialsFolders: { type: "array", items: { type: "string" } }, lastUpdatedBlock: { type: "object", properties: { format: { type: "string", enum: ["timeago", "iso", "long", "short"] }, locale: { type: "string" }, ...o.properties }, additionalProperties: false }, toc: { type: "object", properties: { header: { type: "string" }, depth: { type: "integer", minimum: 1 }, ...o.properties }, additionalProperties: false }, editPage: { type: "object", properties: { baseUrl: { type: "string" }, ...o.properties }, additionalProperties: false }, template: { type: "object", additionalProperties: { type: "string" } } }, additionalProperties: false };
-var R = { ...S, properties: { ...S.properties, ...ie.properties } };
-var Ys = { ...S, properties: { ...S.properties, ...ie.properties } };
-var Xt = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, scriptUrl: { type: "string" }, pageViewEventName: { type: "string" } }, additionalProperties: false, required: ["scriptUrl"] };
-var Qt = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, apiKey: { type: "string" }, head: { type: "boolean" }, respectDNT: { type: "boolean" }, exclude: { type: "array", items: { type: "string" } }, outboundClickEventName: { type: "string" }, pageViewEventName: { type: "string" }, amplitudeConfig: { type: "object", additionalProperties: true } }, additionalProperties: false, required: ["apiKey"] };
-var Zt = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, orgId: { type: "string" } }, additionalProperties: false, required: ["orgId"] };
-var eo = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, appId: { type: "string" } }, additionalProperties: false, required: ["appId"] };
-var to = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, writeKey: { type: "string", minLength: 10 }, trackPage: { type: "boolean" }, dataPlaneUrl: { type: "string" }, controlPlaneUrl: { type: "string" }, sdkUrl: { type: "string" }, loadOptions: { type: "object", additionalProperties: true } }, additionalProperties: false, required: ["writeKey"] };
-var oo = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, writeKey: { type: "string", minLength: 10 }, trackPage: { type: "boolean" }, includeTitleInPageCall: { type: "boolean" }, host: { type: "string" } }, additionalProperties: false, required: ["writeKey"] };
-var so = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, trackingId: { type: "string" }, gtmAuth: { type: "string" }, gtmPreview: { type: "string" }, defaultDataLayer: { type: "object", additionalProperties: true }, dataLayerName: { type: "string" }, enableWebVitalsTracking: { type: "boolean" }, selfHostedOrigin: { type: "string" }, pageViewEventName: { type: "string" } }, additionalProperties: false, required: ["trackingId"] };
-var ne = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, trackingId: { type: "string" }, conversionId: { type: "string" }, floodlightId: { type: "string" }, optimizeId: { type: "string" }, exclude: { type: "array", items: { type: "string" } } }, additionalProperties: false, required: ["trackingId"] };
-var io = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, trackingId: { type: "string" }, conversionId: { type: "string" }, floodlightId: { type: "string" }, head: { type: "boolean" }, respectDNT: { type: "boolean" }, exclude: { type: "array", items: { type: "string" } }, optimizeId: { type: "string" }, anonymizeIp: { type: "boolean" }, cookieExpires: { type: "number" }, trackers: { type: "object", additionalProperties: ne } }, additionalProperties: false, required: ["trackingId"] };
-var V = { type: "object", properties: { adobe: Xt, amplitude: Qt, fullstory: Zt, heap: eo, rudderstack: to, segment: oo, gtm: so, ga: io } };
-var Te = { type: "object", properties: { mode: { type: "string", enum: ["auto", "opt-in", "opt-out", "none", "onetrust", "cookiebot", "trustarc", "tcf"] }, privacyPolicyUrl: { type: "string" }, expires: { type: "number" }, settingsLink: { type: "string", enum: ["auto", "footer", "none"] } }, additionalProperties: false };
-var W = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: { label: { type: "string" }, external: { type: "boolean" }, link: { type: "string" }, separatorLine: { type: "boolean" } }, additionalProperties: true } }, hideLoginButton: { type: "boolean" }, ...o.properties }, additionalProperties: false };
-var K = { type: "object", properties: { hide: { type: "boolean" }, showForUnversioned: { type: "boolean" } } };
-var $ = { type: "object", properties: { hide: { type: "boolean" }, prefixItems: { type: "array", items: { type: "object", properties: { label: { type: "string" }, labelTranslationKey: { type: "string" }, page: { type: "string" }, icon: { type: "string" } }, additionalProperties: false } } }, additionalProperties: false };
-var ro = { type: "object", additionalProperties: false, required: ["title", "property"], properties: { type: { type: "string", enum: ["select", "checkboxes", "date-range"] }, title: { type: "string" }, titleTranslationKey: { type: "string" }, property: { type: "string" }, parentFilter: { type: "string" }, valuesMapping: { type: "object", additionalProperties: { type: "string" } }, missingCategoryName: { type: "string" }, missingCategoryNameTranslationKey: { type: "string" }, options: { type: "array", items: { type: "string" } } } };
-var ao = { type: "object", additionalProperties: true, required: ["slug", "items"], properties: { show: { type: "boolean" }, slug: { type: "string" }, filters: { type: "array", items: ro }, groupByFirstFilter: { type: "boolean" }, filterValuesCasing: { type: "string", enum: ["sentence", "original", "lowercase", "uppercase"] }, items: ae, requiredPermission: { type: "string" }, separateVersions: { type: "boolean" }, title: { type: "string" }, titleTranslationKey: { type: "string" }, description: { type: "string" }, descriptionTranslationKey: { type: "string" } } };
-var O = { type: "object", patternProperties: { ".*": ao } };
-var P = { nodeTypeName: i.ScorecardClassic, description: "Add and create sets of rules and test your API description files against them. With these rules you can maintain quality across your existing APIs and ensure that newly-added or updated APIs match your criteria. An API scorecard can include multiple sets of rules, corresponding to different quality levels.", documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic", type: "object", additionalProperties: true, required: [], properties: { ignoreNonCompliant: { type: "boolean" }, teamMetadataProperty: { nodeTypeName: i.ScorecardClassicTeamMetadataProperty, description: "Provide custom team label and team metadata property.", documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic#team-metadata-object", type: "object", properties: { property: { type: "string" }, label: { type: "string" }, default: { type: "string" } } }, levels: { nodeTypeName: i.ScorecardClassicLevelList, description: "List of levels to score against.", type: "array", items: { nodeTypeName: i.ScorecardClassicLevel, documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic#level-object", type: "object", required: ["name"], properties: { name: { type: "string" }, color: { type: "string" }, ...f }, additionalProperties: false } }, targets: { nodeTypeName: i.ScorecardClassicTargetList, description: "Provide custom `minimumLevel` for specific targets.", type: "array", items: { nodeTypeName: i.ScorecardClassicTarget, type: "object", required: ["where"], properties: { minimumLevel: { type: "string" }, rules: { type: "object", additionalProperties: true }, where: { nodeTypeName: i.ScorecardClassicTargetWhere, description: "Specify which API descriptions to apply the `minimumLevel` to based on the metadata.", documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic#where-object", type: "object", required: ["metadata"], properties: { metadata: { nodeTypeName: i.ScorecardClassicTargetWhereMetadata, type: "object", additionalProperties: { type: "string" } } }, additionalProperties: false } }, additionalProperties: false } }, ignore: { type: "array", items: { type: "string" } }, fromProjectUrl: { type: "string", format: "uri" } } };
-var no = { type: "object", required: ["key"], properties: { key: { type: "string" } }, additionalProperties: false };
-var po = { type: "object", required: ["type"], properties: { type: { type: "string" } }, additionalProperties: false };
-var co = { type: "object", required: ["property", "title"], properties: { property: { type: "string" }, hide: { type: "boolean" }, label: { type: "string" }, options: { type: "array", items: { type: "string" } }, type: { type: "string", enum: ["select", "checkboxes", "date-range"] }, title: { type: "string" }, titleTranslationKey: { type: "string" }, parentFilter: { type: "string" }, valuesMapping: { type: "object", additionalProperties: { type: "string" } } }, additionalProperties: false };
-var l = { type: "object", properties: { slug: { type: "string" }, hide: { type: "boolean" }, includes: { type: "array", items: po }, excludes: { type: "array", items: no }, filters: { type: "array", items: co }, titleTranslationKey: { type: "string" }, descriptionTranslationKey: { type: "string" }, catalogSwitcherLabelTranslationKey: { type: "string" } }, additionalProperties: false };
-var yo = { type: "object", properties: { type: { type: "string", enum: ["string", "number", "boolean", "array", "object"] }, description: { type: "string" }, example: { oneOf: [{ type: "string" }, { type: "number" }, { type: "boolean" }, { type: "array" }, { type: "object" }] }, enum: { type: "array", items: { type: "string" } }, pattern: { type: "string" }, format: { type: "string" }, minimum: { type: "number" }, maximum: { type: "number" }, items: { type: "object" } }, additionalProperties: true };
-var lo = { type: "object", required: ["type", "properties"], properties: { type: { type: "string", enum: ["object"] }, description: { type: "string" }, properties: { type: "object", additionalProperties: yo }, required: { type: "array", items: { type: "string" } }, additionalProperties: { type: "boolean" } }, additionalProperties: true };
-var mo = { type: "object", required: ["name", "description", "metadataSchema"], properties: { name: { type: "string", description: "Display name of the entity type" }, description: { type: "string", description: "Description of the entity type" }, metadataSchema: lo, icon: { type: "object", properties: { src: { type: "string" }, srcSet: { type: "string" } }, additionalProperties: false } }, additionalProperties: false };
-var go = { type: "object", additionalProperties: mo };
-var X = { type: "object", properties: { show: { type: "boolean" }, entityTypes: go, catalogs: { type: "object", properties: { all: l, services: l, domains: l, teams: l, users: l, apiDescriptions: l, dataSchemas: l, apiOperations: l }, additionalProperties: l } }, additionalProperties: false };
-var Je = { type: "string", enum: ["eq", "in", "gt", "gte", "lt", "lte", "contains", "startsWith", "endsWith", "exists", "isEmpty", "between", "matches", "some", "every", "none"] };
-var ce = { type: "string", enum: ["and", "or"] };
-var pe = { type: "object", properties: { field: { type: "string" }, operator: Je, value: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] }, modifier: { type: "string", enum: ["not"] }, match: { type: "array", items: { type: "object", properties: { field: { type: "string" }, operator: Je, value: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] }, modifier: { type: "string", enum: ["not"] } } } } } };
-var fo = { type: "object", properties: { operator: ce, conditions: { type: "array", items: pe } }, required: ["operator", "conditions"], additionalProperties: false };
-var ke = { type: "array", items: { oneOf: [pe, { type: "object", properties: { operator: ce, conditions: { type: "array", items: { oneOf: [pe, fo] } } }, required: ["operator", "conditions"], additionalProperties: false }] } };
-var Ie = { type: "object", properties: { defined: { type: "boolean" }, nonEmpty: { type: "boolean" }, eq: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] }, gt: { type: "number" }, gte: { type: "number" }, lt: { type: "number" }, lte: { type: "number" }, const: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] } }, additionalProperties: false };
-var So = { type: "array", items: { type: "object", properties: { subject: { type: "object", properties: { type: { type: "string", enum: ["Entity", "EntityMetadata", "EntityRelations", "EntityRelation"] }, property: { type: "string" } }, required: ["type", "property"], additionalProperties: false }, assertions: Ie }, required: ["subject", "assertions"], additionalProperties: false } };
-var ho = { type: "object", properties: { title: { type: "string" }, subject: { type: "object", properties: { type: { type: "string", enum: ["Entity", "EntityMetadata", "EntityRelations", "EntityRelation"] }, property: { type: "string" } }, required: ["type", "property"], additionalProperties: false }, severity: { type: "string", enum: ["error", "warn", "off"] }, message: { type: "string" }, assertions: Ie, where: So, weight: { type: "number" } }, required: ["subject", "assertions"], additionalProperties: false };
-var uo = { type: "object", additionalProperties: { oneOf: [{ type: "string" }, { type: "object", properties: { severity: { type: "string", enum: ["error", "warn", "off"] }, weight: { type: "number" } }, additionalProperties: true }, ho] } };
-var bo = { type: "object", properties: { name: { type: "string" }, extends: f.extends, rules: uo }, required: ["name"], additionalProperties: false };
-var ve = { type: "object", properties: { event: { type: "string", enum: ["runtime", "manual"] } }, required: ["event"], additionalProperties: false };
-var Co = { oneOf: [ve, { type: "array", items: ve }] };
-var Ro = { type: "object", properties: { name: { type: "string" }, key: { type: "string" }, description: { type: "string" }, entities: { oneOf: [ke, { type: "object", properties: { operator: ce, conditions: ke }, required: ["operator", "conditions"], additionalProperties: false }] }, levels: { type: "array", items: bo, minItems: 1 }, trigger: Co }, required: ["name", "key", "entities", "levels"], additionalProperties: false };
-var Q = { type: "array", items: Ro };
-var a = { type: "object", properties: { imports: { type: "array", items: { type: "string" } }, logo: D, navbar: A, products: _, footer: q, sidebar: M, scripts: w, links: U, feedback: c, search: z, aiAssistant: B, colorMode: G, palette: C, navigation: F, codeSnippet: Y, markdown: H, openapi: R, asyncapi: Ce, graphql: u, analytics: V, userMenu: W, versionPicker: K, breadcrumbs: $, catalog: O, entitiesCatalog: X, catalogClassic: O, scorecard: P, scorecardClassic: P, scorecards: Q }, additionalProperties: true };
-var Le = ((s) => (s.OIDC = "OIDC", s.SAML2 = "SAML2", s))(Le || {});
-var De = ((s) => (s.SERVICE_ACCOUNT = "SERVICE_ACCOUNT", s.OAUTH2 = "OAUTH2", s))(De || {});
-var Ae = ((s) => (s.STACKED = "stacked", s.THREE_PANEL = "three-panel", s))(Ae || {});
-var Z = "^[a-z0-9]+(?:-[a-z0-9]+)*$";
-var xo = new RegExp(Z);
-var _e = 63;
-var To = `Unique ID cannot exceed ${_e} characters`;
-var ee = "redocly";
-var te = [ee, "corporate", "guest"];
-var Jo = `Unique ID cannot be a reserved word (${te.join(", ")})`;
-var ye = ["REDOCLY", "CORPORATE", "GUEST"];
-var ko = { type: "object", additionalProperties: { type: "string" } };
-var vo = { type: "object", additionalProperties: false, patternProperties: { "^[a-zA-Z0-9_-]+$": { type: "string", pattern: "^https?://[^\\s/$.?#].[^\\s]*$" } } };
-var oe = { type: "string", enum: ["error", "warn", "off"] };
-var Io = { type: "object", additionalProperties: false, properties: { schemaCheck: oe, statusCodeCheck: oe, contentTypeCheck: oe, successCriteriaCheck: oe } };
-var Lo = { type: "object", properties: { event: { type: "string", enum: ["schedule"] }, interval: { type: "string", enum: ["1m", "2m", "5m", "10m", "15m", "30m", "1h", "3h", "6h", "12h", "1d", "7d"] } }, required: ["event"], additionalProperties: false };
-var Do = { type: "object", properties: { event: { type: "string", enum: ["build"] } }, required: ["event"], additionalProperties: false };
-var Ao = { type: "object", properties: { warn: { type: "number" }, error: { type: "number" } }, additionalProperties: false };
-var _o = { type: "object", additionalProperties: { type: "object", properties: { type: { type: "string", enum: ["http"] }, url: { type: "string", pattern: "^https?://[^\\s/$.?#].[^\\s]*$" }, description: { type: "string" }, headers: { type: "object", additionalProperties: { type: "string" } } }, required: ["url"], additionalProperties: false } };
-var qe = { type: "object", properties: { ignoreLint: { oneOf: [{ type: "boolean" }, { type: "object", additionalProperties: { type: "boolean" } }] }, ignoreLinkChecker: { type: "boolean" }, ignoreMarkdocErrors: { type: "boolean" }, ignoreRespectMonitoring: { type: "boolean" }, jobs: { type: "array", items: { type: "object", properties: { path: { type: "string", pattern: "^(?!\\/|\\.\\./)" }, agent: { type: "string", enum: ["respect"] }, trigger: { oneOf: [Lo, Do] }, inputs: ko, servers: vo, severity: Io, slo: Ao }, required: ["path", "trigger", "agent"], additionalProperties: false } }, mcpServers: _o }, additionalProperties: false };
-var de = { type: "string", enum: ["off", "info", "warn", "error"] };
-var x = { type: "array", items: { type: "string" } };
-var Me = { type: "object", properties: { severity: de, message: { type: "string", minLength: 1 }, fix: { type: "boolean" }, tags: x, description: { type: "string" }, link: { type: "string" }, scope: { oneOf: [{ type: "string", minLength: 1 }, { type: "array", items: { type: "string", minLength: 1 }, minItems: 1 }] }, appliesTo: x, excludes: x, exceptions: { type: "object", properties: { files: x, lines: x }, additionalProperties: false }, assertions: { type: "object", additionalProperties: true } }, additionalProperties: false };
-var we = { oneOf: [de, Me] };
-var le = { type: "object", additionalProperties: we };
-var Ue = { type: "object", properties: { type: { type: "string", enum: ["string", "number", "boolean"] }, required: { type: "boolean" }, default: { oneOf: [{ type: "string" }, { type: "number" }, { type: "boolean" }] }, enum: { type: "array", items: { type: "string" }, minItems: 1 }, dynamic: { type: "boolean" } }, required: ["type"], additionalProperties: false };
-var ze = { type: "object", properties: { selfClosing: { type: "boolean" }, attributes: { type: "object", additionalProperties: Ue } }, additionalProperties: false };
-var Be = { type: "object", properties: { schema: { oneOf: [{ type: "string", enum: ["realm"] }, { type: "boolean" }] }, extend: { type: "object", properties: { tags: { type: "object", additionalProperties: ze }, tagsFile: { type: "string", minLength: 1 } }, additionalProperties: false } }, required: ["schema"], additionalProperties: false };
-var Ge = { oneOf: [{ type: "boolean" }, Be] };
-var me = { type: "object", properties: { rules: le, excludes: { type: "array", items: { type: "string", minLength: 1 } }, markdoc: Ge, apiDescriptions: { type: "object", properties: { rules: le }, additionalProperties: false } }, additionalProperties: false };
-var qo = { type: "object", properties: { end_session_endpoint: { type: "string" }, token_endpoint: { type: "string" }, authorization_endpoint: { type: "string" }, jwks_uri: { type: "string" } }, required: ["token_endpoint", "authorization_endpoint"], additionalProperties: true };
-var Mo = { type: "object", properties: { type: { type: "string", const: "OIDC" }, title: { type: "string" }, pkce: { type: "boolean" }, configurationUrl: { type: "string", minLength: 1 }, configuration: qo, clientId: { type: "string", minLength: 1 }, clientSecret: { type: "string" }, teamsClaimName: { type: "string" }, teamsClaimMap: { type: "object", additionalProperties: { type: "string" } }, defaultTeams: { type: "array", items: { type: "string" } }, scopes: { type: "array", items: { type: "string" } }, tokenExpirationTime: { type: "number" }, authorizationRequestCustomParams: { type: "object", additionalProperties: { type: "string" } }, introspectEndpoint: { type: "string" }, tokenRequestCustomParams: { type: "object", additionalProperties: { type: "string" } }, audience: { type: "array", items: { type: "string" } } }, required: ["type", "clientId"], oneOf: [{ required: ["configurationUrl"] }, { required: ["configuration"] }], additionalProperties: false };
-var wo = { type: "object", properties: { type: { type: "string", const: "SAML2" }, title: { type: "string" }, issuerId: { type: "string" }, entityId: { type: "string" }, ssoUrl: { type: "string" }, x509PublicCert: { type: "string" }, teamsAttributeName: { type: "string" }, teamsAttributeMap: { type: "object", additionalProperties: { type: "string" } }, defaultTeams: { type: "array", items: { type: "string" } } }, additionalProperties: false, required: ["type", "issuerId", "ssoUrl", "x509PublicCert"] };
-var Uo = { oneOf: [Mo, wo], discriminator: { propertyName: "type" } };
-var zo = { type: "object", additionalProperties: Uo };
-var He = { oneOf: [{ type: "array", items: { type: "string", enum: ye }, uniqueItems: true }, { type: "string", enum: ye }] };
-var Fe = { type: "string", pattern: Z, not: { enum: te.filter((d) => d !== ee) } };
-var Ve = { oneOf: [{ type: "array", items: Fe, uniqueItems: true }, Fe] };
-var We = { type: "boolean" };
-var Ke = { type: "string", pattern: "^https?://.*" };
-var $e = { type: "string", pattern: "^https?://.*" };
-var Bo = { type: "object", properties: { to: { type: "string" }, type: { type: "number" } }, additionalProperties: false, nodeTypeName: i.RedirectSource, description: "Source is an absolute path that must start with a forward slash.", documentationLink: "https://redocly.com/docs/realm/config/redirects#sources-map" };
-var Go = { type: "object", additionalProperties: Bo, nodeTypeName: i.Redirects, description: "Use redirects to change which resource a URL points to, maintaining working links when you move, rename, or restructure content.", documentationLink: "https://redocly.com/docs/realm/config/redirects" };
-var Fo = { type: "string", enum: ["info", "success", "warning", "error"] };
-var e = { type: "object", additionalProperties: { type: "string" } };
-var Yo = { type: "object", properties: { trackingId: { type: "string" }, content: { type: "string", uiHint: "textarea" }, dismissible: { type: "boolean" }, target: { type: "string" }, color: Fo, rbac: e, startAt: { type: "string", format: "date-time" }, endAt: { type: "string", format: "date-time" } }, required: ["content"], additionalProperties: false };
-var Ho = { type: "array", items: Yo };
-var fe = { type: "object", properties: { root: { type: "string" }, output: { type: "string", pattern: "(.ya?ml|.json)$" }, overlays: { type: "array", items: { type: "string" } }, rbac: e, openapi: R, graphql: u, theme: { type: "object", properties: { openapi: R, graphql: u }, additionalProperties: false }, title: { type: "string" }, metadata: { type: "object", additionalProperties: true }, ...f }, required: ["root"] };
-var Vo = { type: "object", additionalProperties: true };
-var Wo = { type: "object", additionalProperties: { type: "object", additionalProperties: true } };
-var Ko = { type: "object", properties: { hide: { type: "boolean" }, title: { type: "string" }, description: { type: "string" }, details: { type: "object", properties: { path: { type: "string" }, content: { type: "string" } }, additionalProperties: false }, excludeFiles: { type: "array", items: { type: "string" } }, sections: { type: "array", items: { type: "object", properties: { title: { type: "string" }, description: { type: "string" }, includeFiles: { type: "array", items: { type: "string" } }, excludeFiles: { type: "array", items: { type: "string" } } }, required: ["title"], additionalProperties: false } } }, additionalProperties: false };
-var $o = { type: "object", properties: { title: { type: "string" }, projectTitle: { type: "string" }, description: { type: "string", uiHint: "textarea" }, siteUrl: { type: "string" }, image: { type: "string", uiHint: "file" }, keywords: { oneOf: [{ type: "array", items: { type: "string" } }, { type: "string" }] }, lang: { type: "string" }, jsonLd: { type: "object" }, meta: { type: "array", items: { type: "object", properties: { name: { type: "string" }, content: { type: "string" } }, required: ["name", "content"], additionalProperties: false } }, llmstxt: Ko }, additionalProperties: false };
-var Xo = { type: "object", properties: { folders: { type: "array", items: { type: "string" } } }, additionalProperties: false };
-var Qo = { type: "object", properties: { catalogs: { type: "object", properties: { all: e, services: e, domains: e, teams: e, users: e, apiDescriptions: e, dataSchemas: e, apiOperations: e }, additionalProperties: e }, entitiesTypes: { type: "object", properties: { service: e, domain: e, team: e, user: e, apiDescription: e, apiOperation: e, dataSchema: e }, additionalProperties: e }, entitiesGroups: { type: "array", items: { type: "object", properties: { entities: { type: "array", items: { type: "string" } }, config: e }, additionalProperties: false } }, entities: { type: "object", properties: { "**": e }, additionalProperties: e } }, additionalProperties: false };
-var Se = { type: "object", properties: { teamNamePatterns: { type: "array", items: { type: "string" } }, teamFolders: { type: "array", items: { type: "string" } }, teamFoldersBaseRoles: e, cms: e, reunite: e, features: { type: "object", properties: { aiSearch: e, mcp: e }, additionalProperties: false }, content: { type: "object", properties: { "**": e }, additionalProperties: e }, entitiesCatalog: Qo }, additionalProperties: e };
-var Zo = { type: "object", properties: { static: { type: "string" } }, additionalProperties: false, required: ["static"] };
-var es = { type: "object", properties: { idp: { type: "string" } }, additionalProperties: false, required: ["idp"] };
-var ts = { type: "object", properties: { type: { type: "string", const: "GRAVITEE" }, apiBaseUrl: { type: "string" }, env: { type: "string" }, allowApiProductsOutsideCatalog: { type: "boolean" }, stage: { type: "string" }, auth: { oneOf: [Zo, es] } }, additionalProperties: false, required: ["type", "apiBaseUrl"] };
-var os = { type: "object", properties: { type: { type: "string", const: "OAUTH2" }, tokenEndpoint: { type: "string" }, clientId: { type: "string" }, clientSecret: { type: "string" } }, additionalProperties: false, required: ["type", "tokenEndpoint", "clientId", "clientSecret"] };
-var ss = { type: "object", properties: { type: { type: "string", const: "SERVICE_ACCOUNT" }, serviceAccountEmail: { type: "string" }, serviceAccountPrivateKey: { type: "string" } }, additionalProperties: false, required: ["type", "serviceAccountEmail", "serviceAccountPrivateKey"] };
-var ge = { type: "object", properties: { type: { type: "string", const: "APIGEE_X" }, apiUrl: { type: "string" }, stage: { type: "string" }, organizationName: { type: "string" }, ignoreApiProducts: { type: "array", items: { type: "string" } }, allowApiProductsOutsideCatalog: { type: "boolean" }, auth: { type: "object", oneOf: [os, ss], discriminator: { propertyName: "type" } } }, additionalProperties: false, required: ["type", "organizationName", "auth"] };
-var is = { ...ge, properties: { ...ge.properties, type: { type: "string", const: "APIGEE_EDGE" } } };
-var rs = { type: "object", oneOf: [ge, is, ts], discriminator: { propertyName: "type" } };
-var as = { type: "object", required: ["adapters"], additionalProperties: false, properties: { adapters: { type: "array", items: rs } } };
-var Ye = { type: "object", properties: { defaultLocale: { type: "string" }, locales: { type: "array", items: { type: "object", properties: { code: { type: "string" }, name: { type: "string" } }, required: ["code"] } } }, additionalProperties: false, required: ["defaultLocale"] };
-var ns = { type: "object", properties: { name: { type: "string" }, value: { type: "string" } }, additionalProperties: false, required: ["name", "value"] };
-var ps = { type: "object", properties: { hide: { type: "boolean" }, docs: { type: "object", properties: { hide: { type: "boolean" }, name: { type: "string" }, ignore: { type: "array", items: { type: "string" } }, publicEndpoint: { type: "boolean" } }, additionalProperties: false } }, additionalProperties: false };
-var cs = { type: "object", properties: { hide: { type: "boolean" }, excludeFiles: { type: "array", items: { type: "string" } } }, additionalProperties: false };
-var ys = { type: "object", properties: { requiresLogin: We, logoutReturnUrl: Ke, residency: $e, sso: He, idps: Ve, rbac: Se }, additionalProperties: false, not: { required: ["sso", "idps"] }, description: "Use either `access.sso` (filter by category) or `access.idps` (filter by slug), not both." };
-var E = { type: "object", properties: { imports: { type: "array", items: { type: "string" } }, licenseKey: { type: "string" }, redirects: Go, seo: $o, rbac: Se, apiFunctions: Xo, requiresLogin: We, responseHeaders: { type: "object", additionalProperties: { type: "array", items: ns } }, mockServer: { type: "object", properties: { off: { type: "boolean" }, position: { type: "string", enum: ["first", "last", "replace", "off"] }, strictExamples: { type: "boolean" }, errorIfForcedExampleNotFound: { type: "boolean" }, description: { type: "string" } } }, apis: { type: "object", additionalProperties: fe }, ...f, ssoDirect: zo, sso: He, idps: Ve, residency: $e, logoutReturnUrl: Ke, access: ys, developerOnboarding: as, removeAttribution: { type: "boolean" }, i18n: Ye, l10n: Ye, metadata: Vo, metadataGlobs: Wo, ignore: { type: "array", items: { type: "string" } }, theme: a, reunite: qe, logo: D, navbar: A, products: _, footer: q, sidebar: M, scripts: w, links: U, feedback: c, search: z, aiAssistant: B, colorMode: G, palette: C, navigation: F, codeSnippet: Y, markdown: H, openapi: R, graphql: u, analytics: V, consent: Te, userMenu: W, versionPicker: K, breadcrumbs: $, catalog: O, entitiesCatalog: X, catalogClassic: O, scorecard: P, scorecardClassic: P, scorecards: Q, mcp: ps, skills: cs, recheck: me, corsProxy: { type: "object", properties: { allowedTargets: { type: "array", items: { type: "string" } } }, additionalProperties: false }, banner: Ho }, not: { required: ["sso", "idps"] }, additionalProperties: true };
-var ls = { ...E, additionalProperties: false };
-var ds = { $id: "root-redocly-config", ...E, properties: { plugins: { type: "array", items: { type: "string" } }, ...E.properties, env: { type: "object", additionalProperties: ls } }, additionalProperties: false };
-var he = { type: "object", properties: { logo: a.properties.logo, navbar: a.properties.navbar, footer: a.properties.footer, sidebar: a.properties.sidebar, search: a.properties.search, codeSnippet: a.properties.codeSnippet, breadcrumbs: a.properties.breadcrumbs, openapi: a.properties.openapi, feedback: a.properties.feedback, palette: C, mockServer: E.properties.mockServer, analytics: { type: "object", properties: { ga: ne } } }, additionalProperties: true };
-var ms = { $id: "product-config-override", type: "object", properties: { ...he.properties, apis: { type: "object", additionalProperties: fe }, theme: he }, additionalProperties: false };
-var ue = ["partOf", "hasParts", "creates", "createdBy", "owns", "ownedBy", "implements", "implementedBy", "dependsOn", "dependencyOf", "uses", "usedBy", "produces", "consumes", "linksTo", "supersedes", "supersededBy", "compatibleWith", "extends", "extendedBy", "relatesTo", "hasMember", "memberOf", "triggers", "triggeredBy", "returns", "returnedBy"];
-var t = L({ UserEntity: "UserEntity", UserEntityMetadata: "UserEntityMetadata", ApiDescriptionEntity: "ApiDescriptionEntity", ApiDescriptionEntityMetadata: "ApiDescriptionEntityMetadata", ApiOperationEntity: "ApiOperationEntity", ApiOperationEntityMetadata: "ApiOperationEntityMetadata", DataSchemaEntity: "DataSchemaEntity", DataSchemaEntityMetadata: "DataSchemaEntityMetadata", ServiceEntity: "ServiceEntity", DomainEntity: "DomainEntity", TeamEntity: "TeamEntity", Entity: "Entity", EntityMetadata: "EntityMetadata", EntityLinkList: "EntityLinkList", EntityLink: "EntityLink", EntityRelation: "EntityRelation", EntityRelationList: "EntityRelationList", EntityContact: "EntityContact", EntitySlackContact: "EntitySlackContact", EntitySlackChannel: "EntitySlackChannel" });
-var gs = { type: "object", nodeTypeName: t.UserEntityMetadata, properties: { email: { type: "string", description: "Email of the user" } }, required: ["email"], additionalProperties: true };
-var fs = { type: "object", nodeTypeName: t.ApiDescriptionEntityMetadata, properties: { specType: { type: "string", enum: ["jsonschema", "openapi", "asyncapi", "avro", "zod", "graphql", "protobuf", "arazzo"], description: "Type of the API description" }, descriptionFile: { type: "string", description: "Path to the file containing the API description" } }, required: ["specType", "descriptionFile"], additionalProperties: true };
-var Ss = { type: "object", nodeTypeName: t.ApiOperationEntityMetadata, properties: { method: { type: "string", enum: ["GET", "POST", "PUT", "DELETE", "PATCH", "MUTATION", "QUERY", "SUBSCRIBE", "PUBLISH"], description: "HTTP method of the API operation" }, path: { type: "string", description: "Path of the API operation" }, payload: { type: "array", items: { type: "string", description: "Related dataSchema name" } }, responses: { type: "array", items: { type: "string", description: "Related dataSchema name" } } }, required: ["method", "path"], additionalProperties: true };
-var hs = { type: "object", nodeTypeName: t.DataSchemaEntityMetadata, properties: { specType: { type: "string", enum: ["jsonschema", "openapi", "asyncapi", "avro", "zod", "graphql", "protobuf", "arazzo"], description: "Specification type of the data schema" }, schema: { type: "string", description: "Inline schema of the data structure" }, sdl: { type: "string", description: "SDL of the data structure" } }, required: ["specType"], additionalProperties: true };
-var us = { type: "object", properties: {}, nodeTypeName: t.EntityMetadata, additionalProperties: true };
-var bs = { type: "object", nodeTypeName: t.EntitySlackChannel, properties: { name: { type: "string", minLength: 2, maxLength: 150 }, url: { type: "string" } }, required: ["name"], additionalProperties: false };
-var Cs = { type: "object", nodeTypeName: t.EntitySlackContact, properties: { channels: { type: "array", items: bs } }, required: ["channels"], additionalProperties: false };
-var Rs = { type: "object", nodeTypeName: t.EntityContact, properties: { slack: Cs }, additionalProperties: false };
-var Os = { type: "object", nodeTypeName: t.EntityLink, properties: { label: { type: "string", minLength: 2, maxLength: 150 }, url: { type: "string" } }, required: ["label", "url"], additionalProperties: false };
-var Ps = { type: "object", nodeTypeName: t.EntityRelation, properties: { type: { type: "string", enum: ue }, key: { type: "string", minLength: 2, maxLength: 100 }, version: { type: "string" }, revision: { type: "string" } }, required: ["type", "key"], additionalProperties: false };
-var m = { version: { type: "string" }, key: { type: "string", pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", minLength: 2, maxLength: 150 }, type: { type: "string", enum: ["user", "data-schema", "api-operation", "api-description", "service", "domain", "team"] }, title: { type: "string", minLength: 2, maxLength: 200 }, summary: { type: "string", minLength: 1, maxLength: 500 }, tags: { type: "array", items: { type: "string", minLength: 1, maxLength: 50 } }, git: { type: "array", items: { type: "string" } }, contact: Rs, links: { type: "array", nodeTypeName: t.EntityLinkList, items: Os }, relations: { type: "array", nodeTypeName: t.EntityRelationList, items: Ps }, metadata: us };
-var xi = { type: "object", discriminator: { propertyName: "type" }, oneOf: [{ type: "object", properties: { ...m, type: { type: "string", const: "user" }, metadata: gs }, required: ["key", "title", "type", "metadata"], additionalProperties: false, nodeTypeName: t.UserEntity }, { type: "object", nodeTypeName: t.ApiOperationEntity, properties: { ...m, type: { type: "string", const: "api-operation" }, metadata: Ss }, required: ["key", "title", "type", "metadata"], additionalProperties: false }, { type: "object", nodeTypeName: t.DataSchemaEntity, properties: { ...m, type: { type: "string", const: "data-schema" }, metadata: hs }, required: ["key", "title", "type", "metadata"], additionalProperties: false }, { type: "object", nodeTypeName: t.ApiDescriptionEntity, properties: { ...m, type: { type: "string", const: "api-description" }, metadata: fs }, required: ["key", "title", "type", "metadata"], additionalProperties: false }, { type: "object", nodeTypeName: t.ServiceEntity, properties: { ...m, type: { type: "string", const: "service" } }, required: ["key", "title", "type"], additionalProperties: false }, { type: "object", nodeTypeName: t.DomainEntity, properties: { ...m, type: { type: "string", const: "domain" } }, required: ["key", "title", "type"], additionalProperties: false }, { type: "object", nodeTypeName: t.TeamEntity, properties: { ...m, type: { type: "string", const: "team" } }, required: ["key", "title", "type"], additionalProperties: false }] };
-var Ei = { type: "object", nodeTypeName: t.Entity, properties: { ...m }, required: ["key", "title", "type"], additionalProperties: false };
+var c = { type: "object", properties: { hide: { type: "boolean" } }, additionalProperties: false };
+var xe = { type: "object", properties: { src: { type: "string", uiHint: "file" }, async: { type: "boolean" }, crossorigin: { type: "string" }, defer: { type: "boolean" }, fetchpriority: { type: "string" }, integrity: { type: "string" }, module: { type: "boolean" }, nomodule: { type: "boolean" }, nonce: { type: "string" }, referrerpolicy: { type: "string" }, type: { type: "string" }, consent: { type: "string", enum: ["analytics", "marketing"] }, productionOnly: { type: "boolean" } }, required: ["src"], additionalProperties: true };
+var Q = { type: "object", properties: { page: { type: "string", uiHint: "file" }, directory: { type: "string", uiHint: "file" }, disconnect: { type: "boolean" }, group: { type: "string" }, label: { type: "string" }, href: { type: "string" }, external: { type: "boolean" }, labelTranslationKey: { type: "string" }, groupTranslationKey: { type: "string" }, icon: { oneOf: [{ type: "string" }, { type: "object", properties: { srcSet: { type: "string" } }, required: ["srcSet"] }] }, separator: { type: "string" }, separatorLine: { type: "boolean" }, linePosition: { type: "string", enum: ["top", "bottom"] }, version: { type: "string" }, menuStyle: { type: "string", enum: ["drilldown"] }, expanded: { type: "string", const: "always" }, selectFirstItemOnExpand: { type: "boolean" }, flatten: { type: "boolean" }, linkedSidebars: { type: "array", items: { type: "string" } }, items: { type: "array", items: { type: "object", additionalProperties: true } }, rbac: { type: "object", additionalProperties: { type: "string" } }, additionalProps: { type: "object", additionalProperties: true } } };
+var W = { type: "array", items: { ...Q, properties: { ...Q.properties, items: { type: "array", items: Q } } } };
+var Eo = { type: "object", properties: { name: { type: "string" }, nameTranslationKey: { type: "string" }, icon: { type: "string" }, folder: { type: "string" } }, additionalProperties: false, required: ["name", "folder"] };
+var jo = { type: "object", properties: { hide: { type: "boolean" }, suggestions: { type: "array", items: { type: "string" } }, prompt: { type: "string" } }, additionalProperties: false };
+var ko = { type: "array", items: { type: "object", required: ["name", "field", "type"], properties: { name: { type: "string" }, field: { type: "string" }, type: { type: "string", enum: ["multi-select", "select", "tags"] } }, additionalProperties: false } };
+var vo = { type: "object", properties: { facets: ko, ...c.properties }, additionalProperties: false };
+var xo = { type: "array", items: { oneOf: [{ type: "array", items: { type: "string" }, minItems: 2 }, { type: "object", minProperties: 1, additionalProperties: { type: "array", items: { type: "string" }, minItems: 1 } }] } };
+var Lo = { type: "object", properties: { page: { type: "string", uiHint: "file" }, label: { type: "string" }, labelTranslationKey: { type: "string" } }, required: ["page"] };
+var Le = { type: "object", properties: { image: { type: "string", uiHint: "file" }, srcSet: { type: "string" }, altText: { type: "string" }, link: { type: "string" }, favicon: { type: "string", uiHint: "file" } }, additionalProperties: false };
+var Je = { type: "object", properties: { items: W, ...c.properties }, additionalProperties: false };
+var De = { type: "object", additionalProperties: Eo };
+var Ie = { type: "object", properties: { items: W, copyrightText: { type: "string", uiHint: "textarea" }, logo: c, ...c.properties }, additionalProperties: false };
+var qe = { type: "object", properties: { separatorLine: { type: "boolean" }, linePosition: { type: "string", enum: ["top", "bottom"] }, chevronPosition: { type: "string", enum: ["left", "right"] }, ...c.properties }, additionalProperties: false };
+var _e = { type: "object", properties: { head: { type: "array", items: xe }, body: { type: "array", items: xe } }, additionalProperties: false };
+var we = { type: "array", items: { type: "object", properties: { href: { type: "string", uiHint: "file" }, as: { type: "string" }, crossorigin: { type: "string" }, fetchpriority: { type: "string" }, hreflang: { type: "string" }, imagesizes: { type: "string" }, imagesrcset: { type: "string" }, integrity: { type: "string" }, media: { type: "string" }, prefetch: { type: "string" }, referrerpolicy: { type: "string" }, rel: { type: "string" }, sizes: { type: "string" }, title: { type: "string" }, type: { type: "string" } }, required: ["href"], additionalProperties: true } };
+var Me = { type: "object", properties: { engine: { type: "string", enum: ["flexsearch", "typesense"] }, ai: jo, filters: vo, placement: { type: "string" }, shortcuts: { type: "array", items: { type: "string" } }, suggestedPages: { type: "array", items: Lo }, synonyms: xo, ...c.properties }, additionalProperties: false };
+var Ge = { type: "object", properties: { hide: { type: "boolean" }, suggestions: { type: "array", items: { type: "string" } }, prompt: { type: "string", uiHint: "textarea" }, categories: { type: "array", items: { type: "object", properties: { name: { type: "string", minLength: 1 }, description: { type: "string", minLength: 1 } }, required: ["name"], additionalProperties: false } }, trigger: { type: "object", properties: { hide: { type: "boolean" }, inputType: { type: "string", enum: ["button", "icon"] }, inputIcon: { type: "string", enum: ["chat", "sparkles", "redocly"] } }, additionalProperties: false }, defaultLayout: { type: "string", enum: ["floating", "docked"] }, layoutSwitcher: c }, additionalProperties: false };
+var Fe = { type: "object", properties: { ignoreDetection: { type: "boolean" }, modes: { type: "array", items: { type: "string" } }, ...c.properties }, additionalProperties: false };
+var Be = { type: "string", enum: ["slate", "pink", "coral", "amber", "jade", "cyan", "ocean", "indigo", "iris"] };
+var Ue = { type: "object", properties: { nextButton: { type: "object", properties: { text: { type: "string" }, ...c.properties }, additionalProperties: false }, previousButton: { type: "object", properties: { text: { type: "string" }, ...c.properties }, additionalProperties: false }, actions: V }, additionalProperties: false };
+var He = { type: "object", properties: { elementFormat: { type: "string" }, previewLines: { type: "integer", minimum: 0 }, copy: { type: "object", properties: { ...c.properties }, additionalProperties: false }, report: { type: "object", properties: { tooltipText: { type: "string" }, buttonText: { type: "string" }, label: { type: "string" }, ...c.properties }, additionalProperties: false }, expand: { type: "object", properties: { ...c.properties }, additionalProperties: false }, collapse: { type: "object", properties: { ...c.properties }, additionalProperties: false } }, additionalProperties: false };
+var ze = { type: "object", properties: { frontMatterKeysToResolve: { type: "array", items: { type: "string" } }, partialsFolders: { type: "array", items: { type: "string" } }, lastUpdatedBlock: { type: "object", properties: { format: { type: "string", enum: ["timeago", "iso", "long", "short"] }, locale: { type: "string" }, ...c.properties }, additionalProperties: false }, toc: { type: "object", properties: { header: { type: "string" }, depth: { type: "integer", minimum: 1 }, ...c.properties }, additionalProperties: false }, editPage: { type: "object", properties: { baseUrl: { type: "string" }, ...c.properties }, additionalProperties: false }, template: { type: "object", uiHint: "list", additionalProperties: { type: "string" } } }, additionalProperties: false };
+var Ke = { ...d, nodeTypeName: e.OpenApi, properties: { ...d.properties, ...ve.properties } };
+var Jo = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, scriptUrl: { type: "string" }, pageViewEventName: { type: "string" } }, additionalProperties: false, required: ["scriptUrl"] };
+var Do = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, apiKey: { type: "string" }, head: { type: "boolean" }, respectDNT: { type: "boolean" }, exclude: { type: "array", items: { type: "string" } }, outboundClickEventName: { type: "string" }, pageViewEventName: { type: "string" }, amplitudeConfig: { type: "object", additionalProperties: true } }, additionalProperties: false, required: ["apiKey"] };
+var Io = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, orgId: { type: "string" } }, additionalProperties: false, required: ["orgId"] };
+var qo = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, appId: { type: "string" } }, additionalProperties: false, required: ["appId"] };
+var _o = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, writeKey: { type: "string", minLength: 10 }, trackPage: { type: "boolean" }, dataPlaneUrl: { type: "string" }, controlPlaneUrl: { type: "string" }, sdkUrl: { type: "string" }, loadOptions: { type: "object", additionalProperties: true } }, additionalProperties: false, required: ["writeKey"] };
+var wo = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, writeKey: { type: "string", minLength: 10 }, trackPage: { type: "boolean" }, includeTitleInPageCall: { type: "boolean" }, host: { type: "string" } }, additionalProperties: false, required: ["writeKey"] };
+var Mo = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, trackingId: { type: "string" }, gtmAuth: { type: "string" }, gtmPreview: { type: "string" }, defaultDataLayer: { type: "object", additionalProperties: true }, dataLayerName: { type: "string" }, enableWebVitalsTracking: { type: "boolean" }, selfHostedOrigin: { type: "string" }, pageViewEventName: { type: "string" } }, additionalProperties: false, required: ["trackingId"] };
+var $ = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, trackingId: { type: "string" }, conversionId: { type: "string" }, floodlightId: { type: "string" }, optimizeId: { type: "string" }, exclude: { type: "array", items: { type: "string" } } }, additionalProperties: false, required: ["trackingId"] };
+var Go = { type: "object", properties: { includeInDevelopment: { type: "boolean" }, trackingId: { type: "string" }, conversionId: { type: "string" }, floodlightId: { type: "string" }, head: { type: "boolean" }, respectDNT: { type: "boolean" }, exclude: { type: "array", items: { type: "string" } }, optimizeId: { type: "string" }, anonymizeIp: { type: "boolean" }, cookieExpires: { type: "number" }, trackers: { type: "object", additionalProperties: $ } }, additionalProperties: false, required: ["trackingId"] };
+var Ye = { type: "object", properties: { adobe: Jo, amplitude: Do, fullstory: Io, heap: qo, rudderstack: _o, segment: wo, gtm: Mo, ga: Go } };
+var Ve = { type: "object", properties: { mode: { type: "string", enum: ["auto", "opt-in", "opt-out", "none", "onetrust", "cookiebot", "trustarc", "tcf"] }, privacyPolicyUrl: { type: "string" }, expires: { type: "number" }, settingsLink: { type: "string", enum: ["auto", "footer", "none"] }, includeInDevelopment: { type: "boolean" } }, additionalProperties: false };
+var Qe = { type: "object", properties: { items: { type: "array", items: { type: "object", properties: { label: { type: "string" }, external: { type: "boolean" }, link: { type: "string" }, separatorLine: { type: "boolean" } }, additionalProperties: true } }, hideLoginButton: { type: "boolean" }, ...c.properties }, additionalProperties: false };
+var We = { type: "object", properties: { hide: { type: "boolean" }, showForUnversioned: { type: "boolean" } } };
+var $e = { type: "object", properties: { hide: { type: "boolean" }, prefixItems: { type: "array", items: { type: "object", properties: { label: { type: "string" }, labelTranslationKey: { type: "string" }, page: { type: "string", uiHint: "file" }, icon: { type: "string" } }, additionalProperties: false } } }, additionalProperties: false };
+var Fo = { type: "object", additionalProperties: false, required: ["title", "property"], properties: { type: { type: "string", enum: ["select", "checkboxes", "date-range"] }, title: { type: "string" }, titleTranslationKey: { type: "string" }, property: { type: "string" }, parentFilter: { type: "string" }, valuesMapping: { type: "object", additionalProperties: { type: "string" } }, missingCategoryName: { type: "string" }, missingCategoryNameTranslationKey: { type: "string" }, options: { type: "array", items: { type: "string" } } } };
+var Bo = { type: "object", additionalProperties: true, required: ["slug", "items"], properties: { show: { type: "boolean" }, slug: { type: "string" }, filters: { type: "array", items: Fo }, groupByFirstFilter: { type: "boolean" }, filterValuesCasing: { type: "string", enum: ["sentence", "original", "lowercase", "uppercase"] }, items: W, requiredPermission: { type: "string" }, separateVersions: { type: "boolean" }, title: { type: "string" }, titleTranslationKey: { type: "string" }, description: { type: "string" }, descriptionTranslationKey: { type: "string" } } };
+var X = { type: "object", patternProperties: { ".*": Bo } };
+var Z = { nodeTypeName: e.ScorecardClassic, description: "Add and create sets of rules and test your API description files against them. With these rules you can maintain quality across your existing APIs and ensure that newly-added or updated APIs match your criteria. An API scorecard can include multiple sets of rules, corresponding to different quality levels.", documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic", type: "object", additionalProperties: true, required: [], properties: { ignoreNonCompliant: { type: "boolean" }, teamMetadataProperty: { nodeTypeName: e.ScorecardClassicTeamMetadataProperty, description: "Provide custom team label and team metadata property.", documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic#team-metadata-object", type: "object", properties: { property: { type: "string" }, label: { type: "string" }, default: { type: "string" } } }, levels: { nodeTypeName: e.ScorecardClassicLevelList, description: "List of levels to score against.", type: "array", items: { nodeTypeName: e.ScorecardClassicLevel, documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic#level-object", type: "object", required: ["name"], properties: { name: { type: "string" }, color: { type: "string" }, ...N }, additionalProperties: false } }, targets: { nodeTypeName: e.ScorecardClassicTargetList, description: "Provide custom `minimumLevel` for specific targets.", type: "array", items: { nodeTypeName: e.ScorecardClassicTarget, type: "object", required: ["where"], properties: { minimumLevel: { type: "string" }, rules: { type: "object", additionalProperties: true }, where: { nodeTypeName: e.ScorecardClassicTargetWhere, description: "Specify which API descriptions to apply the `minimumLevel` to based on the metadata.", documentationLink: "https://redocly.com/docs/realm/config/scorecard-classic#where-object", type: "object", required: ["metadata"], properties: { metadata: { nodeTypeName: e.ScorecardClassicTargetWhereMetadata, type: "object", additionalProperties: { type: "string" } } }, additionalProperties: false } }, additionalProperties: false } }, ignore: { type: "array", items: { type: "string", uiHint: "file" } }, fromProjectUrl: { type: "string", format: "uri" } } };
+var Xe = ((i) => (i.OIDC = "OIDC", i.SAML2 = "SAML2", i))(Xe || {});
+var Ze = ((i) => (i.SERVICE_ACCOUNT = "SERVICE_ACCOUNT", i.OAUTH2 = "OAUTH2", i))(Ze || {});
+var et = ((i) => (i.STACKED = "stacked", i.THREE_PANEL = "three-panel", i))(et || {});
+var F = "^[a-z0-9]+(?:-[a-z0-9]+)*$";
+var Vo = new RegExp(F);
+var tt = 63;
+var Wo = `Unique ID cannot exceed ${tt} characters`;
+var B = "redocly";
+var U = [B, "corporate", "guest"];
+var $o = `Unique ID cannot be a reserved word (${U.join(", ")})`;
+var ee = ["REDOCLY", "CORPORATE", "GUEST"];
+var ot = { type: "object", nodeTypeName: e.AsyncApi, properties: { downloadUrls: P, apiLogo: { type: "object", nodeTypeName: e.AsyncApiLogo, properties: { imageUrl: { type: "string" }, href: { type: "string" }, altText: { type: "string" }, backgroundColor: { type: "string" } } }, jsonSamplesDepth: { type: "number" }, excludeFromSearch: { type: "boolean" }, samplesMaxInlineArgs: { type: "number" }, fieldExpandLevel: { type: "number" }, baseUrlPath: { type: "string" }, feedback: h, navigation: T, layout: { type: "string", enum: ["stacked", "three-panel"] }, hideReplay: { type: "boolean" } }, additionalProperties: false };
+var Xo = { type: "object", required: ["key"], properties: { key: { type: "string" } }, additionalProperties: false };
+var Zo = { type: "object", required: ["type"], properties: { type: { type: "string" } }, additionalProperties: false };
+var ei = { type: "object", required: ["property", "title"], properties: { property: { type: "string" }, hide: { type: "boolean" }, label: { type: "string" }, options: { type: "array", items: { type: "string" } }, type: { type: "string", enum: ["select", "checkboxes", "date-range"] }, title: { type: "string" }, titleTranslationKey: { type: "string" }, parentFilter: { type: "string" }, valuesMapping: { type: "object", additionalProperties: { type: "string" } } }, additionalProperties: false };
+var C = { type: "object", properties: { slug: { type: "string" }, hide: { type: "boolean" }, includes: { type: "array", items: Zo }, excludes: { type: "array", items: Xo }, filters: { type: "array", items: ei }, titleTranslationKey: { type: "string" }, descriptionTranslationKey: { type: "string" }, catalogSwitcherLabelTranslationKey: { type: "string" } }, additionalProperties: false };
+var ti = { type: "object", properties: { type: { type: "string", enum: ["string", "number", "boolean", "array", "object"] }, description: { type: "string" }, example: { oneOf: [{ type: "string" }, { type: "number" }, { type: "boolean" }, { type: "array" }, { type: "object" }] }, enum: { type: "array", items: { type: "string" } }, pattern: { type: "string" }, format: { type: "string" }, minimum: { type: "number" }, maximum: { type: "number" }, items: { type: "object" } }, additionalProperties: true };
+var oi = { type: "object", required: ["type", "properties"], properties: { type: { type: "string", enum: ["object"] }, description: { type: "string" }, properties: { type: "object", additionalProperties: ti }, required: { type: "array", items: { type: "string" } }, additionalProperties: { type: "boolean" } }, additionalProperties: true };
+var ii = { type: "object", required: ["name", "description", "metadataSchema"], properties: { name: { type: "string", description: "Display name of the entity type" }, description: { type: "string", description: "Description of the entity type" }, metadataSchema: oi, icon: { type: "object", properties: { src: { type: "string" }, srcSet: { type: "string" } }, additionalProperties: false } }, additionalProperties: false };
+var ri = { type: "object", additionalProperties: ii };
+var it = { type: "object", properties: { show: { type: "boolean" }, entityTypes: ri, catalogs: { type: "object", properties: { all: C, services: C, domains: C, teams: C, users: C, apiDescriptions: C, dataSchemas: C, apiOperations: C }, additionalProperties: C } }, additionalProperties: false };
+var k = { type: "object", nodeTypeName: e.GraphQLMenuTypeGroup, properties: { includeByName: { type: "array", items: { type: "string" } }, excludeByName: { type: "array", items: { type: "string" } } }, additionalProperties: false };
+var si = { type: "object", nodeTypeName: e.GraphQLMenuGroup, properties: { name: { type: "string" }, items: k, queries: k, mutations: k, subscriptions: k, types: k, directives: k }, required: ["name"], additionalProperties: false };
+var ni = { type: "object", properties: { requireExactGroups: { type: "boolean" }, groups: { type: "array", nodeTypeName: e.GraphQLMenuGroupList, items: si }, otherItemsGroupName: { type: "string" } }, required: ["requireExactGroups", "groups", "otherItemsGroupName"], additionalProperties: false };
+var ai = { type: "object", nodeTypeName: e.GraphQLContact, properties: { name: { type: "string" }, url: { type: "string", format: "uri" }, email: { type: "string", format: "email" } }, additionalProperties: false };
+var pi = { type: "object", nodeTypeName: e.GraphQLLicense, properties: { name: { type: "string" }, url: { type: "string", format: "uri" }, identifier: { type: "string" } }, additionalProperties: false };
+var te = { type: "object", nodeTypeName: e.GraphQLInfo, properties: { title: { type: "string" }, version: { type: "string" }, description: { type: "string", uiHint: "textarea" }, termsOfService: { type: "string", format: "uri" }, contact: ai, license: pi }, additionalProperties: false };
+var ci = { type: "object", nodeTypeName: e.GraphQLServer, properties: { url: { type: "string", format: "uri", pattern: "^https?://" }, description: { type: "string" } }, required: ["url"], additionalProperties: false };
+var rt = { type: "object", nodeTypeName: e.GraphQL, properties: { menu: { type: "object", nodeTypeName: e.GraphQLMenu, properties: { ...ni.properties }, additionalProperties: false }, downloadUrls: P, apiLogo: { type: "object", nodeTypeName: e.GraphQLLogo, properties: { imageUrl: { type: "string" }, href: { type: "string" }, altText: { type: "string" }, backgroundColor: o } }, jsonSamplesDepth: { type: "number" }, samplesMaxInlineArgs: { type: "number" }, licenseKey: { type: "string" }, fieldExpandLevel: { type: "number" }, baseUrlPath: { type: "string" }, metadata: { type: "object", nodeTypeName: e.GraphQLMetadata, properties: { apiId: { type: "string" } }, additionalProperties: true }, feedback: h, navigation: T, layout: { type: "string", enum: ["stacked", "three-panel"] }, showBuiltInScalars: { type: "boolean" }, showBuiltInDirectives: { type: "boolean" }, excludeFromSearch: { type: "boolean" }, info: te, hideReplay: { type: "boolean" }, servers: { type: "array", nodeTypeName: e.GraphQLServerList, items: ci }, mockServer: { type: "object", nodeTypeName: e.GraphQLMockServer, properties: { off: { type: "boolean" }, position: { type: "string", enum: ["first", "last", "replace", "off"] }, description: { type: "string" } }, additionalProperties: false }, corsProxyUrl: { type: "string" } }, additionalProperties: false };
+var st = { type: "string", enum: ["eq", "in", "gt", "gte", "lt", "lte", "contains", "startsWith", "endsWith", "exists", "isEmpty", "between", "matches", "some", "every", "none"] };
+var ie = { type: "string", enum: ["and", "or"] };
+var oe = { type: "object", properties: { field: { type: "string" }, operator: st, value: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] }, modifier: { type: "string", enum: ["not"] }, match: { type: "array", items: { type: "object", properties: { field: { type: "string" }, operator: st, value: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] }, modifier: { type: "string", enum: ["not"] } } } } } };
+var yi = { type: "object", properties: { operator: ie, conditions: { type: "array", items: oe } }, required: ["operator", "conditions"], additionalProperties: false };
+var nt = { type: "array", items: { oneOf: [oe, { type: "object", properties: { operator: ie, conditions: { type: "array", items: { oneOf: [oe, yi] } } }, required: ["operator", "conditions"], additionalProperties: false }] } };
+var pt = { type: "object", properties: { defined: { type: "boolean" }, nonEmpty: { type: "boolean" }, eq: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] }, gt: { type: "number" }, gte: { type: "number" }, lt: { type: "number" }, lte: { type: "number" }, const: { oneOf: [{ type: "boolean" }, { type: "string" }, { type: "number" }] } }, additionalProperties: false };
+var li = { type: "array", items: { type: "object", properties: { subject: { type: "object", properties: { type: { type: "string", enum: ["Entity", "EntityMetadata", "EntityRelations", "EntityRelation"] }, property: { type: "string" } }, required: ["type", "property"], additionalProperties: false }, assertions: pt }, required: ["subject", "assertions"], additionalProperties: false } };
+var di = { type: "object", properties: { title: { type: "string" }, subject: { type: "object", properties: { type: { type: "string", enum: ["Entity", "EntityMetadata", "EntityRelations", "EntityRelation"] }, property: { type: "string" } }, required: ["type", "property"], additionalProperties: false }, severity: { type: "string", enum: ["error", "warn", "off"] }, message: { type: "string" }, assertions: pt, where: li, weight: { type: "number" } }, required: ["subject", "assertions"], additionalProperties: false };
+var mi = { type: "object", additionalProperties: { oneOf: [{ type: "string" }, { type: "object", properties: { severity: { type: "string", enum: ["error", "warn", "off"] }, weight: { type: "number" } }, additionalProperties: true }, di] } };
+var gi = { type: "object", properties: { name: { type: "string" }, extends: N.extends, rules: mi }, required: ["name"], additionalProperties: false };
+var at = { type: "object", properties: { event: { type: "string", enum: ["runtime", "manual"] } }, required: ["event"], additionalProperties: false };
+var fi = { oneOf: [at, { type: "array", items: at }] };
+var ui = { type: "object", properties: { name: { type: "string" }, key: { type: "string" }, description: { type: "string" }, entities: { oneOf: [nt, { type: "object", properties: { operator: ie, conditions: nt }, required: ["operator", "conditions"], additionalProperties: false }] }, levels: { type: "array", items: gi, minItems: 1 }, trigger: fi }, required: ["name", "key", "entities", "levels"], additionalProperties: false };
+var ct = { type: "array", items: ui };
+var p = { logo: Le, navbar: Je, products: De, footer: Ie, sidebar: qe, scripts: _e, links: we, feedback: h, search: Me, aiAssistant: Ge, colorMode: Fe, palette: Be, navigation: Ue, codeSnippet: He, markdown: ze, openapi: Ke, graphql: rt, asyncapi: ot, analytics: Ye, consent: Ve, userMenu: Qe, versionPicker: We, breadcrumbs: $e, catalog: X, entitiesCatalog: it, catalogClassic: X, scorecard: Z, scorecardClassic: Z, scorecards: ct };
+var yt = { type: "object", properties: { imports: { type: "array", items: { type: "string" } }, ...p }, additionalProperties: true };
+var hi = { type: "object", nodeTypeName: e.GrpcCodeSamples, properties: { languages: d.properties.codeSamples.properties.languages }, additionalProperties: false };
+var Si = { type: "object", nodeTypeName: e.GrpcServer, properties: { url: { type: "string", pattern: "^(grpcs?://)?[^/\\s]+:\\d+$" }, description: { type: "string" } }, required: ["url"], additionalProperties: false };
+var re = { type: "object", nodeTypeName: e.Grpc, properties: { info: te, importPaths: { oneOf: [{ type: "string" }, { type: "array", items: { type: "string" } }] }, servers: { type: "array", nodeTypeName: e.GrpcServerList, items: Si }, layout: d.properties.layout, codeSamples: hi, downloadUrls: P, hideDownloadButtons: d.properties.hideDownloadButtons, jsonSamplesExpandLevel: d.properties.jsonSamplesExpandLevel, generatedSamplesMaxDepth: d.properties.generatedSamplesMaxDepth, onlyRequiredInSamples: d.properties.onlyRequiredInSamples, sortRequiredPropsFirst: d.properties.sortRequiredPropsFirst, schemasExpansionLevel: d.properties.schemasExpansionLevel, feedback: h, navigation: T }, additionalProperties: false };
+var bi = { type: "object", nodeTypeName: e.PlatformJobInputs, additionalProperties: { type: "string" } };
+var Ci = { type: "object", additionalProperties: false, patternProperties: { "^[a-zA-Z0-9_-]+$": { type: "string", pattern: "^https?://[^\\s/$.?#].[^\\s]*$" } } };
+var H = { type: "string", enum: ["error", "warn", "off"] };
+var Ti = { type: "object", nodeTypeName: e.PlatformJobSeverity, additionalProperties: false, properties: { schemaCheck: H, statusCodeCheck: H, contentTypeCheck: H, successCriteriaCheck: H } };
+var lt = ["1m", "2m", "5m", "10m", "15m", "30m", "1h", "3h", "6h", "12h", "1d", "7d"];
+var Oi = { type: "object", nodeTypeName: e.PlatformJobScheduleTrigger, properties: { event: { type: "string", enum: ["schedule"] }, interval: { type: "string", enum: lt } }, required: ["event"], additionalProperties: false };
+var Ri = { type: "object", nodeTypeName: e.PlatformJobBuildTrigger, properties: { event: { type: "string", enum: ["build"] } }, required: ["event"], additionalProperties: false };
+var Ni = { type: "object", nodeTypeName: e.PlatformJobSlo, properties: { warn: { type: "number" }, error: { type: "number" } }, additionalProperties: false };
+var Pi = { type: "object", nodeTypeName: e.PlatformAgentMcpServers, additionalProperties: { type: "object", nodeTypeName: e.PlatformAgentMcpServer, properties: { type: { type: "string", enum: ["http"] }, url: { type: "string", pattern: "^https?://[^\\s/$.?#].[^\\s]*$" }, description: { type: "string" }, headers: { type: "object", nodeTypeName: e.PlatformAgentMcpServerHeaders, additionalProperties: { type: "string" } }, excludedTools: { type: "array", items: { type: "string", minLength: 1, maxLength: 256 } } }, required: ["url"], additionalProperties: false } };
+var v = { type: "string", pattern: "^\\{\\{\\s*process\\.env\\.[A-Za-z0-9_]+\\s*\\}\\}$" };
+var Ai = { type: "object", nodeTypeName: e.PlatformAgentFrontSupportDesk, properties: { provider: { type: "string", const: "front" }, apiToken: v, apiSecret: v, disabled: { type: "boolean" } }, required: ["provider", "apiToken", "apiSecret"], additionalProperties: false };
+var Ei = { type: "object", nodeTypeName: e.PlatformAgentClearFeedSupportDesk, properties: { provider: { type: "string", const: "clearfeed" }, apiToken: v, webhookSecret: v, disabled: { type: "boolean" } }, required: ["provider", "apiToken", "webhookSecret"], additionalProperties: false };
+var ji = { type: "object", nodeTypeName: e.PlatformAgentIntercomSupportDesk, properties: { provider: { type: "string", const: "intercom" }, accessToken: v, clientSecret: v, disabled: { type: "boolean" } }, required: ["provider", "accessToken", "clientSecret"], additionalProperties: false };
+var ki = { type: "object", nodeTypeName: e.PlatformAgentSupportDesks, additionalProperties: { oneOf: [Ai, Ei, ji], discriminator: { propertyName: "provider" } } };
+var vi = { type: "object", nodeTypeName: e.PlatformAgentSourceRepository, properties: { provider: { type: "string", minLength: 1 }, repository: { type: "string", minLength: 1 }, branch: { type: "string", minLength: 1 }, path: { type: "string" } }, required: ["provider", "repository"], additionalProperties: false };
+var dt = { oneOf: [{ type: "string", enum: ["none", "all"] }, { type: "array", nodeTypeName: e.PlatformAgentSourceRepositoryList, items: vi }] };
+var mt = { rules: { type: "string" }, sourceRepositories: dt };
+var gt = { oneOf: [{ type: "string", enum: ["all"] }, { type: "array", items: { type: "string", minLength: 1 } }] };
+var se = { type: "object", nodeTypeName: e.PlatformAgentDutyPullRequests, properties: { autofix: { type: "boolean" }, autoreply: { type: "boolean" } }, additionalProperties: false };
+var x = { ...mt, mcpServers: gt, pullRequests: se };
+var xi = { type: "object", nodeTypeName: e.PlatformAgentFeedbackTrigger, properties: { event: { type: "string", enum: ["feedback"] } }, required: ["event"], additionalProperties: false };
+var z = { type: "object", nodeTypeName: e.PlatformAgentContentChangeTrigger, properties: { event: { type: "string", enum: ["contentChange"] } }, required: ["event"], additionalProperties: false };
+var Li = { type: "object", nodeTypeName: e.PlatformAgentConversationResolvedTrigger, properties: { event: { type: "string", enum: ["conversationResolved"] } }, required: ["event"], additionalProperties: false };
+var E = { type: "object", nodeTypeName: e.PlatformAgentScheduleTrigger, properties: { event: { type: "string", enum: ["schedule"] }, cron: { type: "string", pattern: "^[0-5]?\\d\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+$" } }, required: ["event", "cron"], additionalProperties: false };
+var Ji = { type: "object", nodeTypeName: e.PlatformAgentFeedbackDuty, properties: { name: { type: "string", enum: ["feedback"] }, disabled: { type: "boolean" }, trigger: { oneOf: [xi, E] }, ...x }, required: ["name"], additionalProperties: false };
+var Di = { type: "object", nodeTypeName: e.PlatformAgentDiscoveryDuty, properties: { name: { type: "string", enum: ["discovery"] }, disabled: { type: "boolean" }, trigger: E, ...x }, required: ["name"], additionalProperties: false };
+var Ii = { type: "object", nodeTypeName: e.PlatformAgentSeoDuty, properties: { name: { type: "string", enum: ["seo"] }, disabled: { type: "boolean" }, trigger: { oneOf: [z, E] }, ...x }, required: ["name"], additionalProperties: false };
+var qi = { type: "object", nodeTypeName: e.PlatformAgentTranslationDuty, properties: { name: { type: "string", enum: ["translation"] }, disabled: { type: "boolean" }, trigger: { oneOf: [z, E] }, ...x }, required: ["name"], additionalProperties: false };
+var _i = { type: "object", nodeTypeName: e.PlatformAgentChangelogDuty, properties: { name: { type: "string", enum: ["changelog"] }, disabled: { type: "boolean" }, trigger: { oneOf: [E, z] }, ...x }, required: ["name"], additionalProperties: false };
+var wi = { type: "object", nodeTypeName: e.PlatformAgentSupportConversationsDuty, properties: { name: { type: "string", enum: ["supportConversations"] }, disabled: { type: "boolean" }, trigger: { oneOf: [Li, E] }, ...x }, required: ["name"], additionalProperties: false };
+var Mi = { type: "object", nodeTypeName: e.PlatformAgentWriterDuty, properties: { name: { type: "string", enum: ["updateFromCodeChanges"] }, disabled: { type: "boolean" }, pullRequests: se }, required: ["name"], additionalProperties: false };
+var Gi = { type: "object", nodeTypeName: e.PlatformAgentCustomDuty, properties: { title: { type: "string", minLength: 1 }, disabled: { type: "boolean" }, description: { type: "string" }, icon: { type: "string", enum: ["sparkle", "code", "book", "search", "link", "picture", "global", "check", "warning"] }, prompt: { type: "string", minLength: 1 }, trigger: { oneOf: [E, z] }, sourceRepositories: dt, sources: { oneOf: [{ type: "string", enum: ["all"] }, { type: "array", items: { type: "string", enum: ["aiConversations", "searchQueries", "pageViews", "pageFeedback", "supportConversations"] } }] }, mcpServers: gt, pullRequests: se }, required: ["title", "prompt", "trigger"], additionalProperties: false };
+var Fi = { type: "object", nodeTypeName: e.PlatformAgentReviewDuty, properties: { name: { type: "string", enum: ["review"] }, disabled: { type: "boolean" }, ...mt, specialists: { type: "array", nodeTypeName: e.PlatformAgentReviewSpecialistList, items: { type: "object", nodeTypeName: e.PlatformAgentReviewSpecialist, properties: { name: { type: "string", enum: ["config", "apiDescription", "owasp", "docs"] }, disabled: { type: "boolean" } }, required: ["name"], additionalProperties: false } } }, required: ["name"], additionalProperties: false };
+var ft = { type: "object", nodeTypeName: e.PlatformAgent, minProperties: 1, properties: { disabled: { type: "boolean" }, defaultReviewers: { type: "array", items: { type: "string", minLength: 1 } }, rules: { type: "object", nodeTypeName: e.PlatformAgentRules, properties: { custom: { type: "string" }, style: { type: "string" } }, additionalProperties: false }, duties: { type: "array", nodeTypeName: e.PlatformAgentDutyList, items: { oneOf: [Ji, Di, Ii, qi, _i, wi, Mi, Fi] } }, customDuties: { type: "array", nodeTypeName: e.PlatformAgentCustomDutyList, items: Gi }, mcpServers: Pi, supportDesks: ki }, additionalProperties: false };
+var Bi = { type: "object", nodeTypeName: e.PlatformAiReadiness, properties: { disabled: { type: "boolean" }, ignore: { type: "array", items: { type: "string" } } }, additionalProperties: false };
+var ne = { type: "object", nodeTypeName: e.Platform, properties: { ignoreLint: { oneOf: [{ type: "boolean" }, { type: "object", nodeTypeName: e.PlatformIgnoreLint, additionalProperties: { type: "boolean" } }] }, ignoreLinkChecker: { type: "boolean" }, ignoreMarkdocErrors: { type: "boolean" }, ignoreRespectMonitoring: { type: "boolean" }, jobs: { type: "array", nodeTypeName: e.PlatformJobList, items: { type: "object", nodeTypeName: e.PlatformJob, properties: { path: { type: "string", pattern: "^(?!\\/|\\.\\./)" }, agent: { type: "string", enum: ["respect"] }, trigger: { oneOf: [Oi, Ri] }, inputs: bi, servers: Ci, severity: Ti, slo: Ni }, required: ["path", "trigger", "agent"], additionalProperties: false } }, agent: ft, aiReadiness: Bi }, additionalProperties: false };
+var pe = { type: "string", enum: ["off", "info", "warn", "error"] };
+var D = { type: "array", items: { type: "string" } };
+var ut = { type: "object", properties: { severity: pe, message: { type: "string", minLength: 1 }, fix: { type: "boolean" }, tags: D, description: { type: "string" }, link: { type: "string", format: "uri" }, scope: { oneOf: [{ type: "string", minLength: 1 }, { type: "array", items: { type: "string", minLength: 1 }, minItems: 1 }] }, appliesTo: D, excludes: D, exceptions: { type: "object", properties: { files: D, lines: D }, additionalProperties: false }, assertions: { type: "object", additionalProperties: true } }, additionalProperties: false };
+var ht = { oneOf: [pe, ut] };
+var ae = { type: "object", additionalProperties: ht };
+var St = { type: "object", properties: { type: { type: "string", enum: ["string", "number", "boolean"] }, required: { type: "boolean" }, default: { oneOf: [{ type: "string" }, { type: "number" }, { type: "boolean" }] }, enum: { type: "array", items: { type: "string" }, minItems: 1 }, dynamic: { type: "boolean" } }, required: ["type"], additionalProperties: false };
+var bt = { type: "object", properties: { selfClosing: { type: "boolean" }, attributes: { type: "object", additionalProperties: St } }, additionalProperties: false };
+var Ct = { type: "object", properties: { schema: { oneOf: [{ type: "string", enum: ["framework"] }, { type: "string", enum: ["realm"], deprecated: true, replacement: "framework" }, { type: "boolean" }] }, extend: { type: "object", properties: { tags: { type: "object", additionalProperties: bt }, tagsFile: { type: "string", minLength: 1 } }, additionalProperties: false } }, required: ["schema"], additionalProperties: false };
+var Tt = { oneOf: [{ type: "boolean" }, Ct] };
+var ce = { type: "object", properties: { rules: ae, excludes: { type: "array", items: { type: "string", minLength: 1 } }, markdoc: Tt, apiDescriptions: { type: "object", properties: { rules: ae }, additionalProperties: false } }, additionalProperties: false };
+var Ot = ["GET", "HEAD", "OPTIONS", "POST", "PUT", "PATCH", "DELETE", "QUERY", "TRACE"];
+var Ui = { type: "object", nodeTypeName: e.OidcIssuerMetadata, properties: { end_session_endpoint: { type: "string" }, token_endpoint: { type: "string" }, authorization_endpoint: { type: "string" }, jwks_uri: { type: "string" } }, required: ["token_endpoint", "authorization_endpoint"], additionalProperties: true };
+var Hi = { type: "object", properties: { type: { type: "string", const: "OIDC" }, title: { type: "string" }, pkce: { type: "boolean" }, configurationUrl: { type: "string", minLength: 1 }, configuration: Ui, clientId: { type: "string", minLength: 1 }, clientSecret: { type: "string" }, teamsClaimName: { type: "string" }, teamsClaimMap: { type: "object", nodeTypeName: e.OidcTeamsClaimMap, additionalProperties: { type: "string" } }, defaultTeams: { type: "array", items: { type: "string" } }, scopes: { type: "array", items: { type: "string" } }, tokenExpirationTime: { type: "number" }, authorizationRequestCustomParams: { type: "object", nodeTypeName: e.OidcAuthorizationRequestCustomParams, additionalProperties: { type: "string" } }, introspectEndpoint: { type: "string" }, tokenRequestCustomParams: { type: "object", nodeTypeName: e.OidcTokenRequestCustomParams, additionalProperties: { type: "string" } }, audience: { type: "array", items: { type: "string" } } }, required: ["type", "clientId"], oneOf: [{ required: ["configurationUrl"] }, { required: ["configuration"] }], additionalProperties: false };
+var zi = { type: "object", properties: { type: { type: "string", const: "SAML2" }, title: { type: "string" }, issuerId: { type: "string" }, entityId: { type: "string" }, ssoUrl: { type: "string" }, x509PublicCert: { type: "string" }, teamsAttributeName: { type: "string" }, teamsAttributeMap: { type: "object", nodeTypeName: e.Saml2TeamsAttributeMap, additionalProperties: { type: "string" } }, defaultTeams: { type: "array", items: { type: "string" } } }, additionalProperties: false, required: ["type", "issuerId", "ssoUrl", "x509PublicCert"] };
+var Ki = { oneOf: [Hi, zi], discriminator: { propertyName: "type" } };
+var Yi = { type: "object", additionalProperties: Ki };
+var Pt = { oneOf: [{ type: "array", items: { type: "string", enum: ee }, uniqueItems: true }, { type: "string", enum: ee }] };
+var Rt = { type: "string", pattern: F, not: { enum: U.filter((t) => t !== B) } };
+var At = { oneOf: [{ type: "array", items: Rt, uniqueItems: true }, Rt] };
+var Et = { type: "boolean" };
+var jt = { type: "string", pattern: "^https?://.*" };
+var kt = { type: "string", pattern: "^https?://.*" };
+var Vi = { type: "object", properties: { to: { type: "string" }, type: { type: "number" } }, additionalProperties: false, nodeTypeName: e.RedirectSource, description: "Source is an absolute path that must start with a forward slash.", documentationLink: "https://redocly.com/docs/realm/config/redirects#sources-map" };
+var Qi = { type: "object", additionalProperties: Vi, nodeTypeName: e.Redirects, description: "Use redirects to change which resource a URL points to, maintaining working links when you move, rename, or restructure content.", documentationLink: "https://redocly.com/docs/realm/config/redirects" };
+var Wi = { type: "string", enum: ["info", "success", "warning", "error"] };
+var s = { type: "object", nodeTypeName: e.RbacScopeItems, uiHint: "list", additionalProperties: { type: "string" } };
+var $i = { type: "object", properties: { trackingId: { type: "string" }, content: { type: "string", uiHint: "textarea" }, dismissible: { type: "boolean" }, target: { type: "string" }, color: Wi, rbac: s, startAt: { type: "string", format: "date-time" }, endAt: { type: "string", format: "date-time" } }, required: ["content"], additionalProperties: false };
+var Xi = { type: "array", items: $i };
+var vt = { type: "object", nodeTypeName: e.MockServer, properties: { off: { type: "boolean" }, position: { type: "string", enum: ["first", "last", "replace", "off"] }, strictExamples: { type: "boolean" }, errorIfForcedExampleNotFound: { type: "boolean" }, description: { type: "string" } } };
+var le = { type: "object", properties: { root: { type: "string", uiHint: "file" }, output: { type: "string", pattern: "(.ya?ml|.json)$" }, overlays: { type: "array", items: { type: "string" } }, rbac: s, mockServer: vt, openapi: p.openapi, graphql: p.graphql, asyncapi: p.asyncapi, grpc: re, theme: { type: "object", properties: { openapi: p.openapi, graphql: p.graphql }, additionalProperties: false }, title: { type: "string" }, metadata: { type: "object", additionalProperties: true }, ...N }, required: ["root"] };
+var Zi = { type: "object", additionalProperties: true };
+var er = { type: "object", additionalProperties: { type: "object", additionalProperties: true } };
+var tr = { type: "object", properties: { hide: { type: "boolean" }, title: { type: "string" }, description: { type: "string", uiHint: "textarea" }, details: { type: "object", properties: { path: { type: "string", uiHint: "file" }, content: { type: "string", uiHint: "textarea" } }, additionalProperties: false }, excludeFiles: { type: "array", items: { type: "string", uiHint: "file" } }, sections: { type: "array", items: { type: "object", properties: { title: { type: "string" }, description: { type: "string" }, includeFiles: { type: "array", items: { type: "string", uiHint: "file" } }, excludeFiles: { type: "array", items: { type: "string" } } }, required: ["title"], additionalProperties: false } } }, additionalProperties: false };
+var or = { type: "object", properties: { hide: { type: "boolean" } }, additionalProperties: false };
+var ir = { type: "object", properties: { title: { type: "string" }, projectTitle: { type: "string" }, description: { type: "string", uiHint: "textarea" }, siteUrl: { type: "string" }, image: { type: "string", uiHint: "file" }, keywords: { oneOf: [{ type: "array", items: { type: "string" } }, { type: "string" }] }, lang: { type: "string" }, jsonLd: { type: "object" }, meta: { type: "array", items: { type: "object", properties: { name: { type: "string" }, content: { type: "string" } }, required: ["name", "content"], additionalProperties: false } }, llmstxt: tr, apiCatalog: or }, additionalProperties: false };
+var rr = { type: "object", properties: { folders: { type: "array", items: { type: "string", uiHint: "file" } } }, additionalProperties: false };
+var sr = { type: "object", nodeTypeName: e.RbacEntitiesCatalog, properties: { catalogs: { type: "object", nodeTypeName: e.RbacEntitiesCatalogCatalogs, properties: { all: s, services: s, domains: s, teams: s, users: s, apiDescriptions: s, dataSchemas: s, apiOperations: s }, additionalProperties: s }, entitiesTypes: { type: "object", nodeTypeName: e.RbacEntitiesCatalogEntitiesTypes, properties: { service: s, domain: s, team: s, user: s, apiDescription: s, apiOperation: s, dataSchema: s }, additionalProperties: s }, entitiesGroups: { type: "array", nodeTypeName: e.RbacEntitiesCatalogEntitiesGroupList, items: { type: "object", nodeTypeName: e.RbacEntitiesCatalogEntitiesGroup, properties: { entities: { type: "array", items: { type: "string" } }, config: s }, additionalProperties: false } }, entities: { type: "object", nodeTypeName: e.RbacEntitiesCatalogEntities, properties: { "**": s }, additionalProperties: s } }, additionalProperties: false };
+var de = { type: "object", nodeTypeName: e.Rbac, properties: { teamNamePatterns: { type: "array", items: { type: "string" } }, teamFolders: { type: "array", items: { type: "string" } }, teamFoldersBaseRoles: s, cms: { ...s, deprecated: true, replacement: "platform" }, reunite: { ...s, deprecated: true, replacement: "platform" }, platform: s, features: { type: "object", nodeTypeName: e.RbacFeatures, properties: { aiSearch: s, mcp: s }, additionalProperties: false }, content: { type: "object", nodeTypeName: e.RbacContent, properties: { "**": s }, additionalProperties: s }, entitiesCatalog: sr }, additionalProperties: s };
+var nr = { type: "object", nodeTypeName: e.GraviteeAuthStatic, properties: { static: { type: "string" } }, additionalProperties: false, required: ["static"] };
+var ar = { type: "object", nodeTypeName: e.GraviteeAuthIdp, properties: { idp: { type: "string" } }, additionalProperties: false, required: ["idp"] };
+var pr = { type: "object", properties: { type: { type: "string", const: "GRAVITEE" }, apiBaseUrl: { type: "string" }, env: { type: "string" }, allowApiProductsOutsideCatalog: { type: "boolean" }, stage: { type: "string" }, auth: { oneOf: [nr, ar] } }, additionalProperties: false, required: ["type", "apiBaseUrl"] };
+var cr = { type: "object", properties: { type: { type: "string", const: "OAUTH2" }, tokenEndpoint: { type: "string" }, clientId: { type: "string" }, clientSecret: { type: "string" } }, additionalProperties: false, required: ["type", "tokenEndpoint", "clientId", "clientSecret"] };
+var yr = { type: "object", properties: { type: { type: "string", const: "SERVICE_ACCOUNT" }, serviceAccountEmail: { type: "string" }, serviceAccountPrivateKey: { type: "string" } }, additionalProperties: false, required: ["type", "serviceAccountEmail", "serviceAccountPrivateKey"] };
+var ye = { type: "object", properties: { type: { type: "string", const: "APIGEE_X" }, apiUrl: { type: "string" }, stage: { type: "string" }, organizationName: { type: "string" }, ignoreApiProducts: { type: "array", items: { type: "string" } }, allowApiProductsOutsideCatalog: { type: "boolean" }, auth: { type: "object", oneOf: [cr, yr], discriminator: { propertyName: "type" } } }, additionalProperties: false, required: ["type", "organizationName", "auth"] };
+var lr = { ...ye, properties: { ...ye.properties, type: { type: "string", const: "APIGEE_EDGE" } } };
+var dr = { type: "object", oneOf: [ye, lr, pr], discriminator: { propertyName: "type" } };
+var mr = { type: "object", required: ["adapters"], additionalProperties: false, properties: { adapters: { type: "array", items: dr } } };
+var Nt = { type: "object", properties: { defaultLocale: { type: "string" }, locales: { type: "array", items: { type: "object", properties: { code: { type: "string" }, name: { type: "string" }, showMissingTranslationNotice: { type: "boolean" } }, required: ["code"] } } }, additionalProperties: false, required: ["defaultLocale"] };
+var gr = { type: "object", properties: { name: { type: "string" }, value: { type: "string" } }, additionalProperties: false, required: ["name", "value"] };
+var fr = { type: "object", properties: { hide: { type: "boolean" }, name: { type: "string" }, ignore: { type: "array", items: { type: "string", uiHint: "file" } }, publicEndpoint: { type: "boolean" }, docs: { type: "object", properties: { hide: { type: "boolean" }, name: { type: "string" }, ignore: { type: "array", items: { type: "string" } }, publicEndpoint: { type: "boolean" } }, additionalProperties: false }, apiCalls: { type: "object", properties: { hide: { type: "boolean" }, allowedHttpMethods: { type: "array", items: { type: "string", enum: Ot } }, excludeFiles: { type: "array", items: { type: "string" } }, excludeOperations: { type: "array", items: { type: "object", properties: { file: { type: "string" }, method: { type: "string", enum: Ot }, path: { type: "string" } }, required: ["file", "path"], additionalProperties: false } } }, additionalProperties: false } }, additionalProperties: false };
+var ur = { type: "object", properties: { hide: { type: "boolean" }, excludeFiles: { type: "array", items: { type: "string", uiHint: "file" } } }, additionalProperties: false };
+var hr = { type: "object", properties: { requiresLogin: Et, logoutReturnUrl: jt, residency: kt, sso: Pt, idps: At, rbac: de }, additionalProperties: false, not: { required: ["sso", "idps"] }, description: "Use either `access.sso` (filter by category) or `access.idps` (filter by slug), not both." };
+var b = { type: "object", properties: { imports: { type: "array", items: { type: "string" } }, licenseKey: { type: "string" }, redirects: Qi, seo: ir, rbac: de, apiFunctions: rr, requiresLogin: Et, responseHeaders: { type: "object", additionalProperties: { type: "array", items: gr } }, mockServer: vt, apis: { type: "object", uiHint: "list", additionalProperties: le }, ...N, ...Oe, ssoDirect: Yi, sso: Pt, idps: At, residency: kt, logoutReturnUrl: jt, access: hr, developerOnboarding: mr, removeAttribution: { type: "boolean" }, i18n: Nt, l10n: Nt, metadata: Zi, metadataGlobs: er, ignore: { type: "array", items: { type: "string", uiHint: "file" } }, theme: yt, reunite: { ...ne, deprecated: true, replacement: "platform" }, platform: ne, ...p, grpc: re, mcp: fr, skills: ur, recheck: ce, corsProxy: { type: "object", properties: { allowedTargets: { type: "array", items: { type: "string" } } }, additionalProperties: false }, banner: Xi }, not: { required: ["sso", "idps"] }, additionalProperties: true };
+var Sr = { ...b, additionalProperties: false };
+var me = { $id: "root-redocly-config", ...b, properties: { plugins: { type: "array", items: { type: "string", uiHint: "file" } }, ...b.properties, env: { type: "object", additionalProperties: Sr } }, additionalProperties: false };
+var ge = { type: "object", properties: { logo: p.logo, navbar: p.navbar, footer: p.footer, sidebar: p.sidebar, search: p.search, codeSnippet: p.codeSnippet, breadcrumbs: p.breadcrumbs, openapi: p.openapi, feedback: p.feedback, palette: p.palette, mockServer: b.properties.mockServer, analytics: { type: "object", properties: { ga: $ } } }, additionalProperties: true };
+var fe = { $id: "product-config-override", type: "object", properties: { ...ge.properties, apis: { type: "object", additionalProperties: le }, theme: ge }, additionalProperties: false };
+var br = { ...fe, $id: "nested-redocly-config", properties: { ...fe.properties, ...Y, ...K, asyncapi: b.properties.asyncapi, extends: b.properties.extends, graphql: b.properties.graphql, grpc: b.properties.grpc, metadata: b.properties.metadata, plugins: me.properties.plugins } };
+var he = ["partOf", "hasParts", "creates", "createdBy", "owns", "ownedBy", "implements", "implementedBy", "dependsOn", "dependencyOf", "uses", "usedBy", "produces", "consumes", "linksTo", "supersedes", "supersededBy", "compatibleWith", "extends", "extendedBy", "relatesTo", "hasMember", "memberOf", "triggers", "triggeredBy", "returns", "returnedBy"];
+var a = I({ UserEntity: "UserEntity", UserEntityMetadata: "UserEntityMetadata", ApiDescriptionEntity: "ApiDescriptionEntity", ApiDescriptionEntityMetadata: "ApiDescriptionEntityMetadata", ApiOperationEntity: "ApiOperationEntity", ApiOperationEntityMetadata: "ApiOperationEntityMetadata", DataSchemaEntity: "DataSchemaEntity", DataSchemaEntityMetadata: "DataSchemaEntityMetadata", ServiceEntity: "ServiceEntity", DomainEntity: "DomainEntity", TeamEntity: "TeamEntity", Entity: "Entity", EntityMetadata: "EntityMetadata", EntityLinkList: "EntityLinkList", EntityLink: "EntityLink", EntityRelation: "EntityRelation", EntityRelationList: "EntityRelationList", EntityContact: "EntityContact", EntitySlackContact: "EntitySlackContact", EntitySlackChannel: "EntitySlackChannel" });
+var Er = { type: "object", nodeTypeName: a.UserEntityMetadata, properties: { email: { type: "string", description: "Email of the user" } }, required: ["email"], additionalProperties: true };
+var jr = { type: "object", nodeTypeName: a.ApiDescriptionEntityMetadata, properties: { specType: { type: "string", enum: ["jsonschema", "openapi", "asyncapi", "avro", "zod", "graphql", "protobuf", "arazzo"], description: "Type of the API description" }, descriptionFile: { type: "string", description: "Path to the file containing the API description" } }, required: ["specType", "descriptionFile"], additionalProperties: true };
+var kr = { type: "object", nodeTypeName: a.ApiOperationEntityMetadata, properties: { method: { type: "string", enum: ["GET", "POST", "PUT", "DELETE", "PATCH", "MUTATION", "QUERY", "SUBSCRIBE", "PUBLISH"], description: "HTTP method of the API operation" }, path: { type: "string", description: "Path of the API operation" }, payload: { type: "array", items: { type: "string", description: "Related dataSchema name" } }, responses: { type: "array", items: { type: "string", description: "Related dataSchema name" } } }, required: ["method", "path"], additionalProperties: true };
+var vr = { type: "object", nodeTypeName: a.DataSchemaEntityMetadata, properties: { specType: { type: "string", enum: ["jsonschema", "openapi", "asyncapi", "avro", "zod", "graphql", "protobuf", "arazzo"], description: "Specification type of the data schema" }, schema: { type: "string", description: "Inline schema of the data structure" }, sdl: { type: "string", description: "SDL of the data structure" } }, required: ["specType"], additionalProperties: true };
+var xr = { type: "object", properties: {}, nodeTypeName: a.EntityMetadata, additionalProperties: true };
+var Lr = { type: "object", nodeTypeName: a.EntitySlackChannel, properties: { name: { type: "string", minLength: 2, maxLength: 150 }, url: { type: "string" } }, required: ["name"], additionalProperties: false };
+var Jr = { type: "object", nodeTypeName: a.EntitySlackContact, properties: { channels: { type: "array", items: Lr } }, required: ["channels"], additionalProperties: false };
+var Dr = { type: "object", nodeTypeName: a.EntityContact, properties: { slack: Jr }, additionalProperties: false };
+var Ir = { type: "object", nodeTypeName: a.EntityLink, properties: { label: { type: "string", minLength: 2, maxLength: 150 }, url: { type: "string" } }, required: ["label", "url"], additionalProperties: false };
+var qr = { type: "object", nodeTypeName: a.EntityRelation, properties: { type: { type: "string", enum: he }, key: { type: "string", minLength: 2, maxLength: 100 }, version: { type: "string" }, revision: { type: "string" } }, required: ["type", "key"], additionalProperties: false };
+var O = { version: { type: "string" }, key: { type: "string", pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$", minLength: 2, maxLength: 150 }, type: { type: "string", enum: ["user", "data-schema", "api-operation", "api-description", "service", "domain", "team"] }, title: { type: "string", minLength: 2, maxLength: 200 }, summary: { type: "string", minLength: 1, maxLength: 500 }, tags: { type: "array", items: { type: "string", minLength: 1, maxLength: 50 } }, git: { type: "array", items: { type: "string" } }, contact: Dr, links: { type: "array", nodeTypeName: a.EntityLinkList, items: Ir }, relations: { type: "array", nodeTypeName: a.EntityRelationList, items: qr }, metadata: xr };
+var fn = { type: "object", discriminator: { propertyName: "type" }, oneOf: [{ type: "object", properties: { ...O, type: { type: "string", const: "user" }, metadata: Er }, required: ["key", "title", "type", "metadata"], additionalProperties: false, nodeTypeName: a.UserEntity }, { type: "object", nodeTypeName: a.ApiOperationEntity, properties: { ...O, type: { type: "string", const: "api-operation" }, metadata: kr }, required: ["key", "title", "type", "metadata"], additionalProperties: false }, { type: "object", nodeTypeName: a.DataSchemaEntity, properties: { ...O, type: { type: "string", const: "data-schema" }, metadata: vr }, required: ["key", "title", "type", "metadata"], additionalProperties: false }, { type: "object", nodeTypeName: a.ApiDescriptionEntity, properties: { ...O, type: { type: "string", const: "api-description" }, metadata: jr }, required: ["key", "title", "type", "metadata"], additionalProperties: false }, { type: "object", nodeTypeName: a.ServiceEntity, properties: { ...O, type: { type: "string", const: "service" } }, required: ["key", "title", "type"], additionalProperties: false }, { type: "object", nodeTypeName: a.DomainEntity, properties: { ...O, type: { type: "string", const: "domain" } }, required: ["key", "title", "type"], additionalProperties: false }, { type: "object", nodeTypeName: a.TeamEntity, properties: { ...O, type: { type: "string", const: "team" } }, required: ["key", "title", "type"], additionalProperties: false }] };
+var un = { type: "object", nodeTypeName: a.Entity, properties: { ...O }, required: ["key", "title", "type"], additionalProperties: false };
+var Jt = /{{\s*process\.env\.([A-Z0-9_]+)\s*(?:\|\|?\s*(?:"([^"]*)"|'([^']*)')\s*)?}}/i;
+var Mr = new RegExp(Jt.source, "gi");
 
 // node_modules/@redocly/openapi-core/lib/types/redocly-yaml.js
 import path2 from "node:path";
+
+// node_modules/@redocly/openapi-core/lib/node-tree/access.js
+function valueOf(node) {
+  return (node.resolved ?? node).value;
+}
+function locationOf(node) {
+  return (node.resolved ?? node).location;
+}
+function fieldOf(node, name) {
+  const value = node && valueOf(node);
+  return isPlainObject(value) ? value[name] : void 0;
+}
+function keyKindOf(node) {
+  if (typeof node.key === "number")
+    return "item";
+  const isField = !!node.parent && Object.hasOwn(node.parent.type.properties, node.key);
+  return isField ? "field" : "entry";
+}
+
+// node_modules/@redocly/openapi-core/lib/diff/diff-node.js
+function latestOf(node) {
+  return node.revision ?? node.base;
+}
+function typeOf(node) {
+  return latestOf(node).type.name;
+}
+function nameOf(node) {
+  const written = latestOf(node);
+  const name = keyKindOf(written) === "entry" ? written.key : written.resolved?.key ?? written.key;
+  return String(name);
+}
+function hasKeysNextToRefs(sides) {
+  if (!sides.base?.resolved || !sides.revision?.resolved)
+    return false;
+  return isRefWithSiblings(sides.base.value) || isRefWithSiblings(sides.revision.value);
+}
+function comparedSidesOf(node) {
+  if (!node.base || !node.revision || hasKeysNextToRefs(node))
+    return node;
+  return {
+    base: node.base.resolved ?? node.base,
+    revision: node.revision.resolved ?? node.revision
+  };
+}
+
+// node_modules/@redocly/openapi-core/lib/diff/impact.js
+var impacts = ["patch", "minor", "major"];
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/channel-address-changed.js
+var ChannelAddressChanged = () => ({
+  Channel(change, { report }) {
+    if (change.kind !== "modified" || change.property !== "address")
+      return;
+    const subject = `\`address\` of channel \`${nameOf(change.node)}\``;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (before === void 0)
+      report({ message: `${subject} was set to '${after}'.` });
+    else if (after === void 0)
+      report({ message: `${subject} was removed.` });
+    else
+      report({ message: `${subject} changed from '${before}' to '${after}'.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/utils.js
+function ofNamedSchema(schema) {
+  if (!schema)
+    return "";
+  const container = latestOf(comparedSidesOf(schema)).parent?.type.name;
+  const isNamed = container === "SchemaProperties" || container === "NamedSchemas";
+  return isNamed ? ` of \`${nameOf(schema)}\`` : "";
+}
+function propertiesMarkedAs(schema, keyword) {
+  const latestByName = /* @__PURE__ */ new Map();
+  const sides = comparedSidesOf(schema);
+  for (const side of [sides.base, sides.revision]) {
+    const properties = side?.children.find((child) => child.type.name === "SchemaProperties");
+    for (const property of properties?.children ?? []) {
+      latestByName.set(String(property.key), property);
+    }
+  }
+  return [...latestByName.keys()].filter((name) => fieldOf(latestByName.get(name), keyword) === true);
+}
+function isRootField(node) {
+  return node.parent !== null && typeOf(node.parent) === "Root";
+}
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/channel-removed.js
+var ChannelRemoved = () => ({
+  Channel(change, { report }) {
+    if (change.kind === "removed") {
+      report({ message: `Channel \`${nameOf(change.node)}\` was removed.` });
+    }
+  },
+  NamedChannels(change, { report }) {
+    if (change.kind === "removed" && isRootField(change.node)) {
+      report({ message: "All channels were removed." });
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/utils/items-not-in.js
+function itemsNotIn(list, other) {
+  if (!Array.isArray(list))
+    return [];
+  const otherItems = Array.isArray(other) ? other : [];
+  return list.filter((item) => !otherItems.includes(item));
+}
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/enum-values-added.js
+var EnumValuesAdded = () => ({
+  Schema(change, { report, getDirections }) {
+    if (change.kind !== "modified" || change.property !== "enum")
+      return;
+    if (!getDirections().includes("response"))
+      return;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (before === void 0)
+      return;
+    if (after === void 0) {
+      report({ message: `Enum${ofNamedSchema(change.node)} was removed.` });
+      return;
+    }
+    const added = itemsNotIn(after, before);
+    if (!added.length)
+      return;
+    const values = added.map((value) => `'${value}'`).join(", ");
+    report({ message: `Enum${ofNamedSchema(change.node)} gained values: ${values}.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/enum-values-removed.js
+var EnumValuesRemoved = () => ({
+  Schema(change, { report, getDirections }) {
+    if (change.kind !== "modified" || change.property !== "enum")
+      return;
+    if (!getDirections().includes("request"))
+      return;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (after === void 0)
+      return;
+    if (before === void 0) {
+      const listed = Array.isArray(after) ? after : [];
+      const values2 = listed.map((value) => `'${value}'`).join(", ");
+      report({ message: `Enum${ofNamedSchema(change.node)} was set to ${values2}.` });
+      return;
+    }
+    const removed = itemsNotIn(before, after);
+    if (!removed.length)
+      return;
+    const values = removed.map((value) => `'${value}'`).join(", ");
+    report({ message: `Enum${ofNamedSchema(change.node)} lost values: ${values}.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/media-type-removed.js
+var MediaTypeRemoved = () => ({
+  MediaType(change, { report, getDirections }) {
+    if (getDirections().length === 0)
+      return;
+    if (change.kind === "removed") {
+      report({ message: `Media type \`${nameOf(change.node)}\` was removed.` });
+    }
+    if (change.kind === "modified" && change.property === "key") {
+      report({
+        message: `Media type \`${change.base.value}\` became \`${change.revision.value}\`.`
+      });
+    }
+  },
+  MediaTypesMap(change, { report, getDirections }) {
+    if (change.kind === "removed" && getDirections().length > 0) {
+      report({ message: "All media types were removed." });
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/message-content-type-changed.js
+var MessageContentTypeChanged = () => ({
+  Message(change, { report }) {
+    if (change.kind !== "modified" || change.property !== "contentType")
+      return;
+    const subject = `\`contentType\` of message \`${nameOf(change.node)}\``;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (before === void 0)
+      report({ message: `${subject} was set to '${after}'.` });
+    else if (after === void 0)
+      report({ message: `${subject} was removed.` });
+    else
+      report({ message: `${subject} changed from '${before}' to '${after}'.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/message-removed.js
+var MessageRemoved = () => ({
+  Message(change, { report }) {
+    if (change.kind === "removed") {
+      report({ message: `Message \`${nameOf(change.node)}\` was removed.` });
+    }
+  },
+  Channel: {
+    NamedMessages(change, { report }) {
+      if (change.kind === "removed") {
+        report({
+          message: `All messages of channel \`${nameOf(change.node.parent)}\` were removed.`
+        });
+      }
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/operation-action-changed.js
+var OperationActionChanged = () => ({
+  Operation(change, { report }) {
+    if (change.kind !== "modified" || change.property !== "action")
+      return;
+    const subject = `\`action\` of operation \`${nameOf(change.node)}\``;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (before === void 0)
+      report({ message: `${subject} was set to '${after}'.` });
+    else if (after === void 0)
+      report({ message: `${subject} was removed.` });
+    else
+      report({ message: `${subject} changed from '${before}' to '${after}'.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/operation-id-changed.js
+var operationIdChanged = (change, { report }) => {
+  if (change.kind !== "modified" || change.property !== "operationId")
+    return;
+  const { value: before } = change.base;
+  const { value: after } = change.revision;
+  if (before === void 0)
+    return;
+  const method = nameOf(change.node).toUpperCase();
+  const subject = `\`operationId\` of operation \`${method} ${nameOf(change.node.parent)}\``;
+  if (after === void 0)
+    report({ message: `${subject} was removed.` });
+  else
+    report({ message: `${subject} changed from '${before}' to '${after}'.` });
+};
+var OperationIdChanged = () => ({
+  Paths: { PathItem: { Operation: operationIdChanged } },
+  WebhooksMap: { PathItem: { Operation: operationIdChanged } },
+  CallbacksMap: { Callback: { PathItem: { Operation: operationIdChanged } } }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/operation-removed.js
+var pathOperationRemoved = (change, { report }) => {
+  if (change.kind !== "removed")
+    return;
+  const method = nameOf(change.node).toUpperCase();
+  report({ message: `Operation \`${method} ${nameOf(change.node.parent)}\` was removed.` });
+};
+var OperationRemoved = () => ({
+  Paths: { PathItem: { Operation: pathOperationRemoved } },
+  WebhooksMap: { PathItem: { Operation: pathOperationRemoved } },
+  CallbacksMap: { Callback: { PathItem: { Operation: pathOperationRemoved } } },
+  NamedOperations: {
+    Operation(change, { report }) {
+      if (change.kind === "removed") {
+        report({ message: `Operation \`${nameOf(change.node)}\` was removed.` });
+      }
+    }
+  },
+  Root: {
+    NamedOperations(change, { report }) {
+      if (change.kind === "removed" && isRootField(change.node)) {
+        report({ message: "All operations were removed." });
+      }
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/parameter-became-required.js
+var ParameterBecameRequired = () => ({
+  Parameter(change, { report, getDirections }) {
+    if (!getDirections().includes("request"))
+      return;
+    const parameter = latestOf(change.node);
+    const name = `\`${fieldOf(parameter, "name")}\` ${fieldOf(parameter, "in")} parameter`;
+    if (change.kind === "added" && fieldOf(parameter, "required") === true) {
+      report({ message: `Required ${name} was added.`, location: requiredFieldOf(parameter) });
+    }
+    if (change.kind === "modified" && change.property === "required" && change.revision.value === true) {
+      report({ message: `${name} became required.` });
+    }
+  },
+  ParameterList(change, { report, getDirections }) {
+    if (change.kind !== "added" || !getDirections().includes("request"))
+      return;
+    for (const parameter of latestOf(change.node).children) {
+      if (fieldOf(parameter, "required") !== true)
+        continue;
+      const name = `\`${fieldOf(parameter, "name")}\` ${fieldOf(parameter, "in")} parameter`;
+      report({ message: `Required ${name} was added.`, location: requiredFieldOf(parameter) });
+    }
+  }
+});
+function requiredFieldOf(parameter) {
+  return locationOf(parameter).child(["required"]);
+}
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/parameter-removed.js
+var ParameterRemoved = () => ({
+  Parameter(change, { report, getDirections }) {
+    if (!getDirections().includes("request"))
+      return;
+    if (change.kind === "removed") {
+      const parameter = latestOf(change.node);
+      const name = `\`${fieldOf(parameter, "name")}\` ${fieldOf(parameter, "in")} parameter`;
+      report({ message: `${name} was removed.` });
+    }
+    if (change.kind !== "modified")
+      return;
+    const oldName = fieldOf(change.node.base, "name");
+    const oldIn = fieldOf(change.node.base, "in");
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (change.property === "in") {
+      report({ message: `\`${oldName}\` ${before} parameter is now a ${after} parameter.` });
+    }
+    const caseOnly = oldIn === "header" && String(before).toLowerCase() === String(after).toLowerCase();
+    if (change.property === "name" && oldIn !== "path" && !caseOnly) {
+      report({ message: `\`${before}\` ${oldIn} parameter was renamed to \`${after}\`.` });
+    }
+  },
+  ParameterList(change, { report, getDirections }) {
+    if (change.kind === "removed" && getDirections().includes("request")) {
+      report({ message: "All parameters were removed." });
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/parameter-serialization-changed.js
+var SERIALIZATION = /* @__PURE__ */ new Set(["style", "explode", "allowReserved", "allowEmptyValue"]);
+var ParameterSerializationChanged = () => ({
+  Parameter(change, { report, getDirections }) {
+    if (change.kind !== "modified" || !SERIALIZATION.has(change.property))
+      return;
+    if (!getDirections().includes("request"))
+      return;
+    const parameter = latestOf(change.node);
+    const name = `\`${fieldOf(parameter, "name")}\` ${fieldOf(parameter, "in")} parameter`;
+    const subject = `\`${change.property}\` of ${name}`;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (before === void 0)
+      report({ message: `${subject} was set to '${after}'.` });
+    else if (after === void 0)
+      report({ message: `${subject} was removed.` });
+    else
+      report({ message: `${subject} changed from '${before}' to '${after}'.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/path-removed.js
+var templateShape = (path6) => String(path6).replace(/\{[^}]+\}/g, "{}");
+var PathRemoved = () => ({
+  Paths: {
+    PathItem(change, { report }) {
+      if (change.kind === "removed") {
+        report({ message: `Path \`${nameOf(change.node)}\` was removed.` });
+      }
+      if (change.kind !== "modified" || change.property !== "key")
+        return;
+      const { value: before } = change.base;
+      const { value: after } = change.revision;
+      if (templateShape(before) !== templateShape(after)) {
+        report({ message: `Path \`${before}\` was renamed to \`${after}\`.` });
+      }
+    }
+  },
+  Root: {
+    Paths(change, { report }) {
+      if (change.kind === "removed")
+        report({ message: "All paths were removed." });
+    },
+    WebhooksMap(change, { report }) {
+      if (change.kind === "removed")
+        report({ message: "All webhooks were removed." });
+    }
+  },
+  // A webhook's key names it for the docs, so only its removal is reported.
+  WebhooksMap: {
+    PathItem(change, { report }) {
+      if (change.kind === "removed") {
+        report({ message: `Webhook \`${nameOf(change.node)}\` was removed.` });
+      }
+    }
+  },
+  // A callback is the API calling the client back, judged like a webhook. The callbacks of
+  // `components` are reported where an operation uses them.
+  Operation: {
+    CallbacksMap(change, { report }) {
+      if (change.kind === "removed")
+        report({ message: "All callbacks were removed." });
+    },
+    Callback(change, { report }) {
+      if (change.kind === "removed") {
+        report({ message: `Callback \`${nameOf(change.node)}\` was removed.` });
+      }
+    }
+  },
+  CallbacksMap: {
+    Callback: {
+      PathItem(change, { report }) {
+        if (change.kind !== "removed")
+          return;
+        const callback = nameOf(change.node.parent);
+        report({ message: `Callback \`${callback}\` no longer calls \`${nameOf(change.node)}\`.` });
+      }
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/property-removed.js
+var PropertyRemoved = () => ({
+  SchemaProperties: {
+    Schema(change, { report, getDirections }) {
+      const objectSchema = change.node.parent?.parent;
+      const directions = getDirections();
+      if (!removalBreaksClients(objectSchema, directions))
+        return;
+      const owner = ofNamedSchema(objectSchema);
+      if (change.kind === "removed") {
+        report({ message: `Property \`${nameOf(change.node)}\`${owner} was removed.` });
+      }
+      if (change.kind === "modified" && change.property === "key") {
+        const { value: before } = change.base;
+        const { value: after } = change.revision;
+        report({ message: `Property \`${before}\`${owner} was renamed to \`${after}\`.` });
+      }
+    }
+  },
+  Schema: {
+    SchemaProperties(change, { report, getDirections }) {
+      const objectSchema = change.node.parent;
+      const directions = getDirections();
+      if (change.kind === "removed" && removalBreaksClients(objectSchema, directions)) {
+        report({ message: `All properties${ofNamedSchema(objectSchema)} were removed.` });
+      }
+    }
+  }
+});
+function removalBreaksClients(objectSchema, directions) {
+  if (directions.includes("response"))
+    return true;
+  if (!directions.includes("request"))
+    return false;
+  return fieldOf(objectSchema?.revision, "additionalProperties") === false || fieldOf(objectSchema?.revision, "unevaluatedProperties") === false;
+}
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/request-body-became-required.js
+var RequestBodyBecameRequired = () => ({
+  RequestBody(change, { report, getDirections }) {
+    if (change.kind !== "modified" || change.property !== "required")
+      return;
+    if (getDirections().includes("request") && change.revision.value === true) {
+      report({ message: "Request body became required." });
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/request-body-removed.js
+var RequestBodyRemoved = () => ({
+  RequestBody(change, { report, getDirections }) {
+    if (change.kind === "removed" && getDirections().includes("request")) {
+      report({ message: "Request body was removed." });
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/required-properties-added.js
+var RequiredPropertiesAdded = () => ({
+  Schema(change, { report, getDirections }) {
+    if (change.kind !== "modified" || change.property !== "required")
+      return;
+    if (!getDirections().includes("request"))
+      return;
+    const readOnly = propertiesMarkedAs(change.node, "readOnly");
+    const added = itemsNotIn(change.revision.value, change.base.value).filter((name) => !readOnly.includes(String(name)));
+    if (!added.length)
+      return;
+    const names = added.map((name) => `\`${name}\``).join(", ");
+    report({ message: `Properties${ofNamedSchema(change.node)} became required: ${names}.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/required-properties-removed.js
+var RequiredPropertiesRemoved = () => ({
+  Schema(change, { report, getDirections }) {
+    if (change.kind !== "modified" || change.property !== "required")
+      return;
+    if (!getDirections().includes("response"))
+      return;
+    const writeOnly = propertiesMarkedAs(change.node, "writeOnly");
+    const removed = itemsNotIn(change.base.value, change.revision.value).filter((name) => !writeOnly.includes(String(name)));
+    if (!removed.length)
+      return;
+    const names = removed.map((name) => `\`${name}\``).join(", ");
+    report({
+      message: `Properties${ofNamedSchema(change.node)} are no longer required: ${names}.`
+    });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/response-header-removed.js
+var ResponseHeaderRemoved = () => ({
+  Response: {
+    Header(change, { report, getDirections }) {
+      if (!getDirections().includes("response"))
+        return;
+      if (change.kind === "removed") {
+        report({ message: `Response header \`${nameOf(change.node)}\` was removed.` });
+      }
+      if (change.kind !== "modified" || change.property !== "key")
+        return;
+      const { value: before } = change.base;
+      const { value: after } = change.revision;
+      if (String(before).toLowerCase() !== String(after).toLowerCase()) {
+        report({ message: `Response header \`${before}\` was renamed to \`${after}\`.` });
+      }
+    },
+    HeadersMap(change, { report, getDirections }) {
+      if (change.kind === "removed" && getDirections().includes("response")) {
+        report({
+          message: `All headers of response \`${nameOf(change.node.parent)}\` were removed.`
+        });
+      }
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/response-removed.js
+var ResponseRemoved = () => ({
+  Responses: {
+    Response(change, { report }) {
+      if (change.kind === "removed") {
+        report({ message: `Response \`${nameOf(change.node)}\` was removed.` });
+      }
+      if (change.kind === "modified" && change.property === "key") {
+        report({
+          message: `Response \`${change.base.value}\` became \`${change.revision.value}\`.`
+        });
+      }
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/schema-combinator-changed.js
+function combinatorChanged(combinator) {
+  return (change, { report, getDirections }) => {
+    if (change.kind === "modified")
+      return;
+    const removed = change.kind === "removed";
+    const acceptsLess = combinator === "allOf" ? !removed : removed;
+    if (!getDirections().includes(acceptsLess ? "request" : "response"))
+      return;
+    const owner = ofNamedSchema(change.node.parent?.parent);
+    report({
+      message: `\`${combinator}\` subschema${owner} was ${removed ? "removed" : "added"}.`
+    });
+  };
+}
+var listChanged = (change, { report, getDirections }) => {
+  if (change.kind === "modified")
+    return;
+  const added = change.kind === "added";
+  if (!getDirections().includes(added ? "request" : "response"))
+    return;
+  const owner = ofNamedSchema(change.node.parent);
+  report({ message: `\`${nameOf(change.node)}\`${owner} was ${added ? "added" : "removed"}.` });
+};
+var SchemaCombinatorChanged = () => ({
+  Schema: { AllOf: listChanged, AnyOf: listChanged, OneOf: listChanged },
+  AllOf: { Schema: combinatorChanged("allOf") },
+  AnyOf: { Schema: combinatorChanged("anyOf") },
+  OneOf: { Schema: combinatorChanged("oneOf") }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/schema-constraint-changed.js
+var LOWER_LIMITS = /* @__PURE__ */ new Set(["minLength", "minItems", "minProperties"]);
+var UPPER_LIMITS = /* @__PURE__ */ new Set(["maxLength", "maxItems", "maxProperties"]);
+var OPAQUE = /* @__PURE__ */ new Set([
+  "multipleOf",
+  "pattern",
+  "format",
+  "const",
+  "contentEncoding",
+  "contentMediaType"
+]);
+var CONSTRAINING_FLAGS = {
+  uniqueItems: true,
+  additionalProperties: false,
+  unevaluatedItems: false,
+  unevaluatedProperties: false,
+  items: false
+};
+var SUBSCHEMAS = /* @__PURE__ */ new Set([
+  "not",
+  "then",
+  "else",
+  "contains",
+  "propertyNames",
+  "items",
+  "additionalProperties",
+  "unevaluatedItems",
+  "unevaluatedProperties",
+  "prefixItems",
+  "dependentSchemas",
+  "dependentRequired"
+]);
+var LOWER = {
+  name: "Lower bound",
+  inclusive: "minimum",
+  exclusive: "exclusiveMinimum",
+  operator: ">",
+  sign: 1
+};
+var UPPER = {
+  name: "Upper bound",
+  inclusive: "maximum",
+  exclusive: "exclusiveMaximum",
+  operator: "<",
+  sign: -1
+};
+function breaks(shift, directions) {
+  return shift !== "more" && directions.includes("request") || shift !== "fewer" && directions.includes("response");
+}
+function shiftOf(keyword, before, after) {
+  if (Object.hasOwn(CONSTRAINING_FLAGS, keyword)) {
+    const wasConstrained = before === CONSTRAINING_FLAGS[keyword];
+    const isConstrained = after === CONSTRAINING_FLAGS[keyword];
+    if (wasConstrained === isConstrained)
+      return void 0;
+    return isConstrained ? "fewer" : "more";
+  }
+  if (!LOWER_LIMITS.has(keyword) && !UPPER_LIMITS.has(keyword) && !OPAQUE.has(keyword)) {
+    return void 0;
+  }
+  if (before === void 0)
+    return "fewer";
+  if (after === void 0)
+    return "more";
+  if (typeof before !== "number" || typeof after !== "number" || OPAQUE.has(keyword)) {
+    return "unknown";
+  }
+  return LOWER_LIMITS.has(keyword) === after > before ? "fewer" : "more";
+}
+function compareTightness(bound, other, side) {
+  if (bound.value !== other.value)
+    return (bound.value - other.value) * side.sign;
+  return Number(bound.exclusive) - Number(other.exclusive);
+}
+function boundOf(schema, side) {
+  const inclusive = fieldOf(schema, side.inclusive);
+  const exclusive = fieldOf(schema, side.exclusive);
+  if (typeof exclusive === "number") {
+    const exclusiveBound = { value: exclusive, exclusive: true };
+    if (typeof inclusive !== "number")
+      return exclusiveBound;
+    const inclusiveBound = { value: inclusive, exclusive: false };
+    return compareTightness(inclusiveBound, exclusiveBound, side) > 0 ? inclusiveBound : exclusiveBound;
+  }
+  if (typeof inclusive === "number")
+    return { value: inclusive, exclusive: exclusive === true };
+  return void 0;
+}
+function tighteningOf(before, after, side) {
+  if (!before)
+    return 1;
+  if (!after)
+    return -1;
+  return compareTightness(after, before, side);
+}
+function describeBound(bound, side) {
+  return bound && `${side.operator}${bound.exclusive ? "" : "="} ${bound.value}`;
+}
+var judgeSubschema = (change, { report, getDirections }) => {
+  const keyword = latestOf(change.node);
+  const key = String(keyword.key);
+  if (change.kind === "modified" || keyKindOf(keyword) !== "field" || !SUBSCHEMAS.has(key))
+    return;
+  const added = change.kind === "added";
+  const parent = change.node.parent;
+  const other = added ? parent?.base : parent?.revision;
+  if (Object.hasOwn(CONSTRAINING_FLAGS, key) && fieldOf(other, key) === CONSTRAINING_FLAGS[key]) {
+    return;
+  }
+  if (!breaks(added ? "fewer" : "more", getDirections()))
+    return;
+  report({ message: `\`${key}\`${ofNamedSchema(parent)} was ${added ? "added" : "removed"}.` });
+};
+function judgeKeyword(change, { report, getDirections }) {
+  const { value: before } = change.base;
+  const { value: after } = change.revision;
+  const shift = shiftOf(change.property, before, after);
+  if (!shift || !breaks(shift, getDirections()))
+    return;
+  const subject = `\`${change.property}\`${ofNamedSchema(change.node)}`;
+  if (before === void 0)
+    report({ message: `${subject} was set to '${after}'.` });
+  else if (after === void 0)
+    report({ message: `${subject} was removed.` });
+  else
+    report({ message: `${subject} changed from '${before}' to '${after}'.` });
+}
+function judgeBound(change, side, { report, getDirections }) {
+  const { base, revision } = change.node;
+  const inclusiveChanged = !dequal(fieldOf(base, side.inclusive), fieldOf(revision, side.inclusive));
+  if (change.property === side.exclusive && inclusiveChanged)
+    return;
+  const beforeBound = boundOf(base, side);
+  const afterBound = boundOf(revision, side);
+  if (!beforeBound && !afterBound)
+    return;
+  const tightening = tighteningOf(beforeBound, afterBound, side);
+  if (tightening === 0 || !breaks(tightening > 0 ? "fewer" : "more", getDirections()))
+    return;
+  const subject = `${side.name}${ofNamedSchema(change.node)}`;
+  const before = describeBound(beforeBound, side);
+  const after = describeBound(afterBound, side);
+  if (before === void 0)
+    report({ message: `${subject} was set to '${after}'.` });
+  else if (after === void 0)
+    report({ message: `${subject} was removed.` });
+  else
+    report({ message: `${subject} changed from '${before}' to '${after}'.` });
+}
+var SchemaConstraintChanged = () => ({
+  Schema(change, context2) {
+    if (change.kind !== "modified")
+      return judgeSubschema(change, context2);
+    const side = [LOWER, UPPER].find(({ inclusive, exclusive }) => change.property === inclusive || change.property === exclusive);
+    if (side)
+      judgeBound(change, side, context2);
+    else
+      judgeKeyword(change, context2);
+  },
+  SchemaList: judgeSubschema,
+  SchemaMap: judgeSubschema,
+  DependentRequired: judgeSubschema
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/schema-type-changed.js
+var WIDER_TYPE = { integer: "number" };
+function acceptedTypes(type, nullable) {
+  const declared = Array.isArray(type) ? type : type === void 0 ? [] : [type];
+  const types = declared.filter((value) => typeof value === "string");
+  const addsNull = nullable === true && types.length > 0 && !types.includes("null");
+  return addsNull ? [...types, "null"] : types;
+}
+function typesNotIn(types, accepted) {
+  return types.filter((type) => {
+    const wider = WIDER_TYPE[type];
+    return !accepted.includes(type) && (wider === void 0 || !accepted.includes(wider));
+  });
+}
+var SchemaTypeChanged = () => ({
+  Schema(change, { report, getDirections }) {
+    if (change.kind !== "modified")
+      return;
+    const { base, revision } = change.node;
+    const typeChanged = !dequal(fieldOf(base, "type"), fieldOf(revision, "type"));
+    if (change.property !== "type" && (change.property !== "nullable" || typeChanged))
+      return;
+    const before = acceptedTypes(fieldOf(base, "type"), fieldOf(base, "nullable"));
+    const after = acceptedTypes(fieldOf(revision, "type"), fieldOf(revision, "nullable"));
+    const narrowed = after.length > 0 && (!before.length || typesNotIn(before, after).length > 0);
+    const widened = before.length > 0 && (!after.length || typesNotIn(after, before).length > 0);
+    const described = `from '${before.join(" | ") || "any"}' to '${after.join(" | ") || "any"}'`;
+    if (getDirections().includes("request") && narrowed) {
+      report({ message: `Type${ofNamedSchema(change.node)} narrowed ${described}.` });
+    }
+    if (getDirections().includes("response") && widened) {
+      report({ message: `Type${ofNamedSchema(change.node)} widened ${described}.` });
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/security-requirement-changed.js
+function passesOne(credentials, requirements) {
+  if (!Array.isArray(requirements) || requirements.length === 0)
+    return true;
+  return requirements.some((requirement) => isPlainObject(requirement) && Object.entries(requirement).every(([scheme, scopes]) => scheme in credentials && itemsNotIn(scopes, credentials[scheme]).length === 0));
+}
+var SecurityRequirementChanged = () => ({
+  SecurityRequirementList(change, { report }) {
+    if (change.kind === "added" && !passesOne({}, change.revision.value)) {
+      report({ message: "Authentication became required." });
+    }
+  },
+  SecurityRequirement(change, { report }) {
+    const list = change.node.parent;
+    const requirements = list?.revision && valueOf(list.revision);
+    if (change.kind === "added") {
+      const before = list?.base && valueOf(list.base);
+      if (Array.isArray(before) && before.length === 0 && !passesOne({}, requirements)) {
+        report({ message: "Authentication became required." });
+      }
+      return;
+    }
+    const credentials = change.node.base && valueOf(change.node.base);
+    if (!isPlainObject(credentials) || passesOne(credentials, requirements))
+      return;
+    const schemes = Object.keys(credentials).join(" + ");
+    if (change.kind === "removed") {
+      report({ message: `Security requirement \`${schemes}\` is no longer accepted.` });
+    } else if (change.base.value === void 0) {
+      report({
+        message: `Security requirement \`${schemes}\` now requires \`${change.property}\`.`
+      });
+    } else {
+      const added = itemsNotIn(change.revision.value, change.base.value);
+      if (!added.length)
+        return;
+      const scopes = added.map((scope) => `'${scope}'`).join(", ");
+      report({
+        message: `Security scheme \`${change.property}\` requires new scopes: ${scopes}.`
+      });
+    }
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/security-scheme-changed.js
+var SCHEME_IDENTITY = /* @__PURE__ */ new Set([
+  "type",
+  "scheme",
+  "in",
+  "name",
+  "bearerFormat",
+  "openIdConnectUrl"
+]);
+var SecuritySchemeChanged = () => ({
+  SecurityScheme(change, { report }) {
+    if (change.kind === "removed") {
+      report({ message: `Security scheme \`${nameOf(change.node)}\` was removed.` });
+    }
+    if (change.kind !== "modified" || !SCHEME_IDENTITY.has(change.property))
+      return;
+    const typeChanged = fieldOf(change.node.base, "type") !== fieldOf(change.node.revision, "type");
+    if (typeChanged && change.property !== "type")
+      return;
+    const subject = `\`${change.property}\` of security scheme \`${nameOf(change.node)}\``;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (before === void 0)
+      report({ message: `${subject} was set to '${after}'.` });
+    else if (after === void 0)
+      report({ message: `${subject} was removed.` });
+    else
+      report({ message: `${subject} changed from '${before}' to '${after}'.` });
+  }
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/server-removed.js
+var ADDRESS = /* @__PURE__ */ new Set(["host", "pathname", "protocol"]);
+var allServersRemoved = (change, { report }) => {
+  if (change.kind === "removed" && isRootField(change.node)) {
+    report({ message: "All servers were removed." });
+  }
+};
+var ServerRemoved = () => ({
+  Server(change, { report }) {
+    if (change.kind === "removed") {
+      const url2 = fieldOf(latestOf(change.node), "url");
+      const name = typeof url2 === "string" ? url2 : nameOf(change.node);
+      report({ message: `Server \`${name}\` was removed.` });
+    }
+    if (change.kind !== "modified")
+      return;
+    const { value: before } = change.base;
+    const { value: after } = change.revision;
+    if (change.property === "url") {
+      report({ message: `Server \`${before}\` became \`${after}\`.` });
+    }
+    if (ADDRESS.has(change.property)) {
+      const subject = `\`${change.property}\` of server \`${nameOf(change.node)}\``;
+      if (before === void 0)
+        report({ message: `${subject} was set to '${after}'.` });
+      else if (after === void 0)
+        report({ message: `${subject} was removed.` });
+      else
+        report({ message: `${subject} changed from '${before}' to '${after}'.` });
+    }
+  },
+  ServerMap: allServersRemoved,
+  ServerList: allServersRemoved
+});
+
+// node_modules/@redocly/openapi-core/lib/diff/rules/index.js
+var schemaRules = {
+  "schema-type-changed": SchemaTypeChanged,
+  "enum-values-removed": EnumValuesRemoved,
+  "enum-values-added": EnumValuesAdded,
+  "required-properties-added": RequiredPropertiesAdded,
+  "required-properties-removed": RequiredPropertiesRemoved,
+  "property-removed": PropertyRemoved,
+  "schema-constraint-changed": SchemaConstraintChanged
+};
+var oas3Rules = {
+  "operation-removed": OperationRemoved,
+  "operation-id-changed": OperationIdChanged,
+  "path-removed": PathRemoved,
+  "parameter-removed": ParameterRemoved,
+  "parameter-became-required": ParameterBecameRequired,
+  "parameter-serialization-changed": ParameterSerializationChanged,
+  "request-body-removed": RequestBodyRemoved,
+  "request-body-became-required": RequestBodyBecameRequired,
+  "response-removed": ResponseRemoved,
+  "response-header-removed": ResponseHeaderRemoved,
+  "media-type-removed": MediaTypeRemoved,
+  "security-requirement-changed": SecurityRequirementChanged,
+  "security-scheme-changed": SecuritySchemeChanged,
+  "server-removed": ServerRemoved,
+  ...schemaRules,
+  "schema-combinator-changed": SchemaCombinatorChanged
+};
+var async3Rules = {
+  "channel-removed": ChannelRemoved,
+  "channel-address-changed": ChannelAddressChanged,
+  "message-removed": MessageRemoved,
+  "message-content-type-changed": MessageContentTypeChanged,
+  "operation-removed": OperationRemoved,
+  "operation-action-changed": OperationActionChanged,
+  "server-removed": ServerRemoved,
+  ...schemaRules
+};
+var diffRuleSets = {
+  oas3: oas3Rules,
+  async3: async3Rules
+};
+var diffRuleIds = [
+  ...new Set(Object.values(diffRuleSets).flatMap((rules9) => Object.keys(rules9)))
+];
 
 // node_modules/@redocly/openapi-core/lib/graphql/node-kinds.js
 var graphqlNodeKinds = [
@@ -57130,6 +58391,7 @@ var specVersions = [
   "openrpc1",
   "graphql"
 ];
+var COMPONENT_NAME_CHARS = "a-zA-Z0-9\\.\\-_";
 var typesMap = {
   oas2: Oas2Types,
   oas3_0: Oas3Types,
@@ -57222,13 +58484,13 @@ function transformJSONSchemaToNodeType(propertyName, schema, ctx) {
         throw new Error(`Unexpected discriminator without a propertyName in ${propertyName}.`);
       }
       const discriminatorMapping = {};
-      const oneOfs = schema.oneOf.map((option, i2) => {
+      const oneOfs = schema.oneOf.map((option, i) => {
         if (typeof option === "boolean") {
-          throw new Error(`Unexpected boolean schema in ${propertyName} at position ${i2} in oneOf.`);
+          throw new Error(`Unexpected boolean schema in ${propertyName} at position ${i} in oneOf.`);
         }
         const discriminatedProperty = option?.properties?.[discriminatedPropertyName];
         if (!discriminatedProperty || typeof discriminatedProperty === "boolean") {
-          throw new Error(`Unexpected property '${discriminatedProperty}' schema in ${propertyName} at position ${i2} in oneOf.`);
+          throw new Error(`Unexpected property '${discriminatedProperty}' schema in ${propertyName} at position ${i} in oneOf.`);
         }
         const discriminatorValue = discriminatedProperty.const;
         const actualTypeName = transformJSONSchemaToNodeType(discriminatorValue, option, ctx);
@@ -57250,7 +58512,7 @@ function transformJSONSchemaToNodeType(propertyName, schema, ctx) {
         return findOneOf(schema.oneOf, oneOfs)(value, key);
       };
     } else {
-      const oneOfs = schema.oneOf.map((option, i2) => transformJSONSchemaToNodeType(propertyName + "_" + i2, option, ctx));
+      const oneOfs = schema.oneOf.map((option, i) => transformJSONSchemaToNodeType(propertyName + "_" + i, option, ctx));
       return findOneOf(schema.oneOf, oneOfs);
     }
   }
@@ -57271,8 +58533,12 @@ function extractNodeToContext(propertyName, schema, ctx) {
   }
   const nodeTypeName = schema.nodeTypeName ?? propertyName;
   const properties = {};
+  const deprecatedProperties = {};
   for (const [name, property] of Object.entries(schema.properties || {})) {
     properties[name] = transformJSONSchemaToNodeType(nodeTypeName + "." + name, property, ctx);
+    const { deprecated, replacement } = property;
+    if (deprecated)
+      deprecatedProperties[name] = { replacement };
   }
   let additionalProperties;
   if (isPlainObject(schema.additionalProperties)) {
@@ -57292,7 +58558,7 @@ function extractNodeToContext(propertyName, schema, ctx) {
         ...schema.required || [],
         ...option.required
       ]);
-      let index = requiredList.findIndex((r2) => r2.every((requiredProp) => value[requiredProp] !== void 0));
+      let index = requiredList.findIndex((r) => r.every((requiredProp) => value[requiredProp] !== void 0));
       if (index === -1) {
         index = 0;
       }
@@ -57305,7 +58571,8 @@ function extractNodeToContext(propertyName, schema, ctx) {
     items,
     required,
     description: schema.description,
-    documentationLink: schema.documentationLink
+    documentationLink: schema.documentationLink,
+    deprecatedProperties: isNotEmptyObject(deprecatedProperties) ? deprecatedProperties : void 0
   };
   return nodeTypeName;
 }
@@ -57352,6 +58619,7 @@ var builtInOAS2Rules = [
   "path-parameters-defined",
   "path-segment-plural",
   "paths-kebab-case",
+  "request-contains-parameter",
   "required-string-property-missing-min-length",
   "response-contains-header",
   "scalar-property-missing-example",
@@ -57400,6 +58668,7 @@ var builtInOAS3Rules = [
   "path-parameters-defined",
   "path-segment-plural",
   "paths-kebab-case",
+  "request-contains-parameter",
   "required-string-property-missing-min-length",
   "response-contains-header",
   "scalar-property-missing-example",
@@ -57429,9 +58698,12 @@ var builtInOAS3Rules = [
   "no-duplicated-tag-names",
   "nullable-type-sibling",
   "spec-no-invalid-tag-parents",
+  "spec-no-invalid-xml-combinations",
   "spec-no-invalid-encoding-combinations",
+  "spec-no-invalid-parameter-combinations",
   "spec-discriminator-defaultMapping",
   "spec-example-values",
+  "spec-no-invalid-additionalOperations",
   "spec-querystring-parameters",
   "spec-ref-siblings"
 ];
@@ -57479,13 +58751,32 @@ var builtInArazzo1Rules = [
   "stepId-unique",
   "sourceDescription-name-unique",
   "sourceDescriptions-not-empty",
+  "spec-action-mutually-exclusive-fields",
+  "spec-action-stepId-defined",
+  "spec-action-workflowId-defined",
+  "spec-no-invalid-jsonpath-expressions",
+  "spec-no-invalid-runtime-expressions",
+  "spec-outputs-invalid-map-name",
+  "spec-reusableObject-reference-defined",
+  "spec-sourceDescriptions-defined",
+  "spec-querystring-parameters",
+  "spec-step-action-asyncapi",
+  "spec-step-channelPath-asyncapi",
+  "spec-step-correlationId-receive",
+  "spec-step-dependsOn-defined",
   "spec-step-mutually-exclusive-fields",
+  "spec-step-operationId-resolved",
+  "spec-step-parameters-in-required",
+  "spec-step-workflowId-defined",
   "workflow-dependsOn",
   "outputs-defined",
   "parameters-unique",
+  "step-dependsOn-unique",
   "step-onSuccess-unique",
   "step-onFailure-unique",
   "requestBody-replacements-unique",
+  "no-step-requestBody-with-workflowId",
+  "no-message-expression-without-asyncapi",
   "no-criteria-xpath",
   "criteria-unique",
   "no-x-security-scheme-name-without-openapi",
@@ -57593,7 +58884,12 @@ var configGovernanceProperties = {
   arazzo1Decorators: "Decorators",
   arazzo1_1Decorators: "Decorators",
   overlay1Decorators: "Decorators",
-  openrpc1Decorators: "Decorators"
+  openrpc1Decorators: "Decorators",
+  diff: "DiffRules",
+  oas3_0Diff: "DiffRules",
+  oas3_1Diff: "DiffRules",
+  oas3_2Diff: "DiffRules",
+  async3Diff: "DiffRules"
 };
 var ConfigGovernance = {
   properties: configGovernanceProperties
@@ -57626,8 +58922,15 @@ var createConfigApisProperties = (nodeTypes) => ({
   ...nodeTypes["rootRedoclyConfigSchema.apis_additionalProperties"],
   properties: {
     ...nodeTypes["rootRedoclyConfigSchema.apis_additionalProperties"]?.properties,
-    ...omit(ConfigGovernance.properties, ["plugins"]),
-    // plugins are not allowed in apis
+    // plugins are not allowed in apis, and diff compares two apis, so it is configured once.
+    ...omit(ConfigGovernance.properties, [
+      "plugins",
+      "diff",
+      "oas3_0Diff",
+      "oas3_1Diff",
+      "oas3_2Diff",
+      "async3Diff"
+    ]),
     // TODO: move `client` and `clientOutput` into the Redocly config schema (@redocly/config).
     client: "Client",
     clientOutput: { type: "string" }
@@ -57658,6 +58961,7 @@ var Client = {
     mockData: { enum: ["static", "faker"] },
     mockSeed: { type: "number" },
     queryKeyPrefix: { type: "string" },
+    telemetry: { enum: ["on", "off"] },
     codeSamples: { type: "boolean" },
     docs: { type: "boolean" },
     docsFrontmatter: { type: "boolean" },
@@ -57672,11 +58976,12 @@ var ClientGeneratorOptions = {
 };
 var ClientPaginationRule = {
   properties: {
-    style: { enum: ["cursor", "offset", "page", "link"] },
+    style: { enum: ["cursor", "offset", "page", "link", "body-link"] },
     cursorParam: { type: "string" },
     nextCursor: { type: "string" },
     hasMore: { type: "string" },
     offsetParam: { type: "string" },
+    nextLink: { type: "string" },
     limitParam: { type: "string" },
     items: { type: "string" }
   }
@@ -57692,6 +58997,9 @@ var Rules = {
   properties: {},
   description: "The rules configuration blocks set up linting rules and their severity. You can configure built-in rules, add configurable rules, and rules from plugins.",
   documentationLink: "https://redocly.com/docs/cli/configuration/reference/rules#rules",
+  deprecatedProperties: {
+    "no-example-value-and-externalValue": { replacement: "spec-example-values" }
+  },
   additionalProperties: (value, key) => {
     if (key.startsWith("rule/")) {
       if (typeof value === "string") {
@@ -57716,6 +59024,11 @@ var Rules = {
     }
     return;
   }
+};
+var DiffRules = {
+  properties: {},
+  description: "The `diff` block sets the semver impact of each diff rule: `off`, `patch`, `minor`, or `major`.",
+  additionalProperties: (_value, key) => diffRuleIds.includes(key) || isCustomRuleId(key) ? { enum: ["off", ...impacts] } : void 0
 };
 var BuiltinRule = {
   properties: {
@@ -57850,9 +59163,9 @@ function createAssertionDefinitionSubject(nodeNames) {
 }
 function createScorecardLevelsItems(nodeTypes) {
   return {
-    ...nodeTypes[i.ScorecardClassicLevel],
+    ...nodeTypes[e.ScorecardClassicLevel],
     properties: {
-      ...nodeTypes[i.ScorecardClassicLevel]?.properties,
+      ...nodeTypes[e.ScorecardClassicLevel]?.properties,
       ...configGovernanceProperties
     }
   };
@@ -58025,7 +59338,7 @@ function createConfigTypes(extraSchemas, config) {
     ConfigApisProperties: createConfigApisProperties(nodeTypes),
     Subject: createAssertionDefinitionSubject([...nodeNames, ...graphqlNodeKinds]),
     ...nodeTypes,
-    [i.ScorecardClassicLevel]: createScorecardLevelsItems(nodeTypes)
+    [e.ScorecardClassicLevel]: createScorecardLevelsItems(nodeTypes)
   };
 }
 var CoreConfigTypes = {
@@ -58056,11 +59369,12 @@ var CoreConfigTypes = {
   Rules,
   Decorators,
   Preprocessors,
-  Assertions
+  Assertions,
+  DiffRules
 };
-var { theme: _2, ...propertiesWithoutTheme } = ds.properties;
+var { theme: _2, ...propertiesWithoutTheme } = me.properties;
 var redoclyConfigSchemaWithoutTheme = {
-  ...ds,
+  ...me,
   properties: propertiesWithoutTheme
 };
 var ConfigTypes = createConfigTypes(redoclyConfigSchemaWithoutTheme);
@@ -58068,52 +59382,52 @@ var NormalizedConfigTypes = normalizeTypes(ConfigTypes);
 
 // node_modules/@redocly/openapi-core/node_modules/js-yaml/dist/js-yaml.mjs
 var NOT_RESOLVED = /* @__PURE__ */ Symbol("NOT_RESOLVED");
-function defineScalarTag(tagName, options2) {
+function defineScalarTag(tagName, options) {
   return {
     tagName,
     nodeKind: "scalar",
-    implicit: options2.implicit ?? false,
-    matchByTagPrefix: options2.matchByTagPrefix ?? false,
-    implicitFirstChars: options2.implicitFirstChars ?? null,
-    resolve: options2.resolve,
-    identify: options2.identify,
-    represent: options2.represent ?? ((data) => String(data)),
-    representTagName: options2.representTagName ?? (() => tagName)
+    implicit: options.implicit ?? false,
+    matchByTagPrefix: options.matchByTagPrefix ?? false,
+    implicitFirstChars: options.implicitFirstChars ?? null,
+    resolve: options.resolve,
+    identify: options.identify,
+    represent: options.represent ?? ((data) => String(data)),
+    representTagName: options.representTagName ?? (() => tagName)
   };
 }
-function defineSequenceTag(tagName, options2) {
-  const carrierIsResult = options2.finalize === void 0;
+function defineSequenceTag(tagName, options) {
+  const carrierIsResult = options.finalize === void 0;
   return {
     tagName,
     nodeKind: "sequence",
     implicit: false,
-    matchByTagPrefix: options2.matchByTagPrefix ?? false,
-    create: options2.create,
-    addItem: options2.addItem,
-    finalize: options2.finalize ?? ((carrier) => carrier),
+    matchByTagPrefix: options.matchByTagPrefix ?? false,
+    create: options.create,
+    addItem: options.addItem,
+    finalize: options.finalize ?? ((carrier) => carrier),
     carrierIsResult,
-    identify: options2.identify,
-    represent: options2.represent ?? ((data) => data),
-    representTagName: options2.representTagName ?? (() => tagName)
+    identify: options.identify,
+    represent: options.represent ?? ((data) => data),
+    representTagName: options.representTagName ?? (() => tagName)
   };
 }
-function defineMappingTag(tagName, options2) {
-  const carrierIsResult = options2.finalize === void 0;
+function defineMappingTag(tagName, options) {
+  const carrierIsResult = options.finalize === void 0;
   return {
     tagName,
     nodeKind: "mapping",
     implicit: false,
-    matchByTagPrefix: options2.matchByTagPrefix ?? false,
-    create: options2.create,
-    addPair: options2.addPair,
-    has: options2.has,
-    keys: options2.keys,
-    get: options2.get,
-    finalize: options2.finalize ?? ((carrier) => carrier),
+    matchByTagPrefix: options.matchByTagPrefix ?? false,
+    create: options.create,
+    addPair: options.addPair,
+    has: options.has,
+    keys: options.keys,
+    get: options.get,
+    finalize: options.finalize ?? ((carrier) => carrier),
     carrierIsResult,
-    identify: options2.identify,
-    represent: options2.represent ?? ((data) => data),
-    representTagName: options2.representTagName ?? (() => tagName)
+    identify: options.identify,
+    represent: options.represent ?? ((data) => data),
+    representTagName: options.representTagName ?? (() => tagName)
   };
 }
 var strTag = defineScalarTag("tag:yaml.org,2002:str", {
@@ -58964,9 +60278,9 @@ function simpleEscapeSequence(c2) {
 }
 var simpleEscapeCheck = new Array(256);
 var simpleEscapeMap = new Array(256);
-for (let i2 = 0; i2 < 256; i2++) {
-  simpleEscapeCheck[i2] = simpleEscapeSequence(i2) ? 1 : 0;
-  simpleEscapeMap[i2] = simpleEscapeSequence(i2);
+for (let i = 0; i < 256; i++) {
+  simpleEscapeCheck[i] = simpleEscapeSequence(i) ? 1 : 0;
+  simpleEscapeMap[i] = simpleEscapeSequence(i);
 }
 var DEFAULT_TAG_HANDLERS = Object.assign(/* @__PURE__ */ Object.create(null), {
   "!": "!",
@@ -59135,6 +60449,9 @@ var CHOMPING_KEEP = CHOMPING_MODE.KEEP;
 // node_modules/@redocly/openapi-core/lib/js-yaml/index.js
 var DEFAULT_SCHEMA_WITHOUT_TIMESTAMP = CORE_SCHEMA.withTags(mergeTag, binaryTag, omapTag, pairsTag, setTag);
 
+// node_modules/@redocly/openapi-core/lib/config/config.js
+init_is_defined();
+
 // node_modules/@redocly/openapi-core/lib/config/constants.js
 var CONFIG_BUNDLER_VISITOR_ID = "configBundler";
 var PLUGINS_COLLECTOR_VISITOR_ID = "pluginsCollector";
@@ -59171,14 +60488,15 @@ var Source = class {
   }
 };
 
-// node_modules/@redocly/openapi-core/lib/rules/ajv.js
-var import_ajv_formats = __toESM(require_dist(), 1);
-
 // node_modules/@redocly/openapi-core/lib/rules/common/assertions/asserts.js
 var assertionSchemaLocation = new Location(new Source("assertion", ""), "#/schema");
 
 // node_modules/@redocly/openapi-core/lib/config/index.js
 init_rules();
+
+// node_modules/@redocly/openapi-core/lib/rules/utils.js
+var import_fastest_levenshtein = __toESM(require_mod(), 1);
+init_is_defined();
 
 // node_modules/colorette/index.js
 var colorette_exports = {};
@@ -59204,6 +60522,7 @@ __export(colorette_exports, {
   blue: () => blue,
   blueBright: () => blueBright,
   bold: () => bold,
+  createColors: () => createColors,
   cyan: () => cyan,
   cyanBright: () => cyanBright,
   dim: () => dim,
@@ -59212,10 +60531,10 @@ __export(colorette_exports, {
   greenBright: () => greenBright,
   hidden: () => hidden,
   inverse: () => inverse,
+  isColorSupported: () => isColorSupported,
   italic: () => italic,
   magenta: () => magenta,
   magentaBright: () => magentaBright,
-  options: () => options,
   red: () => red,
   redBright: () => redBright,
   reset: () => reset,
@@ -59227,82 +60546,123 @@ __export(colorette_exports, {
   yellowBright: () => yellowBright
 });
 import * as tty from "tty";
-var env2 = process.env;
-var isDisabled = "NO_COLOR" in env2;
-var isForced = "FORCE_COLOR" in env2;
-var isWindows = process.platform === "win32";
-var isCompatibleTerminal = tty && tty.isatty(1) && env2.TERM && env2.TERM !== "dumb";
+var {
+  env: env2 = {},
+  argv = [],
+  platform = ""
+} = typeof process === "undefined" ? {} : process;
+var isDisabled = "NO_COLOR" in env2 || argv.includes("--no-color");
+var isForced = "FORCE_COLOR" in env2 || argv.includes("--color");
+var isWindows = platform === "win32";
+var isDumbTerminal = env2.TERM === "dumb";
+var isCompatibleTerminal = tty && tty.isatty && tty.isatty(1) && env2.TERM && !isDumbTerminal;
 var isCI = "CI" in env2 && ("GITHUB_ACTIONS" in env2 || "GITLAB_CI" in env2 || "CIRCLECI" in env2);
-var enabled = !isDisabled && (isForced || isWindows || isCompatibleTerminal || isCI);
-var raw = (open, close, searchRegex, replaceValue) => (s) => enabled ? open + (~(s += "").indexOf(close, 4) ? s.replace(searchRegex, replaceValue) : s) + close : s;
-var init = (open, close) => {
-  return raw(
-    `\x1B[${open}m`,
-    `\x1B[${close}m`,
-    new RegExp(`\\x1b\\[${close}m`, "g"),
-    `\x1B[${open}m`
-  );
+var isColorSupported = !isDisabled && (isForced || isWindows && !isDumbTerminal || isCompatibleTerminal || isCI);
+var replaceClose = (index, string, close, replace, head = string.substring(0, index) + replace, tail = string.substring(index + close.length), next = tail.indexOf(close)) => head + (next < 0 ? tail : replaceClose(next, tail, close, replace));
+var clearBleed = (index, string, open, close, replace) => index < 0 ? open + string + close : open + replaceClose(index, string, close, replace) + close;
+var filterEmpty = (open, close, replace = open, at2 = open.length + 1) => (string) => string || !(string === "" || string === void 0) ? clearBleed(
+  ("" + string).indexOf(close, at2),
+  string,
+  open,
+  close,
+  replace
+) : "";
+var init = (open, close, replace) => filterEmpty(`\x1B[${open}m`, `\x1B[${close}m`, replace);
+var colors = {
+  reset: init(0, 0),
+  bold: init(1, 22, "\x1B[22m\x1B[1m"),
+  dim: init(2, 22, "\x1B[22m\x1B[2m"),
+  italic: init(3, 23),
+  underline: init(4, 24),
+  inverse: init(7, 27),
+  hidden: init(8, 28),
+  strikethrough: init(9, 29),
+  black: init(30, 39),
+  red: init(31, 39),
+  green: init(32, 39),
+  yellow: init(33, 39),
+  blue: init(34, 39),
+  magenta: init(35, 39),
+  cyan: init(36, 39),
+  white: init(37, 39),
+  gray: init(90, 39),
+  bgBlack: init(40, 49),
+  bgRed: init(41, 49),
+  bgGreen: init(42, 49),
+  bgYellow: init(43, 49),
+  bgBlue: init(44, 49),
+  bgMagenta: init(45, 49),
+  bgCyan: init(46, 49),
+  bgWhite: init(47, 49),
+  blackBright: init(90, 39),
+  redBright: init(91, 39),
+  greenBright: init(92, 39),
+  yellowBright: init(93, 39),
+  blueBright: init(94, 39),
+  magentaBright: init(95, 39),
+  cyanBright: init(96, 39),
+  whiteBright: init(97, 39),
+  bgBlackBright: init(100, 49),
+  bgRedBright: init(101, 49),
+  bgGreenBright: init(102, 49),
+  bgYellowBright: init(103, 49),
+  bgBlueBright: init(104, 49),
+  bgMagentaBright: init(105, 49),
+  bgCyanBright: init(106, 49),
+  bgWhiteBright: init(107, 49)
 };
-var options = Object.defineProperty({}, "enabled", {
-  get: () => enabled,
-  set: (value) => enabled = value
-});
-var reset = init(0, 0);
-var bold = raw("\x1B[1m", "\x1B[22m", /\x1b\[22m/g, "\x1B[22m\x1B[1m");
-var dim = raw("\x1B[2m", "\x1B[22m", /\x1b\[22m/g, "\x1B[22m\x1B[2m");
-var italic = init(3, 23);
-var underline = init(4, 24);
-var inverse = init(7, 27);
-var hidden = init(8, 28);
-var strikethrough = init(9, 29);
-var black = init(30, 39);
-var red = init(31, 39);
-var green = init(32, 39);
-var yellow = init(33, 39);
-var blue = init(34, 39);
-var magenta = init(35, 39);
-var cyan = init(36, 39);
-var white = init(37, 39);
-var gray = init(90, 39);
-var bgBlack = init(40, 49);
-var bgRed = init(41, 49);
-var bgGreen = init(42, 49);
-var bgYellow = init(43, 49);
-var bgBlue = init(44, 49);
-var bgMagenta = init(45, 49);
-var bgCyan = init(46, 49);
-var bgWhite = init(47, 49);
-var blackBright = init(90, 39);
-var redBright = init(91, 39);
-var greenBright = init(92, 39);
-var yellowBright = init(93, 39);
-var blueBright = init(94, 39);
-var magentaBright = init(95, 39);
-var cyanBright = init(96, 39);
-var whiteBright = init(97, 39);
-var bgBlackBright = init(100, 49);
-var bgRedBright = init(101, 49);
-var bgGreenBright = init(102, 49);
-var bgYellowBright = init(103, 49);
-var bgBlueBright = init(104, 49);
-var bgMagentaBright = init(105, 49);
-var bgCyanBright = init(106, 49);
-var bgWhiteBright = init(107, 49);
-
-// node_modules/@redocly/openapi-core/lib/utils/identity.js
-function identity(value) {
-  return value;
-}
+var createColors = ({ useColor = isColorSupported } = {}) => useColor ? colors : Object.keys(colors).reduce(
+  (colors2, key) => ({ ...colors2, [key]: String }),
+  {}
+);
+var {
+  reset,
+  bold,
+  dim,
+  italic,
+  underline,
+  inverse,
+  hidden,
+  strikethrough,
+  black,
+  red,
+  green,
+  yellow,
+  blue,
+  magenta,
+  cyan,
+  white,
+  gray,
+  bgBlack,
+  bgRed,
+  bgGreen,
+  bgYellow,
+  bgBlue,
+  bgMagenta,
+  bgCyan,
+  bgWhite,
+  blackBright,
+  redBright,
+  greenBright,
+  yellowBright,
+  blueBright,
+  magentaBright,
+  cyanBright,
+  whiteBright,
+  bgBlackBright,
+  bgRedBright,
+  bgGreenBright,
+  bgYellowBright,
+  bgBlueBright,
+  bgMagentaBright,
+  bgCyanBright,
+  bgWhiteBright
+} = createColors();
 
 // node_modules/@redocly/openapi-core/lib/logger.js
-var colorize = new Proxy(colorette_exports, {
-  get(target, prop) {
-    if (isBrowser) {
-      return identity;
-    }
-    return target[prop];
-  }
-});
+var isColorEnabled = !isBrowser && isColorSupported;
+var noColors = new Proxy({}, { get: () => String });
+var colorize = isColorEnabled ? colorette_exports : noColors;
 var Logger = class {
   info(str) {
     return isBrowser ? console.info(str) : process.stderr.write(str);
@@ -59336,9 +60696,224 @@ var Logger = class {
 };
 var logger = new Logger();
 
-// node_modules/@redocly/openapi-core/lib/rules/utils.js
-var import_js_levenshtein = __toESM(require_js_levenshtein(), 1);
-init_is_defined();
+// node_modules/jsonpath-rfc9535/dist/esm/parser/parser.js
+function peg$subclass(child, parent) {
+  function C2() {
+    this.constructor = child;
+  }
+  C2.prototype = parent.prototype;
+  child.prototype = new C2();
+}
+function peg$SyntaxError(message, expected, found, location) {
+  var self = Error.call(this, message);
+  if (Object.setPrototypeOf) {
+    Object.setPrototypeOf(self, peg$SyntaxError.prototype);
+  }
+  self.expected = expected;
+  self.found = found;
+  self.location = location;
+  self.name = "SyntaxError";
+  return self;
+}
+peg$subclass(peg$SyntaxError, Error);
+function peg$padEnd(str, targetLength, padString) {
+  padString = padString || " ";
+  if (str.length > targetLength) {
+    return str;
+  }
+  targetLength -= str.length;
+  padString += padString.repeat(targetLength);
+  return str + padString.slice(0, targetLength);
+}
+peg$SyntaxError.prototype.format = function(sources) {
+  var str = "Error: " + this.message;
+  if (this.location) {
+    var src = null;
+    var k2;
+    for (k2 = 0; k2 < sources.length; k2++) {
+      if (sources[k2].source === this.location.source) {
+        src = sources[k2].text.split(/\r\n|\n|\r/g);
+        break;
+      }
+    }
+    var s2 = this.location.start;
+    var offset_s = this.location.source && typeof this.location.source.offset === "function" ? this.location.source.offset(s2) : s2;
+    var loc = this.location.source + ":" + offset_s.line + ":" + offset_s.column;
+    if (src) {
+      var e2 = this.location.end;
+      var filler = peg$padEnd("", offset_s.line.toString().length, " ");
+      var line = src[s2.line - 1];
+      var last = s2.line === e2.line ? e2.column : line.length + 1;
+      var hatLen = last - s2.column || 1;
+      str += "\n --> " + loc + "\n" + filler + " |\n" + offset_s.line + " | " + line + "\n" + filler + " | " + peg$padEnd("", s2.column - 1, " ") + peg$padEnd("", hatLen, "^");
+    } else {
+      str += "\n at " + loc;
+    }
+  }
+  return str;
+};
+peg$SyntaxError.buildMessage = function(expected, found) {
+  var DESCRIBE_EXPECTATION_FNS = {
+    literal: function(expectation) {
+      return '"' + literalEscape(expectation.text) + '"';
+    },
+    class: function(expectation) {
+      var escapedParts = expectation.parts.map(function(part) {
+        return Array.isArray(part) ? classEscape(part[0]) + "-" + classEscape(part[1]) : classEscape(part);
+      });
+      return "[" + (expectation.inverted ? "^" : "") + escapedParts.join("") + "]";
+    },
+    any: function() {
+      return "any character";
+    },
+    end: function() {
+      return "end of input";
+    },
+    other: function(expectation) {
+      return expectation.description;
+    }
+  };
+  function hex(ch) {
+    return ch.charCodeAt(0).toString(16).toUpperCase();
+  }
+  function literalEscape(s2) {
+    return s2.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\0/g, "\\0").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/[\x00-\x0F]/g, function(ch) {
+      return "\\x0" + hex(ch);
+    }).replace(/[\x10-\x1F\x7F-\x9F]/g, function(ch) {
+      return "\\x" + hex(ch);
+    });
+  }
+  function classEscape(s2) {
+    return s2.replace(/\\/g, "\\\\").replace(/\]/g, "\\]").replace(/\^/g, "\\^").replace(/-/g, "\\-").replace(/\0/g, "\\0").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/[\x00-\x0F]/g, function(ch) {
+      return "\\x0" + hex(ch);
+    }).replace(/[\x10-\x1F\x7F-\x9F]/g, function(ch) {
+      return "\\x" + hex(ch);
+    });
+  }
+  function describeExpectation(expectation) {
+    return DESCRIBE_EXPECTATION_FNS[expectation.type](expectation);
+  }
+  function describeExpected(expected2) {
+    var descriptions = expected2.map(describeExpectation);
+    var i, j2;
+    descriptions.sort();
+    if (descriptions.length > 0) {
+      for (i = 1, j2 = 1; i < descriptions.length; i++) {
+        if (descriptions[i - 1] !== descriptions[i]) {
+          descriptions[j2] = descriptions[i];
+          j2++;
+        }
+      }
+      descriptions.length = j2;
+    }
+    switch (descriptions.length) {
+      case 1:
+        return descriptions[0];
+      case 2:
+        return descriptions[0] + " or " + descriptions[1];
+      default:
+        return descriptions.slice(0, -1).join(", ") + ", or " + descriptions[descriptions.length - 1];
+    }
+  }
+  function describeFound(found2) {
+    return found2 ? '"' + literalEscape(found2) + '"' : "end of input";
+  }
+  return "Expected " + describeExpected(expected) + " but " + describeFound(found) + " found.";
+};
+
+// node_modules/@redocly/openapi-core/lib/runtime-expressions/abnf-parser.js
+function peg$subclass2(child, parent) {
+  function C2() {
+    this.constructor = child;
+  }
+  C2.prototype = parent.prototype;
+  child.prototype = new C2();
+}
+function peg$SyntaxError2(message, expected, found, location) {
+  this.message = message;
+  this.expected = expected;
+  this.found = found;
+  this.location = location;
+  this.name = "SyntaxError";
+  if (typeof Error.captureStackTrace === "function") {
+    Error.captureStackTrace(this, peg$SyntaxError2);
+  }
+}
+peg$subclass2(peg$SyntaxError2, Error);
+peg$SyntaxError2.buildMessage = function(expected, found, location) {
+  var DESCRIBE_EXPECTATION_FNS = {
+    literal: function(expectation) {
+      return '"' + literalEscape(expectation.text) + '"';
+    },
+    class: function(expectation) {
+      var escapedParts = expectation.parts.map(function(part) {
+        return Array.isArray(part) ? classEscape(part[0]) + "-" + classEscape(part[1]) : classEscape(part);
+      });
+      return "[" + (expectation.inverted ? "^" : "") + escapedParts + "]";
+    },
+    any: function() {
+      return "any character";
+    },
+    end: function() {
+      return "end of input";
+    },
+    other: function(expectation) {
+      return expectation.description;
+    },
+    not: function(expectation) {
+      return "not " + describeExpectation(expectation.expected);
+    }
+  };
+  function hex(ch) {
+    return ch.charCodeAt(0).toString(16).toUpperCase();
+  }
+  function literalEscape(s2) {
+    return s2.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\0/g, "\\0").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/[\x00-\x0F]/g, function(ch) {
+      return "\\x0" + hex(ch);
+    }).replace(/[\x10-\x1F\x7F-\x9F]/g, function(ch) {
+      return "\\x" + hex(ch);
+    });
+  }
+  function classEscape(s2) {
+    return s2.replace(/\\/g, "\\\\").replace(/\]/g, "\\]").replace(/\^/g, "\\^").replace(/-/g, "\\-").replace(/\0/g, "\\0").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/[\x00-\x0F]/g, function(ch) {
+      return "\\x0" + hex(ch);
+    }).replace(/[\x10-\x1F\x7F-\x9F]/g, function(ch) {
+      return "\\x" + hex(ch);
+    });
+  }
+  function describeExpectation(expectation) {
+    return DESCRIBE_EXPECTATION_FNS[expectation.type](expectation);
+  }
+  function describeExpected(expected2) {
+    var descriptions = expected2.map(describeExpectation);
+    var i, j2;
+    descriptions.sort();
+    if (descriptions.length > 0) {
+      for (i = 1, j2 = 1; i < descriptions.length; i++) {
+        if (descriptions[i - 1] !== descriptions[i]) {
+          descriptions[j2] = descriptions[i];
+          j2++;
+        }
+      }
+      descriptions.length = j2;
+    }
+    switch (descriptions.length) {
+      case 1:
+        return descriptions[0];
+      case 2:
+        return descriptions[0] + " or " + descriptions[1];
+      default:
+        return descriptions.slice(0, -1).join(", ") + ", or " + descriptions[descriptions.length - 1];
+    }
+  }
+  function describeFound(found2) {
+    return found2 ? '"' + literalEscape(found2) + '"' : "end of input";
+  }
+  return "Expected " + describeExpected(expected) + " but " + describeFound(found) + " found.";
+};
+
+// node_modules/@redocly/openapi-core/lib/rules/arazzo/spec-outputs-invalid-map-name.js
+var OUTPUT_NAME_PATTERN = new RegExp(`^[${COMPONENT_NAME_CHARS}]+$`);
 
 // node_modules/@redocly/openapi-core/lib/rules/common/no-invalid-parameter-examples.js
 init_is_defined();
@@ -59348,6 +60923,9 @@ init_is_defined();
 
 // node_modules/@redocly/openapi-core/lib/rules/common/path-segment-plural.js
 var import_pluralize2 = __toESM(require_pluralize(), 1);
+
+// node_modules/@redocly/openapi-core/lib/rules/common/security-defined.js
+var COMPONENT_NAME_PATTERN = new RegExp(`^[${COMPONENT_NAME_CHARS}]+$`);
 
 // node_modules/@redocly/openapi-core/lib/rules/oas3/component-name-unique.js
 var TYPE_NAME_SCHEMA = "Schema";
@@ -59368,7 +60946,7 @@ init_is_defined();
 init_is_defined();
 
 // node_modules/@redocly/openapi-core/lib/config/config-resolvers.js
-import * as fs2 from "node:fs";
+import * as fs from "node:fs";
 import module from "node:module";
 import * as path4 from "node:path";
 import * as url from "node:url";
@@ -59658,7 +61236,12 @@ function mergeExtends(rulesConfList) {
     arazzo1_1Decorators: {},
     overlay1Decorators: {},
     openrpc1Decorators: {},
-    recheck
+    recheck,
+    diff: {},
+    oas3_0Diff: {},
+    oas3_1Diff: {},
+    oas3_2Diff: {},
+    async3Diff: {}
   };
   for (const rulesConf of rulesConfList) {
     if (isPlainObject(rulesConf) && "extends" in rulesConf && rulesConf.extends !== void 0) {
@@ -59731,6 +61314,15 @@ ${JSON.stringify(rulesConf, null, 2)}`);
     assignConfig(result.openrpc1Decorators, rulesConf.openrpc1Decorators);
     assignOnlyExistingConfig(result.openrpc1Decorators, rulesConf.decorators);
     recheck = mergeRecheckBlocks(recheck, rulesConf.recheck);
+    assignConfig(result.diff, rulesConf.diff);
+    assignConfig(result.oas3_0Diff, rulesConf.oas3_0Diff);
+    assignOnlyExistingConfig(result.oas3_0Diff, rulesConf.diff);
+    assignConfig(result.oas3_1Diff, rulesConf.oas3_1Diff);
+    assignOnlyExistingConfig(result.oas3_1Diff, rulesConf.diff);
+    assignConfig(result.oas3_2Diff, rulesConf.oas3_2Diff);
+    assignOnlyExistingConfig(result.oas3_2Diff, rulesConf.diff);
+    assignConfig(result.async3Diff, rulesConf.async3Diff);
+    assignOnlyExistingConfig(result.async3Diff, rulesConf.diff);
   }
   result.recheck = recheck;
   return result;
@@ -59790,7 +61382,7 @@ var pluginsCollectorVisitor = normalizeVisitors([
           collectorHandleNode(node, ctx);
         }
       },
-      [i.ScorecardClassicLevel]: {
+      [e.ScorecardClassicLevel]: {
         leave(node, ctx) {
           collectorHandleNode(node, ctx);
         }
@@ -59834,7 +61426,7 @@ var configBundlerVisitor = normalizeVisitors([
           bundlerHandleNode(node, ctx);
         }
       },
-      [i.ScorecardClassicLevel]: {
+      [e.ScorecardClassicLevel]: {
         leave(node, ctx) {
           bundlerHandleNode(node, ctx);
         }
@@ -59848,131 +61440,6 @@ var configBundlerVisitor = normalizeVisitors([
   }
 ], NormalizedConfigTypes);
 
-// node_modules/jsonpath-rfc9535/dist/esm/parser/parser.js
-function peg$subclass(child, parent) {
-  function C2() {
-    this.constructor = child;
-  }
-  C2.prototype = parent.prototype;
-  child.prototype = new C2();
-}
-function peg$SyntaxError(message, expected, found, location) {
-  var self = Error.call(this, message);
-  if (Object.setPrototypeOf) {
-    Object.setPrototypeOf(self, peg$SyntaxError.prototype);
-  }
-  self.expected = expected;
-  self.found = found;
-  self.location = location;
-  self.name = "SyntaxError";
-  return self;
-}
-peg$subclass(peg$SyntaxError, Error);
-function peg$padEnd(str, targetLength, padString) {
-  padString = padString || " ";
-  if (str.length > targetLength) {
-    return str;
-  }
-  targetLength -= str.length;
-  padString += padString.repeat(targetLength);
-  return str + padString.slice(0, targetLength);
-}
-peg$SyntaxError.prototype.format = function(sources) {
-  var str = "Error: " + this.message;
-  if (this.location) {
-    var src = null;
-    var k2;
-    for (k2 = 0; k2 < sources.length; k2++) {
-      if (sources[k2].source === this.location.source) {
-        src = sources[k2].text.split(/\r\n|\n|\r/g);
-        break;
-      }
-    }
-    var s = this.location.start;
-    var offset_s = this.location.source && typeof this.location.source.offset === "function" ? this.location.source.offset(s) : s;
-    var loc = this.location.source + ":" + offset_s.line + ":" + offset_s.column;
-    if (src) {
-      var e2 = this.location.end;
-      var filler = peg$padEnd("", offset_s.line.toString().length, " ");
-      var line = src[s.line - 1];
-      var last = s.line === e2.line ? e2.column : line.length + 1;
-      var hatLen = last - s.column || 1;
-      str += "\n --> " + loc + "\n" + filler + " |\n" + offset_s.line + " | " + line + "\n" + filler + " | " + peg$padEnd("", s.column - 1, " ") + peg$padEnd("", hatLen, "^");
-    } else {
-      str += "\n at " + loc;
-    }
-  }
-  return str;
-};
-peg$SyntaxError.buildMessage = function(expected, found) {
-  var DESCRIBE_EXPECTATION_FNS = {
-    literal: function(expectation) {
-      return '"' + literalEscape(expectation.text) + '"';
-    },
-    class: function(expectation) {
-      var escapedParts = expectation.parts.map(function(part) {
-        return Array.isArray(part) ? classEscape(part[0]) + "-" + classEscape(part[1]) : classEscape(part);
-      });
-      return "[" + (expectation.inverted ? "^" : "") + escapedParts.join("") + "]";
-    },
-    any: function() {
-      return "any character";
-    },
-    end: function() {
-      return "end of input";
-    },
-    other: function(expectation) {
-      return expectation.description;
-    }
-  };
-  function hex(ch) {
-    return ch.charCodeAt(0).toString(16).toUpperCase();
-  }
-  function literalEscape(s) {
-    return s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\0/g, "\\0").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/[\x00-\x0F]/g, function(ch) {
-      return "\\x0" + hex(ch);
-    }).replace(/[\x10-\x1F\x7F-\x9F]/g, function(ch) {
-      return "\\x" + hex(ch);
-    });
-  }
-  function classEscape(s) {
-    return s.replace(/\\/g, "\\\\").replace(/\]/g, "\\]").replace(/\^/g, "\\^").replace(/-/g, "\\-").replace(/\0/g, "\\0").replace(/\t/g, "\\t").replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/[\x00-\x0F]/g, function(ch) {
-      return "\\x0" + hex(ch);
-    }).replace(/[\x10-\x1F\x7F-\x9F]/g, function(ch) {
-      return "\\x" + hex(ch);
-    });
-  }
-  function describeExpectation(expectation) {
-    return DESCRIBE_EXPECTATION_FNS[expectation.type](expectation);
-  }
-  function describeExpected(expected2) {
-    var descriptions = expected2.map(describeExpectation);
-    var i2, j2;
-    descriptions.sort();
-    if (descriptions.length > 0) {
-      for (i2 = 1, j2 = 1; i2 < descriptions.length; i2++) {
-        if (descriptions[i2 - 1] !== descriptions[i2]) {
-          descriptions[j2] = descriptions[i2];
-          j2++;
-        }
-      }
-      descriptions.length = j2;
-    }
-    switch (descriptions.length) {
-      case 1:
-        return descriptions[0];
-      case 2:
-        return descriptions[0] + " or " + descriptions[1];
-      default:
-        return descriptions.slice(0, -1).join(", ") + ", or " + descriptions[descriptions.length - 1];
-    }
-  }
-  function describeFound(found2) {
-    return found2 ? '"' + literalEscape(found2) + '"' : "end of input";
-  }
-  return "Expected " + describeExpected(expected) + " but " + describeFound(found) + " found.";
-};
-
 // node_modules/@redocly/openapi-core/lib/bundle/bundle-document.js
 init_rules();
 
@@ -59983,7 +61450,7 @@ var preResolvePluginPath = (plugin, base, rootConfigDir) => {
     return plugin;
   }
   const maybeAbsolutePluginPath = path4.resolve(path4.dirname(base), plugin);
-  if (fs2.existsSync(maybeAbsolutePluginPath)) {
+  if (fs.existsSync(maybeAbsolutePluginPath)) {
     return { absolutePath: maybeAbsolutePluginPath, rawPath: plugin, isModule: false };
   }
   try {
@@ -60032,55 +61499,23 @@ var MAX_SUGGEST = +(env.REDOCLY_CLI_LINT_MAX_SUGGESTIONS ?? 5);
 
 // node_modules/@redocly/openapi-core/lib/lint.js
 init_rules();
-var { theme: _3, ...propertiesWithoutTheme2 } = ds.properties;
+var { theme: _3, ...propertiesWithoutTheme2 } = me.properties;
 var redoclyConfigSchemaWithoutTheme2 = {
-  ...ds,
+  ...me,
   properties: propertiesWithoutTheme2
 };
 
-// node_modules/@redocly/reunite-integration/lib/push.js
-import * as fs3 from "node:fs";
+// node_modules/@redocly/openapi-core/lib/diff/index.js
+init_rules();
+
+// node_modules/@redocly/openapi-core/lib/diff/pair-children.js
+var import_fastest_levenshtein2 = __toESM(require_mod(), 1);
+
+// node_modules/@redocly/platform-integration/lib/push.js
+import * as fs2 from "node:fs";
 import * as path5 from "node:path";
-
-// node_modules/@redocly/reunite-integration/lib/resolve-project-ref.js
-var ORGANIZATION_IN_URI = /\/orgs\/([^/]+)\/projects\//;
-var DENIED_STATUSES = [401, 403];
-async function resolveProjectRef(client, { organization, project, onSlugDeprecated }) {
-  const found = await lookUp(client, organization, project);
-  if (!found) {
-    return { organizationId: organization, projectId: project };
-  }
-  const resolution = { organizationId: organizationIdOf(found.uri), projectId: found.id };
-  if (resolution.organizationId !== organization || resolution.projectId !== project) {
-    onSlugDeprecated?.(resolution);
-  }
-  return resolution;
-}
-async function lookUp(client, organization, project) {
-  try {
-    const found = await client.projects.find(organization, project);
-    if (!found) {
-      throw new ReuniteApiError(`Project "${project}" was not found in organization "${organization}". Use the IDs from the organization and project settings in Reunite.`, 404);
-    }
-    return found;
-  } catch (err) {
-    if (err instanceof ReuniteApiError && DENIED_STATUSES.includes(err.status)) {
-      return void 0;
-    }
-    throw err;
-  }
-}
-function organizationIdOf(uri) {
-  const organizationId = uri.match(ORGANIZATION_IN_URI)?.[1];
-  if (!organizationId) {
-    throw new Error(`Could not read the organization ID from the project URI "${uri}".`);
-  }
-  return organizationId;
-}
-
-// node_modules/@redocly/reunite-integration/lib/push.js
-async function pushFiles({ domain, apiKey, organization, project, mountPath, files, defaultBranch, commit, version, replace, onUploadStart, onSunsetWarning, onSlugDeprecated }) {
-  const client = new ReuniteApi({ domain, apiKey, command: "push", version });
+async function pushFiles({ domain, organization, project, mountPath, files, defaultBranch, commit, version, replace, onUploadStart, onSunsetWarning, onSlugDeprecated, ...credentials }) {
+  const client = new PlatformApi({ domain, command: "push", version, ...credentials });
   try {
     const { organizationId, projectId } = await resolveProjectRef(client, {
       organization,
@@ -60098,7 +61533,7 @@ async function pushFiles({ domain, apiKey, organization, project, mountPath, fil
       commit,
       isMainBranch: defaultBranch === commit.branchName,
       replace
-    }, files.map((file) => ({ path: slash(file.name), stream: fs3.createReadStream(file.path) })));
+    }, files.map((file) => ({ path: slash(file.name), stream: fs2.createReadStream(file.path) })));
     return { pushId: id, organizationId, projectId };
   } finally {
     const sunsetWarning = client.getSunsetWarning();
@@ -60110,7 +61545,7 @@ async function pushFiles({ domain, apiKey, organization, project, mountPath, fil
 function collectFilesToPush(files, onFileOverwritten) {
   const collectedFiles = {};
   for (const file of files) {
-    if (fs3.statSync(file).isDirectory()) {
+    if (fs2.statSync(file).isDirectory()) {
       const dir = file;
       const fileList = getFilesList(dir, []);
       fileList.forEach((f2) => addFile(f2, dir));
@@ -60131,10 +61566,10 @@ function collectFilesToPush(files, onFileOverwritten) {
   }));
 }
 function getFilesList(dir, files) {
-  const filesAndDirs = fs3.readdirSync(dir);
+  const filesAndDirs = fs2.readdirSync(dir);
   for (const name of filesAndDirs) {
     const currentPath = path5.join(dir, name);
-    if (fs3.statSync(currentPath).isDirectory()) {
+    if (fs2.statSync(currentPath).isDirectory()) {
       files = getFilesList(currentPath, files);
     } else {
       files.push(currentPath);
@@ -60143,7 +61578,7 @@ function getFilesList(dir, files) {
   return files;
 }
 
-// node_modules/@redocly/reunite-integration/lib/utils/retry-until-condition-met.js
+// node_modules/@redocly/platform-integration/lib/utils/retry-until-condition-met.js
 async function retryUntilConditionMet({
   operation,
   condition,
@@ -60169,16 +61604,16 @@ async function retryUntilConditionMet({
   return attempt();
 }
 
-// node_modules/@redocly/reunite-integration/lib/push-status.js
+// node_modules/@redocly/platform-integration/lib/push-status.js
 var DEFAULT_MAX_EXECUTION_TIME = 1200;
 var DEFAULT_RETRY_INTERVAL_MS = 5e3;
 var PENDING_DEPLOYMENT_STATUSES = ["pending", "running"];
-async function waitForDeployment({ buildType, maxExecutionTime = DEFAULT_MAX_EXECUTION_TIME, retryIntervalMs = DEFAULT_RETRY_INTERVAL_MS, startTime = Date.now(), onRetry, ...options2 }) {
-  const client = createClient(options2);
+async function waitForDeployment({ buildType, maxExecutionTime = DEFAULT_MAX_EXECUTION_TIME, retryIntervalMs = DEFAULT_RETRY_INTERVAL_MS, startTime = Date.now(), onRetry, ...options }) {
+  const client = createClient(options);
   try {
-    const ref = await resolveProjectRef(client, options2);
+    const ref = await resolveProjectRef(client, options);
     return await retryUntilConditionMet({
-      operation: () => getPush(client, ref, options2.pushId),
+      operation: () => getPush(client, ref, options.pushId),
       condition: (result) => !PENDING_DEPLOYMENT_STATUSES.includes(result.status[buildType].deploy.status),
       onConditionNotMet: onRetry,
       startTime,
@@ -60186,11 +61621,12 @@ async function waitForDeployment({ buildType, maxExecutionTime = DEFAULT_MAX_EXE
       retryIntervalMs
     });
   } finally {
-    reportSunsetWarning(client, options2);
+    reportSunsetWarning(client, options);
   }
 }
-function createClient({ domain, apiKey, version }) {
-  return new ReuniteApi({ domain, apiKey, command: "push-status", version });
+function createClient({ domain, version, ...options }) {
+  const credentials = "apiKey" in options ? { apiKey: options.apiKey } : { accessToken: options.accessToken };
+  return new PlatformApi({ domain, command: "push-status", version, ...credentials });
 }
 function reportSunsetWarning(client, { onSunsetWarning }) {
   const sunsetWarning = client.getSunsetWarning();
@@ -60259,28 +61695,28 @@ function reportSlugDeprecation({
 // src/push-status.ts
 var core4 = __toESM(require_core(), 1);
 var BUILD_TYPES = ["preview", "production"];
-async function waitForDeployment2(options2) {
+async function waitForDeployment2(options) {
   const startTime = Date.now();
   const apiKey = getApiKeys();
   const waitFor = async (buildType) => {
     let push2;
     try {
       push2 = await waitForDeployment({
-        domain: options2.domain,
+        domain: options.domain,
         apiKey,
-        organization: options2.organization,
-        project: options2.project,
-        pushId: options2.pushId,
+        organization: options.organization,
+        project: options.project,
+        pushId: options.pushId,
         buildType,
-        maxExecutionTime: options2.maxExecutionTime,
-        retryIntervalMs: options2.retryIntervalMs,
+        maxExecutionTime: options.maxExecutionTime,
+        retryIntervalMs: options.retryIntervalMs,
         startTime,
-        onSunsetWarning: options2.onSunsetWarning,
+        onSunsetWarning: options.onSunsetWarning,
         onRetry: async (pendingPush) => {
           core4.info(
             `Waiting for the ${buildType} deployment to finish. Current status: "${pendingPush.status[buildType].deploy.status}".`
           );
-          await options2.onRetry?.(toPushStatusSummary(pendingPush));
+          await options.onRetry?.(toPushStatusSummary(pendingPush));
         }
       });
     } catch (error3) {

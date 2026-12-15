@@ -34,12 +34,12 @@ npm install # or npm i
 ## Reunite integration
 
 The action pushes files and polls deployment status through
-`@redocly/reunite-integration`, the library behind the `push` and `push-status`
+`@redocly/platform-integration`, the library behind the `push` and `push-status`
 commands of Redocly CLI. It is bundled into `dist/index.js`. To update it,
 install the new version and rebuild:
 
 ```bash
-npm install @redocly/reunite-integration@<version>
+npm install @redocly/platform-integration@<version>
 npm run bundle
 ```
 

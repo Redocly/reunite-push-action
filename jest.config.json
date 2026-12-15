@@ -22,6 +22,6 @@
     }
   },
   "moduleNameMapper": {
-    "^@redocly/reunite-integration$": "<rootDir>/src/__tests__/mocks/reunite-integration.ts"
+    "^@redocly/platform-integration$": "<rootDir>/src/__tests__/mocks/platform-integration.ts"
   }
 }

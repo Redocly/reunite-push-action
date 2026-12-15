@@ -1,5 +1,5 @@
 import * as core from '@actions/core';
-import { getMostUrgentSunsetWarning } from '@redocly/reunite-integration';
+import { getMostUrgentSunsetWarning } from '@redocly/platform-integration';
 
 import * as main from '../main';
 import * as helpers from '../helpers';

@@ -2,7 +2,7 @@ import * as core from '@actions/core';
 import {
   getApiKeys,
   waitForDeployment as waitForBuildDeployment,
-} from '@redocly/reunite-integration';
+} from '@redocly/platform-integration';
 
 import type { PushResponse } from '../types';
 import { waitForDeployment } from '../push-status';
