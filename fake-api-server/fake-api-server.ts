@@ -87,6 +87,11 @@ app.get(/\/orgs\/[^/]+\/projects\/[^/]+$/, (req, res) => {
   });
 });
 
+// The push reads the default branch from the first project source.
+app.get(/\/orgs\/[^/]+\/projects\/[^/]+\/sources$/, (req, res) => {
+  res.json({ data: [{ branchName: 'main' }] });
+});
+
 app.get('*', (req, res) => {
   res.json(stubResponseStatus);
 });
