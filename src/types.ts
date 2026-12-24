@@ -1,5 +1,6 @@
 import type {
   DeploymentStatusResponse,
+  PlatformCredentials,
   PushResponse,
 } from '@redocly/platform-integration';
 
@@ -8,6 +9,11 @@ export type {
   DeploymentStatusResponse,
   PushResponse,
 } from '@redocly/platform-integration';
+
+export type ApiKeyCredentials = Extract<
+  PlatformCredentials,
+  { apiKey: string }
+>;
 
 export interface ParsedInputData {
   organization: string;

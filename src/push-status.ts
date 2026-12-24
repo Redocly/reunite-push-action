@@ -1,17 +1,18 @@
 import * as core from '@actions/core';
 import {
-  getApiKeys,
   waitForDeployment as waitForBuildDeployment,
   type BuildType,
   type PushResponse,
   type SunsetWarning,
 } from '@redocly/platform-integration';
-import type { PushStatusSummary } from './types';
+import { PLATFORM_CLIENT_VERSION } from './platform-client-version';
+import type { ApiKeyCredentials, PushStatusSummary } from './types';
 
 const BUILD_TYPES: BuildType[] = ['preview', 'production'];
 
 export interface WaitForDeploymentOptions {
   domain: string;
+  credentials: ApiKeyCredentials;
   organization: string;
   project: string;
   pushId: string;
@@ -26,7 +27,6 @@ export async function waitForDeployment(
 ): Promise<PushStatusSummary> {
   // One time budget for both deployments, the same way `redocly push-status --wait` counts it.
   const startTime = Date.now();
-  const apiKey = getApiKeys();
 
   const waitFor = async (buildType: BuildType): Promise<PushResponse> => {
     let push: PushResponse;
@@ -34,7 +34,8 @@ export async function waitForDeployment(
     try {
       push = await waitForBuildDeployment({
         domain: options.domain,
-        apiKey,
+        ...options.credentials,
+        version: PLATFORM_CLIENT_VERSION,
         organization: options.organization,
         project: options.project,
         pushId: options.pushId,

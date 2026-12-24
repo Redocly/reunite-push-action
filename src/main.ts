@@ -1,6 +1,7 @@
 import * as core from '@actions/core';
 import type { SunsetWarning } from '@redocly/platform-integration';
 
+import { getPushCredentials } from './credentials';
 import { setCommitStatuses } from './set-commit-statuses';
 import {
   parseEventData,
@@ -28,14 +29,22 @@ export async function run(): Promise<void> {
     console.debug('Parsed input data', inputData);
     console.debug('Parsed GitHub event', ghEvent);
 
+    const credentials = await getPushCredentials({
+      domain: inputData.redoclyDomain,
+      organization: inputData.organization,
+      project: inputData.project,
+    });
+
     const { pushId, organizationId, projectId } = await pushToReunite({
       inputData,
       ghEvent,
+      credentials,
       onSunsetWarning,
     });
 
     const pushStatusData = await waitForDeployment({
       domain: inputData.redoclyDomain,
+      credentials,
       organization: organizationId,
       project: projectId,
       pushId,

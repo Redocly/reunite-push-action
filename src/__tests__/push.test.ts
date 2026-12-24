@@ -1,11 +1,8 @@
 import * as core from '@actions/core';
-import {
-  collectFilesToPush,
-  getApiKeys,
-  pushFiles,
-} from '@redocly/platform-integration';
+import { collectFilesToPush, pushFiles } from '@redocly/platform-integration';
 import type { UpsertRemoteResponse } from '@redocly/platform-integration';
 
+import { PLATFORM_CLIENT_VERSION } from '../platform-client-version';
 import { pushToReunite } from '../push';
 import { parsedEventPushDataMock, parsedInputDataStub } from './fixtures';
 
@@ -18,6 +15,12 @@ const pushResultStub = {
   projectId: 'prj_01hksn7dhbmf3nby0aeax6bkvf',
 };
 
+const pushOptions = {
+  inputData: parsedInputDataStub,
+  ghEvent: parsedEventPushDataMock,
+  credentials: { apiKey: 'test-api-key' },
+};
+
 const collectedFiles = [
   { name: 'openapi.yaml', path: '/workspace/openapi.yaml' },
   { name: 'docs/index.md', path: '/workspace/docs/index.md' },
@@ -27,17 +30,13 @@ describe('push', () => {
   let infoMock: jest.SpiedFunction<typeof core.info>;
 
   beforeEach(() => {
-    jest.mocked(getApiKeys).mockReturnValue('test-api-key');
     collectFilesToPushMock.mockReturnValue(collectedFiles);
     pushFilesMock.mockResolvedValue(pushResultStub);
     infoMock = jest.spyOn(core, 'info').mockImplementation();
   });
 
   it('pushes the collected files with the commit details and resolves with the push and the ids', async () => {
-    const push = await pushToReunite({
-      inputData: parsedInputDataStub,
-      ghEvent: parsedEventPushDataMock,
-    });
+    const push = await pushToReunite(pushOptions);
 
     expect(push).toEqual(pushResultStub);
     expect(collectFilesToPushMock).toHaveBeenCalledWith(
@@ -47,6 +46,7 @@ describe('push', () => {
     expect(pushFilesMock).toHaveBeenCalledWith({
       domain: parsedInputDataStub.redoclyDomain,
       apiKey: 'test-api-key',
+      version: PLATFORM_CLIENT_VERSION,
       organization: parsedInputDataStub.organization,
       project: parsedInputDataStub.project,
       mountPath: parsedInputDataStub.mountPath,
@@ -75,10 +75,7 @@ describe('push', () => {
       return pushResultStub;
     });
 
-    await pushToReunite({
-      inputData: parsedInputDataStub,
-      ghEvent: parsedEventPushDataMock,
-    });
+    await pushToReunite(pushOptions);
 
     expect(warningMock).toHaveBeenCalledWith(
       'Organization and project slugs are deprecated. Use the IDs in the action inputs instead: organization: org_01hksn7dgmb6jpak0tzzepreq1, project: prj_01hksn7dhbmf3nby0aeax6bkvf.',
@@ -86,10 +83,7 @@ describe('push', () => {
   });
 
   it('logs the upload target and the files once the remote is ready', async () => {
-    await pushToReunite({
-      inputData: parsedInputDataStub,
-      ghEvent: parsedEventPushDataMock,
-    });
+    await pushToReunite(pushOptions);
 
     const { onUploadStart } = pushFilesMock.mock.calls[0][0];
     onUploadStart?.({ mountPath: 'test/mount/path' } as UpsertRemoteResponse);
@@ -111,10 +105,7 @@ describe('push', () => {
       return collectedFiles;
     });
 
-    await pushToReunite({
-      inputData: parsedInputDataStub,
-      ghEvent: parsedEventPushDataMock,
-    });
+    await pushToReunite(pushOptions);
 
     expect(warningMock).toHaveBeenCalledWith(
       'File /workspace/a/openapi.yaml is overwritten by /workspace/b/openapi.yaml',
@@ -124,12 +115,9 @@ describe('push', () => {
   it('rejects when there are no files to upload', async () => {
     collectFilesToPushMock.mockReturnValue([]);
 
-    await expect(
-      pushToReunite({
-        inputData: parsedInputDataStub,
-        ghEvent: parsedEventPushDataMock,
-      }),
-    ).rejects.toThrow('No files to upload.');
+    await expect(pushToReunite(pushOptions)).rejects.toThrow(
+      'No files to upload.',
+    );
     expect(pushFilesMock).not.toHaveBeenCalled();
   });
 
@@ -138,11 +126,8 @@ describe('push', () => {
       new Error('Failed to fetch default branch. Unauthorized.'),
     );
 
-    await expect(
-      pushToReunite({
-        inputData: parsedInputDataStub,
-        ghEvent: parsedEventPushDataMock,
-      }),
-    ).rejects.toThrow('Failed to fetch default branch. Unauthorized.');
+    await expect(pushToReunite(pushOptions)).rejects.toThrow(
+      'Failed to fetch default branch. Unauthorized.',
+    );
   });
 });

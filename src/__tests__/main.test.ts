@@ -1,6 +1,7 @@
 import * as core from '@actions/core';
 import { getMostUrgentSunsetWarning } from '@redocly/platform-integration';
 
+import * as credentials from '../credentials';
 import * as main from '../main';
 import * as helpers from '../helpers';
 import * as push from '../push';
@@ -19,10 +20,15 @@ const pushResultStub = {
   projectId: 'prj_01hksn7dhbmf3nby0aeax6bkvf',
 };
 
+const credentialsStub = { apiKey: 'test-api-key' };
+
 const runMock = jest.spyOn(main, 'run');
 
 let parseInputDataMock: jest.SpiedFunction<typeof helpers.parseInputData>;
 let parseEventDataMock: jest.SpiedFunction<typeof helpers.parseEventData>;
+let getPushCredentialsMock: jest.SpiedFunction<
+  typeof credentials.getPushCredentials
+>;
 let pushToReuniteMock: jest.SpiedFunction<typeof push.pushToReunite>;
 let waitForDeploymentMock: jest.SpiedFunction<
   typeof pushStatus.waitForDeployment
@@ -46,6 +52,10 @@ describe('action', () => {
       .spyOn(helpers, 'parseEventData')
       .mockImplementation(async () => parsedEventPushDataMock);
 
+    getPushCredentialsMock = jest
+      .spyOn(credentials, 'getPushCredentials')
+      .mockResolvedValue(credentialsStub);
+
     pushToReuniteMock = jest
       .spyOn(push, 'pushToReunite')
       .mockResolvedValue(pushResultStub);
@@ -68,14 +78,22 @@ describe('action', () => {
     expect(runMock).toHaveReturned();
     expect(parseInputDataMock).toHaveBeenCalled();
     expect(parseEventDataMock).toHaveBeenCalled();
+    expect(getPushCredentialsMock).toHaveBeenCalledTimes(1);
+    expect(getPushCredentialsMock).toHaveBeenCalledWith({
+      domain: parsedInputDataStub.redoclyDomain,
+      organization: parsedInputDataStub.organization,
+      project: parsedInputDataStub.project,
+    });
     expect(pushToReuniteMock).toHaveBeenCalledWith({
       inputData: parsedInputDataStub,
       ghEvent: parsedEventPushDataMock,
+      credentials: credentialsStub,
       onSunsetWarning: expect.any(Function),
     });
     expect(waitForDeploymentMock).toHaveBeenCalledWith(
       expect.objectContaining({
         domain: parsedInputDataStub.redoclyDomain,
+        credentials: credentialsStub,
         organization: pushResultStub.organizationId,
         project: pushResultStub.projectId,
         pushId: 'test-push-id',
@@ -167,6 +185,17 @@ describe('action', () => {
       'Test error message from push',
     );
     expect(setOutputMock).not.toHaveBeenCalled();
+  });
+
+  it('fails the run before it pushes when there are no credentials', async () => {
+    getPushCredentialsMock.mockRejectedValue(
+      new Error('No Redocly credentials.'),
+    );
+
+    await main.run();
+
+    expect(setFailedMock).toHaveBeenCalledWith('No Redocly credentials.');
+    expect(pushToReuniteMock).not.toHaveBeenCalled();
   });
 
   it('reports a sunset warning once, even when the run fails afterwards', async () => {
