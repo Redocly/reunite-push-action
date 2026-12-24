@@ -1,7 +1,6 @@
 import * as core from '@actions/core';
 import {
   collectFilesToPush,
-  getApiKeys,
   pushFiles,
   type ProjectRefResolution,
   type PushResult,
@@ -12,10 +11,12 @@ import type { ParsedEventData, ParsedInputData } from './types';
 export async function pushToReunite({
   inputData,
   ghEvent,
+  apiKey,
   onSunsetWarning,
 }: {
   inputData: ParsedInputData;
   ghEvent: ParsedEventData;
+  apiKey: string;
   onSunsetWarning?: (warning: SunsetWarning) => void;
 }): Promise<PushResult> {
   const files = collectFilesToPush(
@@ -31,7 +32,7 @@ export async function pushToReunite({
 
   const push = await pushFiles({
     domain: inputData.redoclyDomain,
-    apiKey: getApiKeys(),
+    apiKey,
     organization: inputData.organization,
     project: inputData.project,
     mountPath: inputData.mountPath,
