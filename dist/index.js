@@ -61973,21 +61973,15 @@ async function getPushApiKey({
   organization,
   project
 }) {
-  let credentials;
-  try {
-    credentials = await getPlatformCredentials(
-      domain,
-      PLATFORM_CLIENT_VERSION,
-      { organization, project, command: "push" }
-    );
-  } catch (error3) {
-    if (error3 instanceof PlatformApiError) {
-      throw new Error(
-        `${error3.message} Find the fix for this message at ${OIDC_PUSH_GUIDE_URL}#push-errors`
-      );
+  const credentials = await getPlatformCredentials(
+    domain,
+    PLATFORM_CLIENT_VERSION,
+    {
+      organization,
+      project,
+      command: "push"
     }
-    throw error3;
-  }
+  );
   if (!credentials || !("apiKey" in credentials)) {
     throw new Error(
       `No Redocly credentials. Either set the REDOCLY_AUTHORIZATION environment variable to an API key, or push with a GitHub OIDC token: add the "id-token: write" permission to the job and trust the repository in your project (Remote content > CI/CD access). See ${OIDC_PUSH_GUIDE_URL}`
