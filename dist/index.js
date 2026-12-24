@@ -2443,14 +2443,14 @@ var require_diagnostics = __commonJS({
         "undici:client:beforeConnect",
         (evt) => {
           const {
-            connectParams: { version: version2, protocol, port, host }
+            connectParams: { version, protocol, port, host }
           } = evt;
           debugLog(
             "connecting to %s%s using %s%s",
             host,
             port ? `:${port}` : "",
             protocol,
-            version2
+            version
           );
         }
       );
@@ -2458,14 +2458,14 @@ var require_diagnostics = __commonJS({
         "undici:client:connected",
         (evt) => {
           const {
-            connectParams: { version: version2, protocol, port, host }
+            connectParams: { version, protocol, port, host }
           } = evt;
           debugLog(
             "connected to %s%s using %s%s",
             host,
             port ? `:${port}` : "",
             protocol,
-            version2
+            version
           );
         }
       );
@@ -2473,7 +2473,7 @@ var require_diagnostics = __commonJS({
         "undici:client:connectError",
         (evt) => {
           const {
-            connectParams: { version: version2, protocol, port, host },
+            connectParams: { version, protocol, port, host },
             error: error3
           } = evt;
           debugLog(
@@ -2481,7 +2481,7 @@ var require_diagnostics = __commonJS({
             host,
             port ? `:${port}` : "",
             protocol,
-            version2,
+            version,
             error3.message
           );
         }
@@ -10759,10 +10759,10 @@ var require_socks5_client = __commonJS({
         if (this.buffer.length < 2) {
           return;
         }
-        const version2 = this.buffer[0];
+        const version = this.buffer[0];
         const method = this.buffer[1];
-        if (version2 !== SOCKS_VERSION) {
-          throw new Socks5ProxyError(`Invalid SOCKS version: ${version2}`, "UND_ERR_SOCKS5_VERSION");
+        if (version !== SOCKS_VERSION) {
+          throw new Socks5ProxyError(`Invalid SOCKS version: ${version}`, "UND_ERR_SOCKS5_VERSION");
         }
         if (method === AUTH_METHODS.NO_ACCEPTABLE) {
           throw new Socks5ProxyError("No acceptable authentication method", "UND_ERR_SOCKS5_AUTH_REJECTED");
@@ -10807,10 +10807,10 @@ var require_socks5_client = __commonJS({
         if (this.buffer.length < 2) {
           return;
         }
-        const version2 = this.buffer[0];
+        const version = this.buffer[0];
         const status = this.buffer[1];
-        if (version2 !== 1) {
-          throw new Socks5ProxyError(`Invalid auth sub-negotiation version: ${version2}`, "UND_ERR_SOCKS5_AUTH_VERSION");
+        if (version !== 1) {
+          throw new Socks5ProxyError(`Invalid auth sub-negotiation version: ${version}`, "UND_ERR_SOCKS5_AUTH_VERSION");
         }
         if (status !== 0) {
           throw new Socks5ProxyError("Authentication failed", "UND_ERR_SOCKS5_AUTH_FAILED");
@@ -10857,11 +10857,11 @@ var require_socks5_client = __commonJS({
         if (this.buffer.length < 4) {
           return;
         }
-        const version2 = this.buffer[0];
+        const version = this.buffer[0];
         const reply = this.buffer[1];
         const addressType = this.buffer[3];
-        if (version2 !== SOCKS_VERSION) {
-          throw new Socks5ProxyError(`Invalid SOCKS version in reply: ${version2}`, "UND_ERR_SOCKS5_REPLY_VERSION");
+        if (version !== SOCKS_VERSION) {
+          throw new Socks5ProxyError(`Invalid SOCKS version in reply: ${version}`, "UND_ERR_SOCKS5_REPLY_VERSION");
         }
         let responseLength = 4;
         if (addressType === ADDRESS_TYPES.IPV4) {
@@ -29067,7 +29067,7 @@ var require_platform = __commonJS({
     var os_1 = __importDefault(__require("os"));
     var exec2 = __importStar(require_exec());
     var getWindowsInfo = () => __awaiter(void 0, void 0, void 0, function* () {
-      const { stdout: version2 } = yield exec2.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', void 0, {
+      const { stdout: version } = yield exec2.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', void 0, {
         silent: true
       });
       const { stdout: name } = yield exec2.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Caption"', void 0, {
@@ -29075,7 +29075,7 @@ var require_platform = __commonJS({
       });
       return {
         name: name.trim(),
-        version: version2.trim()
+        version: version.trim()
       };
     });
     var getMacOsInfo = () => __awaiter(void 0, void 0, void 0, function* () {
@@ -29083,21 +29083,21 @@ var require_platform = __commonJS({
       const { stdout } = yield exec2.getExecOutput("sw_vers", void 0, {
         silent: true
       });
-      const version2 = (_b = (_a = stdout.match(/ProductVersion:\s*(.+)/)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : "";
+      const version = (_b = (_a = stdout.match(/ProductVersion:\s*(.+)/)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : "";
       const name = (_d = (_c = stdout.match(/ProductName:\s*(.+)/)) === null || _c === void 0 ? void 0 : _c[1]) !== null && _d !== void 0 ? _d : "";
       return {
         name,
-        version: version2
+        version
       };
     });
     var getLinuxInfo = () => __awaiter(void 0, void 0, void 0, function* () {
       const { stdout } = yield exec2.getExecOutput("lsb_release", ["-i", "-r", "-s"], {
         silent: true
       });
-      const [name, version2] = stdout.trim().split("\n");
+      const [name, version] = stdout.trim().split("\n");
       return {
         name,
-        version: version2
+        version
       };
     });
     exports.platform = os_1.default.platform();
@@ -51085,9 +51085,9 @@ var PlatformApiClient = class {
   command;
   version;
   sunsetWarnings = [];
-  constructor(command, version2 = DEFAULT_CLI_VERSION) {
+  constructor(command, version = DEFAULT_CLI_VERSION) {
     this.command = command;
-    this.version = version2;
+    this.version = version;
   }
   async request(url2, options) {
     const environment = getRedoclyEnvironment();
@@ -51342,8 +51342,8 @@ var PlatformApi = class {
   apiClient;
   projects;
   remotes;
-  constructor({ domain, command, version: version2, ...credentials }) {
-    this.apiClient = new PlatformApiClient(command, version2);
+  constructor({ domain, command, version, ...credentials }) {
+    this.apiClient = new PlatformApiClient(command, version);
     const authHeaders = createAuthHeaders(credentials);
     this.projects = new ProjectsApi(this.apiClient, domain, authHeaders);
     this.remotes = new RemotesApi(this.apiClient, domain, authHeaders);
@@ -51458,9 +51458,9 @@ var RedoclyOAuthDeviceFlow = class {
   baseUrl;
   apiClient;
   clientName = "redocly-cli";
-  constructor(baseUrl, version2) {
+  constructor(baseUrl, version) {
     this.baseUrl = baseUrl;
-    this.apiClient = new PlatformApiClient("login", version2);
+    this.apiClient = new PlatformApiClient("login", version);
   }
   // `onDeviceCode` gets the URL and code to show the user before the browser opens and polling starts.
   // `openBrowser` replaces the default browser launcher, for example in an editor extension.
@@ -51621,8 +51621,8 @@ var RedoclyOAuthClient = class {
   iv;
   credentialsStore;
   pendingAuthStates = /* @__PURE__ */ new Map();
-  constructor(version2, credentialsStore) {
-    this.version = version2;
+  constructor(version, credentialsStore) {
+    this.version = version;
     const homeDirPath = homedir();
     this.credentialsFolderPath = path2.join(homeDirPath, ".redocly");
     this.credentialsFileName = "credentials";
@@ -51739,13 +51739,13 @@ var RedoclyOAuthClient = class {
 };
 
 // node_modules/@redocly/platform-integration/lib/auth/github-actions-oidc.js
-async function exchangeGitHubActionsToken({ platformUrl, version: version2, organization, project, command }) {
+async function exchangeGitHubActionsToken({ platformUrl, version, organization, project, command }) {
   const requestUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
   const requestToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
   if (!requestUrl || !requestToken) {
     return void 0;
   }
-  const client = new PlatformApiClient(command, version2);
+  const client = new PlatformApiClient(command, version);
   const audience = new URL(platformUrl).origin;
   const idToken = await requestGitHubIdToken(client, requestUrl, requestToken, audience);
   const { apiKey } = await new OidcCredentialsApi(client, platformUrl, {}).exchange(organization, project, idToken);
@@ -51776,18 +51776,18 @@ async function requestGitHubIdToken(client, requestUrl, requestToken, audience) 
 }
 
 // node_modules/@redocly/platform-integration/lib/auth/platform-credentials.js
-async function getPlatformCredentials(platformUrl, version2, options) {
+async function getPlatformCredentials(platformUrl, version, options) {
   const apiKey = process.env.REDOCLY_AUTHORIZATION;
   if (apiKey) {
     return { apiKey };
   }
   if (options) {
-    const projectKey = await exchangeGitHubActionsToken({ platformUrl, version: version2, ...options });
+    const projectKey = await exchangeGitHubActionsToken({ platformUrl, version, ...options });
     if (projectKey) {
       return { apiKey: projectKey };
     }
   }
-  const accessToken = await new RedoclyOAuthClient(version2).getAccessToken(platformUrl);
+  const accessToken = await new RedoclyOAuthClient(version).getAccessToken(platformUrl);
   return accessToken ? { accessToken } : void 0;
 }
 
@@ -59652,9 +59652,9 @@ var ConfigurableRule = {
   documentationLink: "https://redocly.com/docs/cli/rules/configurable-rules#configurable-rule-object"
 };
 function createConfigTypes(extraSchemas, config) {
-  const nodeNames = specVersions.flatMap((version2) => {
-    const baseTypes = getTypes(version2);
-    const types = config ? config.extendTypes(baseTypes, version2) : baseTypes;
+  const nodeNames = specVersions.flatMap((version) => {
+    const baseTypes = getTypes(version);
+    const types = config ? config.extendTypes(baseTypes, version) : baseTypes;
     return Object.keys(types);
   });
   const { ctx: nodeTypes } = getNodeTypesFromJSONSchema("rootRedoclyConfigSchema", extraSchemas);
@@ -61841,8 +61841,8 @@ var import_fastest_levenshtein2 = __toESM(require_mod(), 1);
 // node_modules/@redocly/platform-integration/lib/push.js
 import * as fs2 from "node:fs";
 import * as path6 from "node:path";
-async function pushFiles({ domain, organization, project, mountPath, files, defaultBranch, commit, version: version2, replace, onUploadStart, onSunsetWarning, onSlugDeprecated, ...credentials }) {
-  const client = new PlatformApi({ domain, command: "push", version: version2, ...credentials });
+async function pushFiles({ domain, organization, project, mountPath, files, defaultBranch, commit, version, replace, onUploadStart, onSunsetWarning, onSlugDeprecated, ...credentials }) {
+  const client = new PlatformApi({ domain, command: "push", version, ...credentials });
   try {
     const { organizationId, projectId } = await resolveProjectRef(client, {
       organization,
@@ -61951,9 +61951,9 @@ async function waitForDeployment({ buildType, maxExecutionTime = DEFAULT_MAX_EXE
     reportSunsetWarning(client, options);
   }
 }
-function createClient({ domain, version: version2, ...options }) {
+function createClient({ domain, version, ...options }) {
   const credentials = "apiKey" in options ? { apiKey: options.apiKey } : { accessToken: options.accessToken };
-  return new PlatformApi({ domain, command: "push-status", version: version2, ...credentials });
+  return new PlatformApi({ domain, command: "push-status", version, ...credentials });
 }
 function reportSunsetWarning(client, { onSunsetWarning }) {
   const sunsetWarning = client.getSunsetWarning();
@@ -61965,13 +61965,8 @@ function getPush(client, { organizationId, projectId }, pushId) {
   return client.remotes.getPush({ organizationId, projectId, pushId });
 }
 
-// node_modules/@redocly/platform-integration/package.json
-var version = "2.93.0";
-
-// src/platform-client-version.ts
-var PLATFORM_CLIENT_VERSION = version;
-
 // src/api-key.ts
+var PLATFORM_CLIENT_VERSION = "2.0";
 var OIDC_PUSH_GUIDE_URL = "https://redocly.com/docs/platform/project/remote-content/push-without-api-key";
 async function getPushApiKey({
   domain,
@@ -62168,7 +62163,6 @@ async function pushToReunite({
   const push = await pushFiles({
     domain: inputData.redoclyDomain,
     apiKey,
-    version: PLATFORM_CLIENT_VERSION,
     organization: inputData.organization,
     project: inputData.project,
     mountPath: inputData.mountPath,
@@ -62216,7 +62210,6 @@ async function waitForDeployment2(options) {
       push2 = await waitForDeployment({
         domain: options.domain,
         apiKey: options.apiKey,
-        version: PLATFORM_CLIENT_VERSION,
         organization: options.organization,
         project: options.project,
         pushId: options.pushId,

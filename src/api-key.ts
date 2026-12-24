@@ -4,7 +4,9 @@ import {
   type ProjectRef,
 } from '@redocly/platform-integration';
 
-import { PLATFORM_CLIENT_VERSION } from './platform-client-version';
+// The version that the pinned @redocly/platform-integration sends when a request names none, as
+// the push and status requests do; the credential request cannot omit it.
+const PLATFORM_CLIENT_VERSION = '2.0';
 
 const OIDC_PUSH_GUIDE_URL =
   'https://redocly.com/docs/platform/project/remote-content/push-without-api-key';

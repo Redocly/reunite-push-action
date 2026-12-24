@@ -2,7 +2,6 @@ import * as core from '@actions/core';
 import { collectFilesToPush, pushFiles } from '@redocly/platform-integration';
 import type { UpsertRemoteResponse } from '@redocly/platform-integration';
 
-import { PLATFORM_CLIENT_VERSION } from '../platform-client-version';
 import { pushToReunite } from '../push';
 import { parsedEventPushDataMock, parsedInputDataStub } from './fixtures';
 
@@ -46,7 +45,6 @@ describe('push', () => {
     expect(pushFilesMock).toHaveBeenCalledWith({
       domain: parsedInputDataStub.redoclyDomain,
       apiKey: 'test-api-key',
-      version: PLATFORM_CLIENT_VERSION,
       organization: parsedInputDataStub.organization,
       project: parsedInputDataStub.project,
       mountPath: parsedInputDataStub.mountPath,

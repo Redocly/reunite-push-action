@@ -6,7 +6,6 @@ import {
   type PushResult,
   type SunsetWarning,
 } from '@redocly/platform-integration';
-import { PLATFORM_CLIENT_VERSION } from './platform-client-version';
 import type { ParsedEventData, ParsedInputData } from './types';
 
 export async function pushToReunite({
@@ -34,7 +33,6 @@ export async function pushToReunite({
   const push = await pushFiles({
     domain: inputData.redoclyDomain,
     apiKey,
-    version: PLATFORM_CLIENT_VERSION,
     organization: inputData.organization,
     project: inputData.project,
     mountPath: inputData.mountPath,

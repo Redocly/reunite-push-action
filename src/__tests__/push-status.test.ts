@@ -2,7 +2,6 @@ import * as core from '@actions/core';
 import { waitForDeployment as waitForBuildDeployment } from '@redocly/platform-integration';
 
 import type { PushResponse } from '../types';
-import { PLATFORM_CLIENT_VERSION } from '../platform-client-version';
 import { waitForDeployment } from '../push-status';
 import { pushResponseStub } from './fixtures';
 
@@ -43,7 +42,6 @@ describe('push-status', () => {
     expect(waitForBuildDeploymentMock).toHaveBeenCalledWith({
       domain: waitForDeploymentOptions.domain,
       apiKey: 'test-api-key',
-      version: PLATFORM_CLIENT_VERSION,
       organization: waitForDeploymentOptions.organization,
       project: waitForDeploymentOptions.project,
       pushId: waitForDeploymentOptions.pushId,

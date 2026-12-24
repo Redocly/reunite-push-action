@@ -1,7 +1,6 @@
 import { getPlatformCredentials } from '@redocly/platform-integration';
 
 import { getPushApiKey } from '../api-key';
-import { PLATFORM_CLIENT_VERSION } from '../platform-client-version';
 
 const getPlatformCredentialsMock = jest.mocked(getPlatformCredentials);
 
@@ -18,7 +17,7 @@ describe('getPushApiKey', () => {
     await expect(getPushApiKey(project)).resolves.toBe('test-api-key');
     expect(getPlatformCredentialsMock).toHaveBeenCalledWith(
       project.domain,
-      PLATFORM_CLIENT_VERSION,
+      '2.0',
       {
         organization: project.organization,
         project: project.project,
