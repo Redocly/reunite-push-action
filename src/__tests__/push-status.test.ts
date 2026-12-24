@@ -10,7 +10,7 @@ const waitForBuildDeploymentMock = jest.mocked(waitForBuildDeployment);
 
 const waitForDeploymentOptions = {
   domain: 'https://redocly-domain.com',
-  credentials: { apiKey: 'test-api-key' },
+  apiKey: 'test-api-key',
   organization: 'test-org-slug',
   project: 'test-project-slug',
   pushId: 'test-push-id',

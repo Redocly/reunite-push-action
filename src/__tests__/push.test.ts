@@ -18,7 +18,7 @@ const pushResultStub = {
 const pushOptions = {
   inputData: parsedInputDataStub,
   ghEvent: parsedEventPushDataMock,
-  credentials: { apiKey: 'test-api-key' },
+  apiKey: 'test-api-key',
 };
 
 const collectedFiles = [

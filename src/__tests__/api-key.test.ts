@@ -1,6 +1,6 @@
 import { getPlatformCredentials } from '@redocly/platform-integration';
 
-import { getPushCredentials } from '../credentials';
+import { getPushApiKey } from '../api-key';
 import { PLATFORM_CLIENT_VERSION } from '../platform-client-version';
 
 const getPlatformCredentialsMock = jest.mocked(getPlatformCredentials);
@@ -11,13 +11,11 @@ const project = {
   project: 'prj_01hksn7dhbmf3nby0aeax6bkvf',
 };
 
-describe('getPushCredentials', () => {
+describe('getPushApiKey', () => {
   it('returns the API key that the platform library resolves for the project', async () => {
     getPlatformCredentialsMock.mockResolvedValue({ apiKey: 'test-api-key' });
 
-    await expect(getPushCredentials(project)).resolves.toEqual({
-      apiKey: 'test-api-key',
-    });
+    await expect(getPushApiKey(project)).resolves.toBe('test-api-key');
     expect(getPlatformCredentialsMock).toHaveBeenCalledWith(
       project.domain,
       PLATFORM_CLIENT_VERSION,
@@ -32,7 +30,7 @@ describe('getPushCredentials', () => {
   it('rejects with both ways to authenticate when there is no API key and no OIDC token', async () => {
     getPlatformCredentialsMock.mockResolvedValue(undefined);
 
-    await expect(getPushCredentials(project)).rejects.toThrow(
+    await expect(getPushApiKey(project)).rejects.toThrow(
       'No Redocly credentials. Either set the REDOCLY_AUTHORIZATION environment variable to an API key, or push with a GitHub OIDC token: add the "id-token: write" permission to the job and trust the repository in your project (Remote content > CI/CD access). See https://redocly.com/docs/platform/project/remote-content/push-without-api-key',
     );
   });
@@ -42,7 +40,7 @@ describe('getPushCredentials', () => {
       accessToken: 'test-access-token',
     });
 
-    await expect(getPushCredentials(project)).rejects.toThrow(
+    await expect(getPushApiKey(project)).rejects.toThrow(
       'No Redocly credentials.',
     );
   });
@@ -54,7 +52,7 @@ describe('getPushCredentials', () => {
       ),
     );
 
-    await expect(getPushCredentials(project)).rejects.toThrow(
+    await expect(getPushApiKey(project)).rejects.toThrow(
       'Failed to exchange the GitHub OIDC token for an API key. No OIDC trust of this project matches the workflow. The token has repository=acme/docs, ref=refs/heads/main. Find the fix for this message at https://redocly.com/docs/platform/project/remote-content/push-without-api-key#push-errors',
     );
   });

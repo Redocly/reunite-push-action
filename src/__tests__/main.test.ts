@@ -1,7 +1,7 @@
 import * as core from '@actions/core';
 import { getMostUrgentSunsetWarning } from '@redocly/platform-integration';
 
-import * as credentials from '../credentials';
+import * as apiKey from '../api-key';
 import * as main from '../main';
 import * as helpers from '../helpers';
 import * as push from '../push';
@@ -20,15 +20,11 @@ const pushResultStub = {
   projectId: 'prj_01hksn7dhbmf3nby0aeax6bkvf',
 };
 
-const credentialsStub = { apiKey: 'test-api-key' };
-
 const runMock = jest.spyOn(main, 'run');
 
 let parseInputDataMock: jest.SpiedFunction<typeof helpers.parseInputData>;
 let parseEventDataMock: jest.SpiedFunction<typeof helpers.parseEventData>;
-let getPushCredentialsMock: jest.SpiedFunction<
-  typeof credentials.getPushCredentials
->;
+let getPushApiKeyMock: jest.SpiedFunction<typeof apiKey.getPushApiKey>;
 let pushToReuniteMock: jest.SpiedFunction<typeof push.pushToReunite>;
 let waitForDeploymentMock: jest.SpiedFunction<
   typeof pushStatus.waitForDeployment
@@ -52,9 +48,9 @@ describe('action', () => {
       .spyOn(helpers, 'parseEventData')
       .mockImplementation(async () => parsedEventPushDataMock);
 
-    getPushCredentialsMock = jest
-      .spyOn(credentials, 'getPushCredentials')
-      .mockResolvedValue(credentialsStub);
+    getPushApiKeyMock = jest
+      .spyOn(apiKey, 'getPushApiKey')
+      .mockResolvedValue('test-api-key');
 
     pushToReuniteMock = jest
       .spyOn(push, 'pushToReunite')
@@ -78,8 +74,8 @@ describe('action', () => {
     expect(runMock).toHaveReturned();
     expect(parseInputDataMock).toHaveBeenCalled();
     expect(parseEventDataMock).toHaveBeenCalled();
-    expect(getPushCredentialsMock).toHaveBeenCalledTimes(1);
-    expect(getPushCredentialsMock).toHaveBeenCalledWith({
+    expect(getPushApiKeyMock).toHaveBeenCalledTimes(1);
+    expect(getPushApiKeyMock).toHaveBeenCalledWith({
       domain: parsedInputDataStub.redoclyDomain,
       organization: parsedInputDataStub.organization,
       project: parsedInputDataStub.project,
@@ -87,13 +83,13 @@ describe('action', () => {
     expect(pushToReuniteMock).toHaveBeenCalledWith({
       inputData: parsedInputDataStub,
       ghEvent: parsedEventPushDataMock,
-      credentials: credentialsStub,
+      apiKey: 'test-api-key',
       onSunsetWarning: expect.any(Function),
     });
     expect(waitForDeploymentMock).toHaveBeenCalledWith(
       expect.objectContaining({
         domain: parsedInputDataStub.redoclyDomain,
-        credentials: credentialsStub,
+        apiKey: 'test-api-key',
         organization: pushResultStub.organizationId,
         project: pushResultStub.projectId,
         pushId: 'test-push-id',
@@ -188,9 +184,7 @@ describe('action', () => {
   });
 
   it('fails the run before it pushes when there are no credentials', async () => {
-    getPushCredentialsMock.mockRejectedValue(
-      new Error('No Redocly credentials.'),
-    );
+    getPushApiKeyMock.mockRejectedValue(new Error('No Redocly credentials.'));
 
     await main.run();
 

@@ -53,18 +53,16 @@ const stubResponseStatus = {
   },
 };
 
-const OIDC_EXCHANGED_API_KEY = 'fake-oidc-exchanged-api-key';
-
 app.use(express.json());
 
 // The action exchanges the OIDC token of the job for a project API key before it pushes.
 app.post(/\/oidc-credentials$/, (req, res) => {
-  if (typeof req.body?.idToken !== 'string' || !req.body.idToken) {
+  if (!req.body.idToken) {
     res.status(401).json({ title: 'The OIDC token was rejected' });
     return;
   }
 
-  res.json({ apiKey: OIDC_EXCHANGED_API_KEY });
+  res.json({ apiKey: 'fake-oidc-exchanged-api-key' });
 });
 
 // Every other request carries an API key: the one from REDOCLY_AUTHORIZATION or the exchanged one.

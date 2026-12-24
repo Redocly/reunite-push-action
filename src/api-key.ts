@@ -1,21 +1,20 @@
-import { getPlatformCredentials } from '@redocly/platform-integration';
+import {
+  getPlatformCredentials,
+  type PlatformCredentials,
+  type ProjectRef,
+} from '@redocly/platform-integration';
 
 import { PLATFORM_CLIENT_VERSION } from './platform-client-version';
-import type { ApiKeyCredentials } from './types';
 
 const OIDC_PUSH_GUIDE_URL =
   'https://redocly.com/docs/platform/project/remote-content/push-without-api-key';
 
-export async function getPushCredentials({
+export async function getPushApiKey({
   domain,
   organization,
   project,
-}: {
-  domain: string;
-  organization: string;
-  project: string;
-}): Promise<ApiKeyCredentials> {
-  let credentials: Awaited<ReturnType<typeof getPlatformCredentials>>;
+}: ProjectRef & { domain: string }): Promise<string> {
+  let credentials: PlatformCredentials | undefined;
 
   try {
     credentials = await getPlatformCredentials(
@@ -36,5 +35,5 @@ export async function getPushCredentials({
     );
   }
 
-  return credentials;
+  return credentials.apiKey;
 }

@@ -7,21 +7,17 @@ import {
   type SunsetWarning,
 } from '@redocly/platform-integration';
 import { PLATFORM_CLIENT_VERSION } from './platform-client-version';
-import type {
-  ApiKeyCredentials,
-  ParsedEventData,
-  ParsedInputData,
-} from './types';
+import type { ParsedEventData, ParsedInputData } from './types';
 
 export async function pushToReunite({
   inputData,
   ghEvent,
-  credentials,
+  apiKey,
   onSunsetWarning,
 }: {
   inputData: ParsedInputData;
   ghEvent: ParsedEventData;
-  credentials: ApiKeyCredentials;
+  apiKey: string;
   onSunsetWarning?: (warning: SunsetWarning) => void;
 }): Promise<PushResult> {
   const files = collectFilesToPush(
@@ -37,7 +33,7 @@ export async function pushToReunite({
 
   const push = await pushFiles({
     domain: inputData.redoclyDomain,
-    ...credentials,
+    apiKey,
     version: PLATFORM_CLIENT_VERSION,
     organization: inputData.organization,
     project: inputData.project,

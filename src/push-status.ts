@@ -6,13 +6,13 @@ import {
   type SunsetWarning,
 } from '@redocly/platform-integration';
 import { PLATFORM_CLIENT_VERSION } from './platform-client-version';
-import type { ApiKeyCredentials, PushStatusSummary } from './types';
+import type { PushStatusSummary } from './types';
 
 const BUILD_TYPES: BuildType[] = ['preview', 'production'];
 
 export interface WaitForDeploymentOptions {
   domain: string;
-  credentials: ApiKeyCredentials;
+  apiKey: string;
   organization: string;
   project: string;
   pushId: string;
@@ -34,7 +34,7 @@ export async function waitForDeployment(
     try {
       push = await waitForBuildDeployment({
         domain: options.domain,
-        ...options.credentials,
+        apiKey: options.apiKey,
         version: PLATFORM_CLIENT_VERSION,
         organization: options.organization,
         project: options.project,
