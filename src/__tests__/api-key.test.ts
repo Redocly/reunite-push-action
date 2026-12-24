@@ -1,4 +1,7 @@
-import { getPlatformCredentials } from '@redocly/platform-integration';
+import {
+  getPlatformCredentials,
+  PlatformApiError,
+} from '@redocly/platform-integration';
 
 import { getPushApiKey } from '../api-key';
 
@@ -44,15 +47,23 @@ describe('getPushApiKey', () => {
     );
   });
 
-  it('keeps the reason of a failed OIDC token exchange and links to its fix', async () => {
+  it('links the answer of a refused OIDC token exchange to its fix in the guide', async () => {
     getPlatformCredentialsMock.mockRejectedValue(
-      new Error(
+      new PlatformApiError(
         'Failed to exchange the GitHub OIDC token for an API key. No OIDC trust of this project matches the workflow. The token has repository=acme/docs, ref=refs/heads/main.',
+        403,
       ),
     );
 
     await expect(getPushApiKey(project)).rejects.toThrow(
       'Failed to exchange the GitHub OIDC token for an API key. No OIDC trust of this project matches the workflow. The token has repository=acme/docs, ref=refs/heads/main. Find the fix for this message at https://redocly.com/docs/platform/project/remote-content/push-without-api-key#push-errors',
     );
+  });
+
+  it('rejects with an error that is not an answer of the platform as it is', async () => {
+    const invalidUrl = new TypeError('Invalid URL');
+    getPlatformCredentialsMock.mockRejectedValue(invalidUrl);
+
+    await expect(getPushApiKey(project)).rejects.toBe(invalidUrl);
   });
 });

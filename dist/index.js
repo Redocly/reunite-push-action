@@ -61981,9 +61981,12 @@ async function getPushApiKey({
       { organization, project, command: "push" }
     );
   } catch (error3) {
-    throw new Error(
-      `${error3.message} Find the fix for this message at ${OIDC_PUSH_GUIDE_URL}#push-errors`
-    );
+    if (error3 instanceof PlatformApiError) {
+      throw new Error(
+        `${error3.message} Find the fix for this message at ${OIDC_PUSH_GUIDE_URL}#push-errors`
+      );
+    }
+    throw error3;
   }
   if (!credentials || !("apiKey" in credentials)) {
     throw new Error(

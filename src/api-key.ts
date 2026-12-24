@@ -1,5 +1,6 @@
 import {
   getPlatformCredentials,
+  PlatformApiError,
   type PlatformCredentials,
   type ProjectRef,
 } from '@redocly/platform-integration';
@@ -25,9 +26,13 @@ export async function getPushApiKey({
       { organization, project, command: 'push' },
     );
   } catch (error: unknown) {
-    throw new Error(
-      `${(error as Error).message} Find the fix for this message at ${OIDC_PUSH_GUIDE_URL}#push-errors`,
-    );
+    if (error instanceof PlatformApiError) {
+      throw new Error(
+        `${error.message} Find the fix for this message at ${OIDC_PUSH_GUIDE_URL}#push-errors`,
+      );
+    }
+
+    throw error;
   }
 
   // A `redocly login` session on the runner belongs to a person, not to this workflow.
