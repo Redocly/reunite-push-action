@@ -1,8 +1,5 @@
 import * as core from '@actions/core';
-import {
-  getApiKeys,
-  waitForDeployment as waitForBuildDeployment,
-} from '@redocly/platform-integration';
+import { waitForDeployment as waitForBuildDeployment } from '@redocly/platform-integration';
 
 import type { PushResponse } from '../types';
 import { waitForDeployment } from '../push-status';
@@ -12,6 +9,7 @@ const waitForBuildDeploymentMock = jest.mocked(waitForBuildDeployment);
 
 const waitForDeploymentOptions = {
   domain: 'https://redocly-domain.com',
+  apiKey: 'test-api-key',
   organization: 'test-org-slug',
   project: 'test-project-slug',
   pushId: 'test-push-id',
@@ -32,7 +30,6 @@ describe('push-status', () => {
   let warningMock: jest.SpiedFunction<typeof core.warning>;
 
   beforeEach(() => {
-    jest.mocked(getApiKeys).mockReturnValue('test-api-key');
     waitForBuildDeploymentMock.mockResolvedValue(pushResponseStub);
     infoMock = jest.spyOn(core, 'info').mockImplementation();
     warningMock = jest.spyOn(core, 'warning').mockImplementation();
@@ -166,18 +163,5 @@ describe('push-status', () => {
     await expect(waitForDeployment(waitForDeploymentOptions)).rejects.toThrow(
       'Failed to get push status. Reason: Timeout exceeded.',
     );
-  });
-
-  it('rejects when REDOCLY_AUTHORIZATION is not set', async () => {
-    jest.mocked(getApiKeys).mockImplementation(() => {
-      throw new Error(
-        'No api key provided, please use environment variable REDOCLY_AUTHORIZATION.',
-      );
-    });
-
-    await expect(waitForDeployment(waitForDeploymentOptions)).rejects.toThrow(
-      'No api key provided, please use environment variable REDOCLY_AUTHORIZATION.',
-    );
-    expect(waitForBuildDeploymentMock).not.toHaveBeenCalled();
   });
 });

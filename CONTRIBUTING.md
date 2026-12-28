@@ -35,11 +35,14 @@ npm install # or npm i
 
 The action pushes files and polls deployment status through
 `@redocly/platform-integration`, the library behind the `push` and `push-status`
-commands of Redocly CLI. It is bundled into `dist/index.js`. To update it,
-install the new version and rebuild:
+commands of Redocly CLI. It is bundled into `dist/index.js`. Its version is
+pinned exactly: `PLATFORM_CLIENT_VERSION` in `src/api-key.ts` repeats the client
+version that this release of the library sends by default (`DEFAULT_CLI_VERSION`
+in its `lib/utils/constants.js`). To update the library, install the new version
+with `--save-exact`, check that constant, and rebuild:
 
 ```bash
-npm install @redocly/platform-integration@<version>
+npm install --save-exact @redocly/platform-integration@<version>
 npm run bundle
 ```
 

@@ -152,3 +152,39 @@ jobs:
       - name: Print Output
         id: output
         run: echo "${{ steps.test-action.outputs.pushId }}"
+
+  test-smoke-oidc:
+    name: Action smoke test (OIDC token)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+      id-token: write
+
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: Install modules
+        id: install-modules
+        run: npm install
+
+      - name: Start fake server
+        id: fake-server-start
+        run: npm run fake-server:start
+
+      # No REDOCLY_AUTHORIZATION: the action exchanges the OIDC token of the job.
+      - name: Run Local Action
+        id: test-action
+        uses: ./
+        with:
+          organization: 'ci-test-org'
+          project: 'ci-test-project'
+          domain: 'http://localhost:3000'
+          files: 'tests/test-folder-1 tests/test-root-file.yaml'
+          mountPath: 'test-folder'
+
+      - name: Print Output
+        id: output
+        run: echo "${{ steps.test-action.outputs.pushId }}"
